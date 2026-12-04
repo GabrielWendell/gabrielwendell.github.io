@@ -6,11 +6,13 @@
   <title>Research – Gabriel Wendell</title>
   <meta name="description" content="Research by Gabriel Wendell on persistent homology, topological data analysis, machine learning, astrophysics, complex systems, and condensed matter across physical scales." />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="research.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="research-page">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <header class="site-header">
     <div class="container nav-container">
       <a href="index.html" class="brand">Gabriel Wendell</a>
@@ -27,255 +29,214 @@
     </div>
   </header>
 
-  <main>
-    <div class="container">
-      <header class="page-header">
-        <p class="page-kicker">Research</p>
-        <h1 class="page-title">Topology as a multiscale observable in physics</h1>
+  <main id="main-content">
+    <div class="container research-container">
+      <header class="page-header research-hero">
+        <p class="page-kicker">Research program</p>
+        <h1 class="page-title">Topology as a multiscale<br class="research-title-break"> observable in physics</h1>
         <p class="page-subtitle">
-          My research investigates how <strong>topological and geometric structure</strong> can be turned into
-          interpretable observables for complex physical data, connecting <strong>persistent homology</strong>,
-          <strong>machine learning</strong>, and scientific modeling from microscopic to astronomical scales.
+          I study how <strong>topological and geometric structure</strong> in complex physical data can
+          be turned into interpretable observables, connecting mathematical representations,
+          machine learning, and physical modeling across scales.
         </p>
+        <div class="research-thesis">
+          <p class="research-eyebrow">PhD research · UFRN</p>
+          <p class="research-thesis-title">Topological Data Analysis and Topological Deep Learning Applied to Physical Systems Across Scales</p>
+          <p>Which structures survive changes in noise, resolution, and representation, and what do they tell us about the underlying system?</p>
+        </div>
       </header>
 
-      <section class="section research-statement">
-        <div class="two-column research-statement-grid">
-          <div>
-            <h2 class="section-title">PhD research</h2>
-            <p class="section-intro">
-              My PhD focuses on <strong>Topological Data Analysis and Topological Deep Learning Applied to Physical Systems Across Scales</strong>.
-              The central goal is to identify topological summaries that are not only statistically useful, but can also be
-              related to <strong>physical mechanisms, observables, and changes of regime</strong>.
-            </p>
+      <nav class="research-jump" aria-label="On this page">
+        <a href="#approach">Research approach</a>
+        <a href="#astronomical">Astronomical</a>
+        <a href="#mesoscopic">Mesoscopic</a>
+        <a href="#microscopic">Microscopic</a>
+        <a href="#research-outputs">Research outputs</a>
+      </nav>
+
+      <section class="section research-section" id="approach" aria-labelledby="approach-title">
+        <p class="research-eyebrow">One framework</p>
+        <h2 class="section-title" id="approach-title">From data to physical insight</h2>
+        <p class="section-intro">Across different systems, my research follows a common approach: represent the data, characterize its structure, and investigate its physical meaning.</p>
+        <ol class="research-method-flow">
+          <li>
+            <span class="research-step" aria-hidden="true">01</span>
+            <h3>Represent</h3>
+            <p>Construct meaningful representations of light curves, spectra, images, trajectories, and physical fields.</p>
+            <p class="research-techniques">Delay embeddings · Manifold learning · Graph representations</p>
+          </li>
+          <li>
+            <span class="research-step" aria-hidden="true">02</span>
+            <h3>Characterize</h3>
+            <p>Extract structural features across resolutions and investigate their stability under changes in the data.</p>
+            <p class="research-techniques">Persistent homology · Mapper · Multifractal analysis</p>
+          </li>
+          <li>
+            <span class="research-step" aria-hidden="true">03</span>
+            <h3>Interpret</h3>
+            <p>Relate structural signatures to physical observables and regimes, using statistical baselines and predictive models where appropriate.</p>
+            <p class="research-techniques">Scientific machine learning · Self-supervised learning · Topological deep learning</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section research-section research-axes" aria-labelledby="axes-title">
+        <p class="research-eyebrow">Three complementary axes</p>
+        <h2 class="section-title" id="axes-title">Research across scales</h2>
+        <p class="section-intro">
+          Three principal projects form the backbone of my thesis. Each is situated within a broader research axis,
+          connecting its central problem to related directions.
+        </p>
+
+        <!-- Astronomical scale -->
+        <section class="research-axis" id="astronomical" aria-labelledby="astro-title">
+          <header class="research-axis-header">
+            <span class="research-axis-number" aria-hidden="true">01</span>
+            <div>
+              <p class="research-eyebrow">Astronomical scale</p>
+              <h3 id="astro-title">Astrophysics &amp; astronomical data</h3>
+              <p>How can the geometry of signals, spectra, and images reveal properties of astrophysical systems?</p>
+            </div>
+          </header>
+          <div class="research-axis-body">
+            <article class="research-anchor" id="topic-agn" aria-labelledby="topoagn-title">
+              <p class="research-eyebrow">Thesis anchor</p>
+              <h4 id="topoagn-title">TopoAstero</h4>
+              <p class="research-anchor-subtitle">Topological observables of AGN variability</p>
+              <p> Topological descriptions of stellar oscillation spectra and variability, investigating connections to mode structure and stellar parameters.</p>
+              <p class="research-anchor-note">Related AGN interests include host-galaxy morphology and its connection with nuclear activity.</p>
+              <div class="pills">
+                <span class="pill">Asteroseismic analysis</span>
+                <span class="pill">Power spectrum analysis</span>
+                <span class="pill">Persistent homology</span>
+              </div>
+            </article>
+            <div class="research-related">
+              <h4 class="research-related-heading">Related research directions</h4>
+              <article class="research-direction" id="topic-galaxy-morphology">
+                <img src="img/EuclidGalaxyMorphology.Collage.4K.V3.jpg" alt="" width="88" height="64" loading="lazy" decoding="async">
+                <div>
+                  <h5>Galaxy morphology</h5>
+                  <p>Interpretable image descriptors using persistent homology, unsupervised and self-supervised representation learning.</p>
+                  <a href="https://github.com/GabrielWendell/TDA-SSL_Galaxy_Morphology-XLVIII_RASAB" target="_blank" rel="noopener noreferrer">Project repository <span aria-hidden="true">↗</span></a>
+                </div>
+              </article>
+              <article class="research-direction" id="topic-gw-low-snr">
+                <img src="img/GW_Time-series.png" alt="" width="88" height="64" loading="lazy" decoding="async">
+                <div>
+                  <h5>Gravitational-wave detection</h5>
+                  <p>Topological summaries of signals under noise, with attention to signal-to-noise regimes and sensitivity to physical parameters.</p>
+                  <a href="https://github.com/GabrielWendell/TDA-GW_Low_SNR-4th_DSML" target="_blank" rel="noopener noreferrer">Project repository <span aria-hidden="true">↗</span></a>
+                </div>
+              </article>
+              <article class="research-direction" id="topic-asteroseismology">
+                <img src="img/AGNs.jpg" alt="" width="88" height="64" loading="lazy" decoding="async">
+                <div>
+                  <h5>AGN variability</h5>
+                  <p>Multiband light curves of active galactic nuclei using variability diagnostics, delay-space geometry, persistent homology, and multiscale statistics, seeking structure beyond single-band or single-number summaries.</p>
+                  <a href="blog/topological_stellar_spectra.html">Related note on stellar spectra</a>
+                </div>
+              </article>
+            </div>
           </div>
-          <div class="card research-method-card">
-            <div class="card-meta">Core methodology</div>
-            <div class="pills research-method-pills">
-              <span class="pill">Persistent homology</span>
-              <span class="pill">Delay embeddings</span>
-              <span class="pill">Mapper</span>
-              <span class="pill">Graph methods</span>
-              <span class="pill">Manifold learning</span>
-              <span class="pill">Self-supervised learning</span>
-              <span class="pill">Multifractal analysis</span>
-              <span class="pill">Scientific ML</span>
+        </section>
+
+        <!-- Mesoscopic scale -->
+        <section class="research-axis" id="mesoscopic" aria-labelledby="meso-title">
+          <header class="research-axis-header">
+            <span class="research-axis-number" aria-hidden="true">02</span>
+            <div>
+              <p class="research-eyebrow">Mesoscopic scale</p>
+              <h3 id="meso-title">Complex systems, dynamics &amp; behavior</h3>
+              <p>How does the organization of trajectories and fields change as systems evolve or enter different regimes?</p>
+            </div>
+          </header>
+          <div class="research-axis-body">
+            <article class="research-anchor" id="topic-neuroscience" aria-labelledby="mastermaze-title">
+              <p class="research-eyebrow">Thesis anchor</p>
+              <h4 id="mastermaze-title">MasterMaze</h4>
+              <p class="research-anchor-subtitle">Topology and geometry of behavioral learning</p>
+              <p>I analyze movement trajectories from maze-learning and reversal tasks through behavioral metrics, geometry, networks, information-theoretic measures, and topological summaries to investigate how spatial organization changes during learning.</p>
+              <div class="pills">
+                <span class="pill">Behavior</span>
+                <span class="pill">Trajectories</span>
+                <span class="pill">Learning dynamics</span>
+              </div>
+            </article>
+            <div class="research-related">
+              <h4 class="research-related-heading">Related research directions</h4>
+              <article class="research-direction" id="topic-complex-systems">
+                <img src="img/lorenz_attractor.png" alt="" width="88" height="64" loading="lazy" decoding="async">
+                <div>
+                  <h5>Nonlinear dynamics &amp; complex systems</h5>
+                  <p>Delay embeddings, persistent homology, Mapper, and recurrence methods for attractors, transitions, and higher-order organization.</p>
+                </div>
+              </article>
+              <article class="research-direction" id="topic-mhd">
+                <img src="img/Orszag-Tang_vortex.png" alt="" width="88" height="64" loading="lazy" decoding="async">
+                <div>
+                  <h5>Fluid &amp; plasma dynamics</h5>
+                  <p>Topological diagnostics and scientific ML for (magneto)hydrodynamic shocks, vortices, reconnection, turbulence, and data-driven predictors.</p>
+                  <a href="https://github.com/GabrielWendell/TDA-Brio-Wu_MHD_CNN-XXXIX_EFNNE" target="_blank" rel="noopener noreferrer">MHD predictor project <span aria-hidden="true">↗</span></a>
+                </div>
+              </article>
             </div>
           </div>
-        </div>
+        </section>
+
+        <!-- Microscopic scale -->
+        <section class="research-axis" id="microscopic" aria-labelledby="micro-title">
+          <header class="research-axis-header">
+            <span class="research-axis-number" aria-hidden="true">03</span>
+            <div>
+              <p class="research-eyebrow">Microscopic scale</p>
+              <h3 id="micro-title">Condensed matter &amp; statistical physics</h3>
+              <p>Can persistent features reveal spectral structure, disorder, and changes in collective physical behavior?</p>
+            </div>
+          </header>
+          <div class="research-axis-body">
+            <article class="research-anchor" id="topic-dos" aria-labelledby="topodos-title">
+              <p class="research-eyebrow">Thesis anchor</p>
+              <h4 id="topodos-title">TopoDOS</h4>
+              <p class="research-anchor-subtitle">Persistent topology of quasiperiodic spectra</p>
+              <p>I apply persistent homology to density-of-states representations of quasiperiodic systems and BCN monolayers, focusing on the relation between finite persistence features, spectral gaps, scaling, and physically interpretable spectral structure.</p>
+              <div class="pills">
+                <span class="pill">Quasiperiodicity</span>
+                <span class="pill">DOS / IDOS</span>
+                <span class="pill">Spectral gaps</span>
+              </div>
+            </article>
+            <div class="research-related">
+              <h4 class="research-related-heading">Related research directions</h4>
+              <article class="research-direction" id="topic-barkhausen">
+                <img src="img/barkhausen_noise.jpg" alt="" width="88" height="64" loading="lazy" decoding="async">
+                <div>
+                  <h5>Barkhausen noise &amp; disordered media</h5>
+                  <p>Persistent topology of avalanche-like signals, connecting homological features with statistics, criticality, and domain-wall dynamics.</p>
+                </div>
+              </article>
+              <article class="research-direction" id="topic-phase-transitions">
+                <img src="img/Magnetic_PhaseTransition.png" alt="" width="88" height="64" loading="lazy" decoding="async">
+                <div>
+                  <h5>Phase transitions</h5>
+                  <p>Topological and Morse-theoretic approaches to changes of regime in lattice and statistical-mechanical models, critical behavior, and order parameters.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
       </section>
 
-      <section class="section">
-        <h2 class="section-title">Current thesis projects</h2>
-        <p class="section-intro">
-          Three projects currently form the main multiscale backbone of my thesis, each asking how persistent topology
-          can encode physically meaningful structure in a different class of data.
-        </p>
-
-        <div class="research-project-grid">
-          <article class="research-project-card">
-            <div class="research-project-topline">
-              <span class="research-project-scale">Astronomical scale</span>
-              <span class="research-project-status">Current</span>
-            </div>
-            <h3 class="research-project-title">TopoAGN</h3>
-            <p class="research-project-subtitle">Topological observables of AGN variability</p>
-            <p class="research-project-text">
-              Multiband light curves of active galactic nuclei are studied through classical variability diagnostics,
-              delay-space geometry, persistent homology, and multiscale statistics to characterize structure that is
-              difficult to capture with single summary statistics.
-            </p>
-            <div class="pills">
-              <span class="pill">AGN</span>
-              <span class="pill">Time series</span>
-              <span class="pill">Multiband TDA</span>
-            </div>
-          </article>
-
-          <article class="research-project-card">
-            <div class="research-project-topline">
-              <span class="research-project-scale">Mesoscopic scale</span>
-              <span class="research-project-status">Current</span>
-            </div>
-            <h3 class="research-project-title">MasterMaze</h3>
-            <p class="research-project-subtitle">Topology and geometry of behavioral learning</p>
-            <p class="research-project-text">
-              Movement trajectories from maze-learning and reversal tasks are analyzed using behavioral metrics,
-              trajectory geometry, networks, information-theoretic quantities, and topological summaries to study how
-              spatial organization changes during learning.
-            </p>
-            <div class="pills">
-              <span class="pill">Behavior</span>
-              <span class="pill">Trajectories</span>
-              <span class="pill">Learning dynamics</span>
-            </div>
-          </article>
-
-          <article class="research-project-card">
-            <div class="research-project-topline">
-              <span class="research-project-scale">Microscopic scale</span>
-              <span class="research-project-status">Current</span>
-            </div>
-            <h3 class="research-project-title">TopoDOS</h3>
-            <p class="research-project-subtitle">Persistent topology of quasiperiodic spectra</p>
-            <p class="research-project-text">
-              Persistent homology is applied to density-of-states representations of quasiperiodic systems and BCN
-              monolayers, with emphasis on the relation between finite persistence features, spectral gaps, scaling,
-              and physically interpretable spectral structure.
-            </p>
-            <div class="pills">
-              <span class="pill">Quasiperiodicity</span>
-              <span class="pill">DOS / IDOS</span>
-              <span class="pill">Spectral gaps</span>
-            </div>
-          </article>
+      <section class="section research-section" id="research-outputs" aria-labelledby="outputs-title">
+        <h2 class="section-title" id="outputs-title">Explore my work</h2>
+        <p class="section-intro">Find the associated papers, presentations, research software, and more informal technical notes on their dedicated pages.</p>
+        <div class="research-output-grid">
+          <a href="publications.html" class="research-output-link"><strong>Publications <span aria-hidden="true">→</span></strong><span>Papers &amp; preprints</span></a>
+          <a href="talks.html" class="research-output-link"><strong>Talks <span aria-hidden="true">→</span></strong><span>Seminars &amp; posters</span></a>
+          <a href="software.html" class="research-output-link"><strong>Software <span aria-hidden="true">→</span></strong><span>Codes &amp; experiments</span></a>
+          <a href="blog.html" class="research-output-link"><strong>Blog <span aria-hidden="true">→</span></strong><span>Research notes &amp; ideas</span></a>
         </div>
-      </section>
-
-      <section class="section section-research-topics">
-        <h2 class="section-title">Broader research topics</h2>
-        <p class="section-intro">
-          Beyond the three thesis anchors, I work on or actively explore the following directions across astrophysics,
-          nonlinear dynamics, fluid and plasma physics, behavioral data, and condensed matter.
-        </p>
-
-        <div class="research-topic-grid">
-          <article class="research-topic" id="topic-agn">
-            <div class="topic-icon">
-              <img src="img/AGNs.jpg" alt="Active galactic nuclei and host galaxies.">
-            </div>
-            <h3 class="topic-title">Active Galactic Nuclei</h3>
-            <p class="topic-text">
-              Topological, geometric, and multiscale descriptors of AGN variability and host-galaxy structure,
-              with the goal of connecting morphology and temporal behavior to nuclear activity.
-            </p>
-          </article>
-
-          <article class="research-topic" id="topic-galaxy-morphology">
-            <div class="topic-icon">
-              <img src="img/EuclidGalaxyMorphology.Collage.4K.V3.jpg" alt="Mosaic of galaxies with different morphologies.">
-            </div>
-            <h3 class="topic-title">Galaxy Morphology</h3>
-            <p class="topic-text">
-              Persistent homology and representation learning for robust, interpretable descriptors of galaxy images,
-              including unsupervised and self-supervised approaches.
-            </p>
-          </article>
-
-          <article class="research-topic" id="topic-gw-low-snr">
-            <div class="topic-icon">
-              <img src="img/GW_Time-series.png" alt="Time series representation of gravitational-wave-like data.">
-            </div>
-            <h3 class="topic-title">Gravitational-Wave Detection</h3>
-            <p class="topic-text">
-              Topological summaries of noisy gravitational-wave-like time series across signal-to-noise regimes,
-              including sensitivity to physical parameters and robustness to noise.
-            </p>
-          </article>
-
-          <article class="research-topic" id="topic-asteroseismology">
-            <div class="topic-icon">
-              <img src="img/Asteroseismology.png" alt="Asteroseismology illustration and oscillation spectrum.">
-            </div>
-            <h3 class="topic-title">Asteroseismology</h3>
-            <p class="topic-text">
-              Topological representations of oscillation spectra and stellar variability, seeking links between
-              mode structure, stellar parameters, and multiscale geometric organization.
-            </p>
-          </article>
-
-          <article class="research-topic" id="topic-complex-systems">
-            <div class="topic-icon">
-              <img src="img/Bottleneck_Distance.png" alt="Topological comparison used in complex-systems analysis.">
-            </div>
-            <h3 class="topic-title">Dynamical &amp; Complex Systems</h3>
-            <p class="topic-text">
-              Delay embeddings, persistent homology, Mapper, and recurrence methods for nonlinear dynamics,
-              attractors, transitions, and higher-order organization.
-            </p>
-          </article>
-
-          <article class="research-topic" id="topic-neuroscience">
-            <div class="topic-icon">
-              <img src="img/Neuroscience.jpg" alt="Illustration representing behavioral neuroscience.">
-            </div>
-            <h3 class="topic-title">Behavioral Learning</h3>
-            <p class="topic-text">
-              Statistical, geometric, network, and topological analysis of movement patterns during learning tasks,
-              with emphasis on spatial strategies and behavioral transitions.
-            </p>
-          </article>
-
-          <article class="research-topic" id="topic-mhd">
-            <div class="topic-icon">
-              <img src="img/Orszag-Tang_vortex.gif" alt="Orszag–Tang magnetohydrodynamic vortex simulation.">
-            </div>
-            <h3 class="topic-title">(Magneto)hydrodynamics</h3>
-            <p class="topic-text">
-              TDA and scientific machine learning for shocks, vortices, reconnection, turbulence, and the validation
-              of data-driven predictors for fluid and plasma dynamics.
-            </p>
-          </article>
-
-          <article class="research-topic" id="topic-barkhausen">
-            <div class="topic-icon">
-              <img src="img/barkhausen_noise.jpg" alt="Experimental signal illustrating Barkhausen noise.">
-            </div>
-            <h3 class="topic-title">Barkhausen Noise &amp; Disordered Media</h3>
-            <p class="topic-text">
-              Persistent topology of avalanche-like signals and disordered systems, connecting homological
-              signatures with statistics, criticality, and domain-wall dynamics.
-            </p>
-          </article>
-
-          <article class="research-topic" id="topic-phase-transitions">
-            <div class="topic-icon">
-              <img src="img/Magnetic_PhaseTransition.png" alt="Illustration of a magnetic phase transition.">
-            </div>
-            <h3 class="topic-title">Phase Transitions</h3>
-            <p class="topic-text">
-              Topological and Morse-theoretic approaches to changes of regime in lattice and statistical-mechanical
-              models, with attention to critical behavior and order-parameter structure.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section research-scale-section">
-        <h2 class="section-title">Across physical scales</h2>
-        <p class="section-intro">
-          The recurring question is the same: <strong>which geometric or topological structures survive changes of
-          representation, noise, resolution, and physical scale—and what do they mean physically?</strong>
-        </p>
-
-        <div class="research-scale-grid">
-          <article class="card research-scale-card">
-            <div class="card-meta">Astronomical</div>
-            <h3 class="card-title">Signals, spectra &amp; images</h3>
-            <p class="card-body">
-              AGN variability, stellar oscillations, galaxy morphology, gravitational-wave-like signals, and related
-              inverse problems in astrophysics.
-            </p>
-          </article>
-
-          <article class="card research-scale-card">
-            <div class="card-meta">Mesoscopic</div>
-            <h3 class="card-title">Dynamics, flows &amp; behavior</h3>
-            <p class="card-body">
-              Nonlinear trajectories, learning dynamics, shocks, vortices, fluid and plasma simulations, and
-              topology-aware diagnostics for scientific machine learning.
-            </p>
-          </article>
-
-          <article class="card research-scale-card">
-            <div class="card-meta">Microscopic</div>
-            <h3 class="card-title">Spectra, disorder &amp; criticality</h3>
-            <p class="card-body">
-              Quasiperiodic spectra, density of states, Barkhausen noise, disordered media, phase transitions,
-              and topological structure in microscopic models.
-            </p>
-          </article>
-        </div>
+        <p class="research-contact">Interested in related research or collaboration? <a href="mailto:gabrielwendell@fisica.ufrn.br">Get in touch.</a></p>
       </section>
     </div>
   </main>
