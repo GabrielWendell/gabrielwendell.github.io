@@ -6,7 +6,7 @@ the repository root; no build step is required for the HTML pages.
 ## CNN time-series classification post
 
 The post **1D versus 2D CNNs for Time-Series Classification** is available at
-`blog/cnn_1d_vs_2d_time_series.html`. It is listed first in `blog.html`, appears
+`blog/cnn_1d_vs_2d_time_series.html`. It is listed in `blog.html`, appears
 in the homepage news, and follows the finite-fields article in the post
 navigation. Its original article date, November 21, 2026, is retained.
 
@@ -28,6 +28,71 @@ MathJax download. Figure and download URLs are relative to the repository root.
 For full numerical reproduction, download and extract the companion ZIP and
 follow its README. It contains the supporting scripts and per-seed predictions
 in addition to the files exposed individually on the website.
+
+## Von Neumann elephant blog series
+
+Two articles are listed first in `blog.html` in reading order (Part I, then Part II).
+Both use the shared site navigation, styling and Betti mascot. Each article links
+to its companion and back to the blog index.
+
+| Path | Purpose |
+| --- | --- |
+| `blog/von-neumann-elephant-part-1.html` | History, overfitting, parsimony and interactive polynomial fitting |
+| `blog/von-neumann-elephant-part-2.html` | Fourier contours and the animated elephant, owl, fox and whale |
+| `blog_assets/von_neumann_elephant/post.css` | Scoped styles shared by both articles |
+| `blog_assets/von_neumann_elephant/animals.js` | Fourier reconstruction and animal animation controls |
+| `blog_assets/von_neumann_elephant/overfitting.js` | Fixed reproducible regression data and interactive plots |
+| `python_codes/von_neumann_elephant/*.py` | Downloadable NumPy / Matplotlib examples |
+
+The interactive plots and animations run in the browser without a backend.
+MathJax and Prism use the same CDNs as the post template. To verify locally,
+serve the repository as documented below, then visit the two cards. Try the
+polynomial degree control, animal harmonic sliders, amplitude, pause and reset;
+check navigation, code copying and mascot behavior.
+
+## Playground: the Fourier Zoo
+
+Open `playground.html` or `playground/fourier-zoo.html`. The independent, client-side
+exhibit contains eight animal profiles (the four original blog animals plus a
+butterfly, jellyfish, octopus and seahorse), a searchable catalogue, Betti's
+curator challenges, harmonic and motion controls, spectrum/RMS diagnostics,
+a proper-crossing indicator, an H₀ minimum-spanning-tree persistence inspector, an epicycle inspector, JSON/Python downloads,
+a pairwise coefficient morph laboratory with a Fourier-descriptor PCA map, and a pointer/keyboard creature builder.
+
+| Path | Purpose |
+| --- | --- |
+| `playground.html`, `playground/fourier-zoo.html` | Hub and exhibit |
+| `playground/zoo-data.js` | Animal metadata and ordered perimeter landmarks |
+| `playground/fourier-core.js` | Pure Fourier, normalization, alignment and deformation algorithms |
+| `playground/zoo-view.js` | Responsive Canvas 2D rendering |
+| `playground/zoo-app.js`, `playground/hub.js` | Interactive state and catalogue |
+| `playground/playground.css` | Scoped Playground styles |
+| `tests/test_fourier_zoo.cjs`, `tests/test_fourier_zoo_app.cjs` | Numerical and mocked interaction regression checks |
+
+To run the tests from the repository root:
+
+```bash
+node tests/test_fourier_zoo.cjs
+node tests/test_fourier_zoo_app.cjs
+node tests/test_mascot.cjs
+```
+
+The profiles reproduce the blog's elephant formula and source landmark sets. The
+new animals are original schematic drawings. The fixed Fourier truncation
+applies to stationary contours, not the pointwise animated deformations; eyes
+and other decorative marks are not fitted coefficients. The morph lab aligns
+unit-RMS, arc-length-resampled outlines by proper rotation and cyclic shift.
+A sampled segment-crossing count does not establish a persistent-homology
+invariant. The H₀ inspector computes finite merge thresholds from a Euclidean MST;
+it does not compute H₁. The illustrative PCA map uses descriptors aligned to the
+elephant and is not a biological taxonomy. Python exports reconstruct the stationary selected cutoff and support the same
+illustrative deformation via `python creature.py --animate`.
+
+The playground runs without a backend or new external libraries. Browser motion
+is opt-in, respects reduced-motion preference changes, and pauses when leaving
+an experiment. Custom drawings are kept in memory and downloaded only when
+requested; they are not uploaded or permanently added to the catalogue.
+Use the local server below to check visual layout and the controls.
 
 ## Preview locally
 

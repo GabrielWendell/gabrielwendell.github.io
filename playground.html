@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playground – Gabriel Wendell</title>
+  <meta name="description" content="Interactive mathematical experiments, featuring the Fourier Zoo and its geometry laboratories.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mascot/mascot.css">
+  <link rel="stylesheet" href="playground/playground.css">
+  <script src="mascot/mascot.js" defer></script>
+  <script src="playground/zoo-data.js" defer></script>
+  <script src="playground/fourier-core.js" defer></script>
+  <script src="playground/zoo-view.js" defer></script>
+  <script src="playground/hub.js" defer></script>
+</head>
+<body class="playground-page">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header"><div class="container nav-container">
+      <a href="index.html" class="brand">Gabriel Wendell</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="research.html" class="nav-link">Research</a>
+        <a href="publications.html" class="nav-link">Publications</a>
+        <a href="talks.html" class="nav-link">Talks</a>
+        <a href="software.html" class="nav-link">Software</a>
+        <a href="teaching.html" class="nav-link">Teaching</a>
+        <a href="cv.html" class="nav-link">CV</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="playground.html" class="nav-link active" aria-current="page">Playground</a>
+      </nav>
+  </div></header>
+  <main id="main-content"><div class="container pg-container">
+<header class="playground-heading">
+  <p class="page-kicker">Interactive mathematics &amp; physics</p>
+  <h1 class="page-title">Playground</h1>
+  <p>Explore mathematical ideas through experiments you can manipulate, visualize, and reproduce.</p>
+</header>
+<section class="pg-feature" aria-labelledby="feature-title">
+  <div class="pg-feature-copy">
+    <div class="pg-eyebrow">Interactive exhibit</div>
+    <h2 id="feature-title">The Fourier Zoo</h2>
+    <p>A menagerie of creatures made from rotating vectors, Fourier coefficients, and a little imagination. Change a harmonic, watch a shape emerge, and make it move.</p>
+    <div class="pg-feature-stats"><span><strong id="hub-count">8</strong> creatures</span><span><strong>3</strong> laboratories</span></div>
+    <a class="pg-button primary" href="playground/fourier-zoo.html">Explore the zoo <span aria-hidden="true">→</span></a>
+    <p class="pg-small"><a href="blog/von-neumann-elephant-part-1.html">Read the story behind the elephant</a></p>
+  </div>
+  <div class="pg-feature-art" aria-label="A preview of the mathematical animal collection">
+    <a href="playground/fourier-zoo.html#animal=elephant" class="pg-preview"><canvas data-hub-animal="elephant" width="250" height="170" aria-label="Fourier elephant outline" role="img"></canvas><span>Elephant</span></a>
+    <a href="playground/fourier-zoo.html#animal=owl" class="pg-preview"><canvas data-hub-animal="owl" width="250" height="170" aria-label="Fourier owl outline" role="img"></canvas><span>Owl</span></a>
+    <a href="playground/fourier-zoo.html#animal=fox" class="pg-preview"><canvas data-hub-animal="fox" width="250" height="170" aria-label="Fourier fox outline" role="img"></canvas><span>Fox</span></a>
+    <a href="playground/fourier-zoo.html#animal=whale" class="pg-preview"><canvas data-hub-animal="whale" width="250" height="170" aria-label="Fourier whale outline" role="img"></canvas><span>Whale</span></a>
+  </div>
+</section>
+<section class="pg-curator hub-curator" aria-label="Meet the curator">
+  <img src="mascot/assets/betti.webp" alt="Betti, the geometric cosmic owl" width="108" height="108">
+  <div><h2>Meet Betti, your curator</h2><p>Hoot! Every animal here is a mathematical curve. I’ll help you uncover the geometry hidden in their shapes—and challenge you to create one of your own.</p><a href="playground/fourier-zoo.html#builder">Try the creature builder</a></div>
+</section>
+<section class="pg-section" aria-labelledby="lab-title">
+  <h2 id="lab-title">Inside the zoo</h2>
+  <div class="pg-paths">
+    <a href="playground/fourier-zoo.html#animal=elephant" class="pg-path"><span class="pg-path-symbol">∑</span><h3>Creature profiles</h3><p>Explore Fourier modes, animation, error and epicycles.</p><span>Open collection →</span></a>
+    <a href="playground/fourier-zoo.html#morph" class="pg-path"><span class="pg-path-symbol">λ</span><h3>Morph laboratory</h3><p>Interpolate between aligned contours in coefficient space.</p><span>Compare creatures →</span></a>
+    <a href="playground/fourier-zoo.html#builder" class="pg-path"><span class="pg-path-symbol">✎</span><h3>Creature builder</h3><p>Draw an outline, compute Fourier coefficients and animate it.</p><span>Create a creature →</span></a>
+  </div>
+</section>
+<noscript><p class="pg-small">The exhibit previews and experiments require JavaScript. The <a href="blog/von-neumann-elephant-part-2.html">mathematical article</a> includes the derivations and Python examples.</p></noscript>
+
+  </div></main>
+  <footer class="site-footer"><div class="footer-inner">
+      <div>© <span id="year">2026</span> Gabriel Wendell Celestino Rocha.</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="research.html">Research</a>
+        <a href="publications.html">Publications</a>
+        <a href="talks.html">Talks</a>
+        <a href="software.html">Software</a>
+        <a href="teaching.html">Teaching</a>
+        <a href="cv.html">CV</a>
+        <a href="blog.html">Blog</a>
+        <a href="playground.html">Playground</a>
+      </div>
+  </div></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

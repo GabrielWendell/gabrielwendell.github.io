@@ -30,7 +30,11 @@
     teaching: ["Teaching resources", "teaching.html"],
     cv: ["View the CV", "cv.html"],
     download: ["Download the CV (PDF)", "files/CV_Gabriel_Wendell.pdf"],
-    blog: ["Read the blog", "blog.html"]
+    blog: ["Read the blog", "blog.html"],
+    playground: ["Visit the Playground", "playground.html"],
+    zoo: ["Explore the Fourier Zoo", "playground/fourier-zoo.html"],
+    morph: ["Try the morph laboratory", "playground/fourier-zoo.html#morph"],
+    builder: ["Build your own creature", "playground/fourier-zoo.html#builder"]
   };
 
   const contexts = {
@@ -38,7 +42,7 @@
       subtitle: "Your cosmic companion",
       message: "Hello, traveler! I'm Betti, the little guardian of this website. Ready to explore Gabriel's work?",
       prop: "✦",
-      links: ["research", "publications", "software", "blog"]
+      links: ["research", "publications", "software", "blog", "playground"]
     },
     research: {
       subtitle: "The research constellation",
@@ -80,13 +84,25 @@
       subtitle: "A nest of ideas",
       message: "Welcome to the little corner of ideas! There are mathematical puzzles, physics, computational experiments, and more to explore.",
       prop: "☾",
-      links: ["research", "software", "home"]
+      links: ["research", "software", "home", "zoo"]
     },
     post: {
       subtitle: "Keeping you company",
       message: "I'll keep you company while you read! When you're ready, head back to the blog for more ideas and experiments.",
       prop: "📖",
-      links: ["blog", "research", "software"]
+      links: ["blog", "research", "software", "zoo"]
+    },
+    playground: {
+      subtitle: "Your playground guide",
+      message: "Hoot! The Playground is home to interactive mathematics. Follow me into the Fourier Zoo to discover creatures made of Fourier series.",
+      prop: "✦",
+      links: ["zoo", "morph", "builder", "blog"]
+    },
+    zoo: {
+      subtitle: "Curator of the Fourier Zoo",
+      message: "Welcome to my mathematical menagerie! Pick a creature and change its harmonics. Try the morph laboratory or draw a creature of your own.",
+      prop: "∑",
+      links: ["morph", "builder", "playground", "blog"]
     }
   };
 
@@ -130,12 +146,14 @@
     const path = location.pathname;
     const rootPath = siteRoot.pathname;
     const relative = path.startsWith(rootPath) ? path.slice(rootPath.length) : path;
+    if (/^\/?playground\/fourier-zoo\.html$/i.test(relative)) return "zoo";
+    if (/^\/?playground\//i.test(relative)) return "playground";
     if (/^(?:\/?blog\/|\/?posts\/)/i.test(relative)) return "post";
 
     const name = relative.split("/").filter(Boolean).pop() || "index";
     const withoutExtension = name.replace(/\.html?$/i, "").toLowerCase();
     if (withoutExtension === "index") return "home";
-    if (/^(?:home|research|publications|talks|software|teaching|cv|blog)$/.test(withoutExtension)) {
+    if (/^(?:home|research|publications|talks|software|teaching|cv|blog|playground)$/.test(withoutExtension)) {
       return withoutExtension;
     }
 

@@ -202,7 +202,9 @@ const contexts = {
   "teaching.html": "The learning corner",
   "cv.html": "A researcher’s journey",
   "blog.html": "A nest of ideas",
-  "blog/post-template.html": "Keeping you company"
+  "blog/post-template.html": "Keeping you company",
+  "playground.html": "Your playground guide",
+  "playground/fourier-zoo.html": "Curator of the Fourier Zoo"
 };
 for (const [filename, subtitle] of Object.entries(contexts)) {
   const page = instance("/prefix/" + filename);

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Fourier Zoo – Gabriel Wendell</title>
+  <meta name="description" content="An interactive encyclopedia of Fourier-generated animals, with mathematical profiles, coefficient morphing and a creature builder.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../mascot/mascot.css">
+  <link rel="stylesheet" href="../playground/playground.css">
+  <script src="../mascot/mascot.js" defer></script>
+  <script src="../playground/zoo-data.js" defer></script>
+  <script src="../playground/fourier-core.js" defer></script>
+  <script src="../playground/zoo-view.js" defer></script>
+  <script src="../playground/zoo-app.js" defer></script>
+</head>
+<body class="playground-page zoo-page">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header"><div class="container nav-container">
+      <a href="../index.html" class="brand">Gabriel Wendell</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../research.html" class="nav-link">Research</a>
+        <a href="../publications.html" class="nav-link">Publications</a>
+        <a href="../talks.html" class="nav-link">Talks</a>
+        <a href="../software.html" class="nav-link">Software</a>
+        <a href="../teaching.html" class="nav-link">Teaching</a>
+        <a href="../cv.html" class="nav-link">CV</a>
+        <a href="../blog.html" class="nav-link">Blog</a>
+        <a href="../playground.html" class="nav-link active" aria-current="page">Playground</a>
+      </nav>
+  </div></header>
+  <main id="main-content"><div class="container pg-container">
+<div class="pg-breadcrumb"><a href="../playground.html">Playground</a><span aria-hidden="true">/</span><span>Fourier Zoo</span></div>
+<header class="zoo-heading">
+  <div><p class="page-kicker">An encyclopedia of mathematical creatures</p><h1 class="page-title">The Fourier Zoo</h1><p>Explore an animal’s geometry, discover the harmonics behind its shape, and experiment with the mathematics of motion.</p></div>
+  <div class="zoo-heading-aside"><img src="../mascot/assets/betti.webp" alt="Betti, the zoo’s curator" width="76" height="76"><div><strong>Curated by Betti</strong><span>Original shapes · Interactive mathematics</span></div></div>
+</header>
+<nav class="zoo-tabs" aria-label="Fourier Zoo experiments">
+  <a href="#animal=elephant" data-mode="collection" class="active" aria-current="page">Collection</a>
+  <a href="#morph" data-mode="morph">Morph laboratory</a>
+  <a href="#builder" data-mode="builder">Creature builder</a>
+</nav>
+<section id="collection-panel" class="zoo-workspace" aria-label="Animal encyclopedia">
+  <aside class="zoo-catalog">
+    <div class="pg-panel catalog-panel">
+      <h2>Collection</h2>
+      <label class="sr-only" for="animal-search">Search creatures</label><input id="animal-search" type="search" placeholder="Search creatures…" autocomplete="off">
+      <label for="animal-category" class="sr-only">Habitat</label><select id="animal-category"><option value="all">All habitats</option><option value="Land">Land</option><option value="Sky">Sky</option><option value="Ocean">Ocean</option></select>
+      <p id="collection-count" class="pg-small" aria-live="polite">8 creatures</p>
+      <div id="animal-list" class="animal-list"></div>
+      <p id="empty-catalog" class="pg-small" hidden>No creatures match this search. Try another name or habitat.</p>
+    </div>
+    <div class="pg-curator catalog-curator"><img src="../mascot/assets/betti.webp" alt="" width="60" height="60"><div><strong>Betti’s field notes</strong><p>Try dropping the harmonic cutoff to 1. Every creature begins as an ellipse or a degenerate ellipse.</p><button id="surprise-animal" class="pg-button small" type="button">Surprise me</button></div></div>
+  </aside>
+  <article id="profile" class="pg-panel profile-panel" aria-labelledby="profile-name" tabindex="-1">
+    <div class="profile-heading"><div><div class="profile-meta"><span id="profile-id">FZ-001</span><span id="profile-type">Mammal · Land</span></div><h2 id="profile-name">Elephant</h2><p id="profile-feature" class="feature-label">Historical coefficients</p></div><button id="share-profile" type="button" class="pg-button small" aria-label="Copy link to this creature">Copy profile link</button></div>
+    <p id="profile-description" class="profile-description"></p>
+    <div class="profile-stage">
+      <canvas id="profile-canvas" width="680" height="430" role="img" aria-label="Fourier-generated creature contour"></canvas>
+      <div class="stage-toolbar"><span id="profile-motion-label">Trunk wiggle</span><button type="button" id="profile-play" class="pg-button primary" aria-pressed="false">▶ Play animation</button><button type="button" id="profile-reset" class="pg-button small">Reset</button></div>
+    </div>
+    <div class="profile-controls">
+      <label>Harmonic cutoff <output id="profile-k-value">5</output><input id="profile-k" type="range" min="1" max="5" value="5" step="1"></label>
+      <label>Motion amplitude <output id="profile-amp-value">100%</output><input id="profile-amp" type="range" min="0" max="100" value="100" step="5"></label>
+      <label>Animation speed <output id="profile-speed-value">1.0×</output><input id="profile-speed" type="range" min="0.25" max="2" value="1" step="0.25"></label>
+      <div class="pg-checks"><label><input type="checkbox" id="profile-reference"> Reference</label><label><input type="checkbox" id="profile-details" checked> Decoration</label><label><input type="checkbox" id="profile-epicycles"> Epicycles</label></div>
+    </div>
+    <div id="epicycle-options" class="epicycle-options" hidden><label>Drawing phase <output id="trace-value">0%</output><input id="trace-phase" type="range" min="0" max="100" value="0" step="1"></label><p class="pg-small">The circles sum the retained Fourier vectors on the stationary contour. The deformation is suspended in epicycle mode.</p></div>
+    <div class="profile-metrics" aria-label="Stationary reconstruction metrics">
+      <div><span id="terms-label">Real terms</span><strong id="profile-terms">8</strong></div>
+      <div><span>RMS error</span><strong id="profile-rms">0</strong></div>
+      <div><span>Energy retained</span><strong id="profile-energy">100%</strong></div>
+      <div><span>Proper crossings</span><strong id="profile-crossings">0</strong></div>
+    </div>
+    <p id="coefficient-note" class="pg-small"></p>
+    <div class="pg-curator profile-curator"><img src="../mascot/assets/betti.webp" alt="" width="60" height="60"><div><strong>Betti’s challenge</strong><p id="profile-tip" aria-live="polite"></p></div></div>
+    <div class="spectral-grid">
+      <section><h3>Coefficient spectrum</h3><canvas id="spectrum-canvas" width="340" height="190" role="img" aria-label="Magnitude of each Fourier coefficient"></canvas><p class="pg-small"><span class="legend-swatch retained"></span> Retained <span class="legend-swatch discarded"></span> Omitted within shown range</p></section>
+      <section><h3>Reconstruction error</h3><canvas id="error-canvas" width="340" height="190" role="img" aria-label="RMS error versus Fourier cutoff"></canvas><p class="pg-small">Residual against the sampled reference outline; lower is better.</p></section>
+    </div>
+    <details class="math-details">
+      <summary>Mathematical construction</summary>
+      <p id="profile-detail"></p>
+      <pre id="profile-equations" class="math-code"></pre>
+      <p>The moving outline is γ̃(t, τ) = γ<sub>K</sub>(t) + A sin(ωτ) v(γ<sub>K</sub>(t)). Here S(u) = 3u² − 2u³ after clipping u to [0, 1]. The Fourier cutoff describes the resting outline.</p>
+      <pre id="profile-motion-formula" class="math-code"></pre>
+      <p>Spectral entropy (non-DC): <strong id="profile-entropy"></strong> bits. Proper crossings count only strict intersections between nonadjacent segments of the sampled resting curve; they are not a persistent-homology calculation.</p>
+      <div class="export-row"><button type="button" id="profile-json" class="pg-button">Download coefficients (.json)</button><button type="button" id="profile-python" class="pg-button">Download Python (.py)</button></div>
+    </details>
+    <details class="math-details">
+      <summary>H₀ persistence inspector</summary>
+      <p>On the 256 sampled resting-contour points, connect pairs whose distance is at most ε. The finite H₀ death thresholds equal the Euclidean minimum-spanning-tree edge lengths. Only the 12 longest finite bars and the essential bar are drawn, but the component count uses every sample.</p>
+      <canvas id="h0-canvas" width="580" height="240" role="img" aria-label="Longest finite zero-dimensional persistence intervals and essential component"></canvas>
+      <label class="h0-control">Distance threshold ε <output id="h0-value">0.00</output><input id="h0-threshold" type="range" min="0" max="10" value="0" step="0.05"></label>
+      <p class="pg-small">Connected components at ε: <strong id="h0-count">256</strong>. This is discrete H₀, not H₁ or a certificate that the continuous contour is simple.</p>
+    </details>
+    <section class="similar-section"><h3>Similar silhouettes</h3><p class="pg-small">Nearest outlines after centering, RMS scaling, direction, cyclic-shift and proper-rotation alignment (smaller distance is closer).</p><div id="similar-list" class="similar-list"></div><button type="button" id="profile-morph" class="pg-button">Compare in the morph laboratory →</button></section>
+    <p id="profile-status" class="pg-small" role="status"></p>
+  </article>
+</section>
+<section id="morph-panel" class="pg-panel experiment-panel" aria-labelledby="morph-title" hidden>
+  <header><h2 id="morph-title">Morph laboratory</h2><p>Align two reference contours, then linearly interpolate their complex Fourier coefficients. Explore what happens between recognizable shapes.</p></header>
+  <div class="morph-selects"><label>From <select id="morph-from"></select></label><button id="morph-swap" class="pg-button" type="button" aria-label="Swap source and target">⇄ Swap</button><label>To <select id="morph-to"></select></label></div>
+  <div class="morph-stage">
+    <div><canvas id="morph-source-canvas" width="240" height="200" role="img" aria-label="Aligned source outline"></canvas><strong id="morph-source-name"></strong></div>
+    <div class="morph-center"><canvas id="morph-canvas" width="480" height="360" role="img" aria-label="Interpolated Fourier contour"></canvas><strong>Interpolated shape</strong></div>
+    <div><canvas id="morph-target-canvas" width="240" height="200" role="img" aria-label="Aligned target outline"></canvas><strong id="morph-target-name"></strong></div>
+  </div>
+  <div class="morph-controls"><label>Interpolation λ <output id="morph-lambda-value">0.50</output><input type="range" id="morph-lambda" min="0" max="1" step="0.01" value="0.5"></label><label>Harmonic cutoff <output id="morph-k-value">20</output><input type="range" id="morph-k" min="1" max="32" value="20"></label><button type="button" id="morph-reset" class="pg-button">Reset</button></div>
+  <div class="profile-metrics morph-metrics"><div><span>Aligned RMS distance</span><strong id="morph-distance">—</strong></div><div><span>Proper crossings</span><strong id="morph-crossings">—</strong></div><div><span>Coefficient slots</span><strong id="morph-slots">—</strong></div></div>
+  <section class="shape-atlas">
+    <h3>Fourier morphospace</h3>
+    <p class="pg-small">A two-dimensional PCA of the eight normalized shapes, aligned to the elephant and represented by real and imaginary coefficients through |k| ≤ 16. Click a point to set the morph target.</p>
+    <canvas id="atlas-canvas" width="760" height="330" role="img" aria-label="PCA shape map of the Fourier Zoo collection"></canvas>
+    <p id="atlas-caption" class="pg-small"></p>
+  </section>
+  <div class="pg-curator inline-curator"><img src="../mascot/assets/betti.webp" width="60" height="60" alt=""><div><strong>Betti’s challenge</strong><p>Can you find a pair whose intermediate contour crosses itself? A continuous path in coefficient space need not preserve a simple closed boundary.</p></div></div>
+  <details class="math-details" open><summary>How alignment and morphing work</summary><p>Both reference outlines are arc-length resampled, centered and scaled to unit RMS radius. We adjust traversal direction for opposite signed areas, search cyclic shifts and choose the best proper rotation by correlation. There is no reflection. Then C<sub>k</sub>(λ) = (1−λ)C<sub>k</sub><sup>A</sup> + λC<sub>k</sub><sup>B</sup>. The laboratory displays normalized contours; the endpoints may be rotated and smoothed, and need not match catalogue poses.</p><p>Crossings are measured on sampled polygonal segments and exclude tangencies and coincident segments. The alignment is an illustrative pairwise method, not a unique shape correspondence.</p><button type="button" id="morph-export" class="pg-button">Download interpolated coefficients (.json)</button></details>
+</section>
+<section id="builder-panel" class="pg-panel experiment-panel" aria-labelledby="builder-title" hidden>
+  <header><h2 id="builder-title">Creature builder</h2><p>Draw a single perimeter, reconstruct it as a Fourier series, and add a local oscillation. Everything stays in your browser.</p></header>
+  <div class="builder-grid">
+    <section><h3>1. Draw an outline</h3><canvas id="draw-canvas" width="480" height="360" aria-label="Draw a closed animal perimeter using a mouse or touch" role="img"></canvas><p class="pg-small">Use one continuous stroke. Releasing the pointer closes the curve automatically.</p><div class="export-row"><button id="draw-clear" type="button" class="pg-button">Clear drawing</button><button id="draw-example" type="button" class="pg-button">Load a sample</button></div></section>
+    <section><h3>2. Fourier reconstruction</h3><canvas id="builder-canvas" width="480" height="360" role="img" aria-label="Mathematical reconstruction of custom creature"></canvas><p id="builder-info" class="pg-small" role="status">Draw an outline or load the sample to begin.</p><div class="export-row"><button id="builder-play" type="button" class="pg-button primary" aria-pressed="false" disabled>▶ Play animation</button><button id="builder-json" type="button" class="pg-button" disabled>Download JSON</button><button id="builder-python" type="button" class="pg-button" disabled>Download Python</button></div></section>
+  </div>
+  <div class="builder-controls">
+    <label>Creature name<input id="builder-name" type="text" maxlength="60" value="My creature"></label>
+    <label>Harmonic cutoff <output id="builder-k-value">16</output><input id="builder-k" type="range" min="1" max="32" value="16"></label>
+    <label>Animated region<select id="builder-region"><option value="right">Right side</option><option value="left">Left side</option><option value="top">Top</option><option value="bottom">Bottom</option></select></label>
+    <label>Motion amplitude <output id="builder-amp-value">80%</output><input id="builder-amp" type="range" min="0" max="100" value="80" step="5"></label>
+    <label class="checkbox-control"><input id="builder-reference" type="checkbox" checked> Show reference outline</label>
+  </div>
+  <details class="math-details"><summary>Enter coordinates instead of drawing</summary><p>Paste one x, y coordinate pair per line (comma-separated). The coordinates will be centered and rescaled for display. This is also a keyboard-accessible alternative to pointer drawing.</p><label class="sr-only" for="builder-coordinates">Contour coordinates</label><textarea id="builder-coordinates" rows="5" placeholder="0, 80&#10;70, 0&#10;0, -80&#10;-70, 0"></textarea><button id="builder-load" type="button" class="pg-button">Reconstruct coordinates</button></details>
+  <div class="pg-curator inline-curator"><img src="../mascot/assets/betti.webp" width="60" height="60" alt=""><div><strong>Betti’s challenge</strong><p>Draw a creature with one thin appendage. How many harmonics do you need to preserve it? Export the coefficients and reproduce your creation in Python.</p></div></div>
+</section>
+<div class="zoo-reading"><p>Curious about the math? Read <a href="../blog/von-neumann-elephant-part-1.html">Part I: the art of overfitting</a> and <a href="../blog/von-neumann-elephant-part-2.html">Part II: drawing a mathematical menagerie</a>.</p><p class="pg-small">The catalogue uses original schematic contours (except the historical elephant). Movement is an illustrative geometric deformation—not biological simulation. Decorative features are independent of the outer Fourier contours.</p></div>
+<noscript><p>The interactive zoo requires JavaScript. Read the <a href="../blog/von-neumann-elephant-part-2.html">Fourier animals article</a> for mathematical derivations and Python code.</p></noscript>
+
+  </div></main>
+  <footer class="site-footer"><div class="footer-inner">
+      <div>© <span id="year">2026</span> Gabriel Wendell Celestino Rocha.</div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../research.html">Research</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../talks.html">Talks</a>
+        <a href="../software.html">Software</a>
+        <a href="../teaching.html">Teaching</a>
+        <a href="../cv.html">CV</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../playground.html">Playground</a>
+      </div>
+  </div></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
