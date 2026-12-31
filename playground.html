@@ -4,18 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Playground – Gabriel Wendell</title>
-  <meta name="description" content="Interactive mathematical experiments, featuring the Fourier Zoo and its geometry laboratories.">
+  <meta name="description" content="Interactive mathematical and physics experiments, featuring the Fourier Zoo and scientific simulation laboratories.">
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="mascot/mascot.css">
   <link rel="stylesheet" href="playground/playground.css">
+  <link rel="stylesheet" href="playground/labs.css">
   <script src="mascot/mascot.js" defer></script>
   <script src="playground/zoo-data.js" defer></script>
   <script src="playground/fourier-core.js" defer></script>
   <script src="playground/zoo-view.js" defer></script>
   <script src="playground/hub.js" defer></script>
+  <script src="playground/labs-core.js" defer></script>
+  <script src="playground/labs-hub.js" defer></script>
 </head>
 <body class="playground-page">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -31,13 +34,14 @@
         <a href="cv.html" class="nav-link">CV</a>
         <a href="blog.html" class="nav-link">Blog</a>
         <a href="playground.html" class="nav-link active" aria-current="page">Playground</a>
+        <a href="knowledge-atlas.html" class="nav-link">Atlas</a>
       </nav>
   </div></header>
   <main id="main-content"><div class="container pg-container">
 <header class="playground-heading">
   <p class="page-kicker">Interactive mathematics &amp; physics</p>
   <h1 class="page-title">Playground</h1>
-  <p>Explore mathematical ideas through experiments you can manipulate, visualize, and reproduce.</p>
+  <p>Explore mathematics, physics and scientific computing through experiments you can manipulate, visualize, and reproduce.</p>
 </header>
 <section class="pg-feature" aria-labelledby="feature-title">
   <div class="pg-feature-copy">
@@ -55,9 +59,19 @@
     <a href="playground/fourier-zoo.html#animal=whale" class="pg-preview"><canvas data-hub-animal="whale" width="250" height="170" aria-label="Fourier whale outline" role="img"></canvas><span>Whale</span></a>
   </div>
 </section>
+<section class="pg-section lab-hub-section" aria-labelledby="scientific-labs-title">
+  <header><div><h2 id="scientific-labs-title">Scientific laboratories</h2><p>Five computational experiments, each with a transparent mathematical model, adjustable parameters, quantitative outputs and further reading.</p></div><a class="pg-button" href="playground/labs.html">Open the labs →</a></header>
+  <div class="lab-hub-grid">
+    <a class="lab-hub-card" href="playground/labs.html#ising"><canvas data-lab-preview="ising" width="320" height="150" role="img" aria-label="A seeded finite Ising lattice with light and violet spin domains">A seeded finite Ising lattice with light and violet spin domains</canvas><div class="lab-hub-copy"><h3>Ising Lab</h3><p>Magnetic domains in a two-dimensional spin lattice. Control temperature and external field.</p><span class="lab-link">Open experiment →</span></div></a>
+    <a class="lab-hub-card" href="playground/labs.html#topology"><canvas data-lab-preview="topology" width="320" height="150" role="img" aria-label="A circular cloud with distance-threshold edges and triangular faces">A circular cloud with distance-threshold edges and triangular faces</canvas><div class="lab-hub-copy"><h3>Topology Lab</h3><p>Grow a Vietoris–Rips complex and compute components and loops over scale.</p><span class="lab-link">Open experiment →</span></div></a>
+    <a class="lab-hub-card" href="playground/labs.html#chaos"><canvas data-lab-preview="chaos" width="320" height="150" role="img" aria-label="The logistic-map bifurcation diagram">The logistic-map bifurcation diagram</canvas><div class="lab-hub-copy"><h3>Chaos Lab</h3><p>Investigate the logistic map, periodic windows and sensitive dependence.</p><span class="lab-link">Open experiment →</span></div></a>
+    <a class="lab-hub-card" href="playground/labs.html#mhd"><canvas data-lab-preview="mhd" width="320" height="150" role="img" aria-label="A linear Alfvén wave with opposite magnetic and velocity perturbations">A linear Alfvén wave with opposite magnetic and velocity perturbations</canvas><div class="lab-hub-copy"><h3>MHD Lab</h3><p>Control a normalized linear Alfvén wave and inspect its fields and energy.</p><span class="lab-link">Open experiment →</span></div></a>
+    <a class="lab-hub-card" href="playground/labs.html#exoplanet"><canvas data-lab-preview="exoplanet" width="320" height="150" role="img" aria-label="A normalized uniform-star transit light curve">A normalized uniform-star transit light curve</canvas><div class="lab-hub-copy"><h3>Exoplanet Lab</h3><p>Simulate a uniform-star transit and reconstruct its delay-coordinate geometry.</p><span class="lab-link">Open experiment →</span></div></a>
+  </div>
+</section>
 <section class="pg-curator hub-curator" aria-label="Meet the curator">
   <img src="mascot/assets/betti.webp" alt="Betti, the geometric cosmic owl" width="108" height="108">
-  <div><h2>Meet Betti, your curator</h2><p>Hoot! Every animal here is a mathematical curve. I’ll help you uncover the geometry hidden in their shapes—and challenge you to create one of your own.</p><a href="playground/fourier-zoo.html#builder">Try the creature builder</a></div>
+  <div><h2>Meet Betti, your curator</h2><p>Hoot! The animals in the Fourier Zoo are mathematical curves. I’ll help you uncover the geometry hidden in their shapes, and you can also explore spins, loops, chaos, waves and transits in the scientific laboratories.</p><a href="playground/fourier-zoo.html#builder">Try the creature builder</a></div>
 </section>
 <section class="pg-section" aria-labelledby="lab-title">
   <h2 id="lab-title">Inside the zoo</h2>
@@ -82,6 +96,7 @@
         <a href="cv.html">CV</a>
         <a href="blog.html">Blog</a>
         <a href="playground.html">Playground</a>
+        <a href="knowledge-atlas.html">Atlas</a>
       </div>
   </div></footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>

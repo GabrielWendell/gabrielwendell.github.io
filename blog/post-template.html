@@ -43,6 +43,14 @@
   <link rel="stylesheet" href="article.css" />
   <script src="catalog.js" defer></script>
   <script src="article.js" defer></script>
+  <!-- BLOG-DISCOVERY: template:start -->
+  <meta name="robots" content="noindex,follow" />
+  <link rel="alternate" type="application/rss+xml" title="Gabriel Wendell – Blog RSS" href="../feed.xml" />
+  <!-- When publishing, register the post in blog/catalog.js and blog/resources.js, then run node scripts/build-discovery.cjs. -->
+  <!-- BLOG-DISCOVERY: template:end -->
+  <!-- BLOG-EXPLORE: head:start -->
+  <link rel="stylesheet" href="explore-links.css" />
+  <!-- BLOG-EXPLORE: head:end -->
 </head>
 <body class="blog-post">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -59,6 +67,7 @@
         <a href="../cv.html" class="nav-link">CV</a>
         <a href="../blog.html" class="nav-link active" aria-current="page">Blog</a>
         <a href="../playground.html" class="nav-link">Playground</a>
+        <a href="../knowledge-atlas.html" class="nav-link">Atlas</a>
       </nav>
     </div>
   </header>
@@ -181,6 +190,7 @@ print(values[:5])
         <a href="../cv.html">CV</a>
         <a href="../blog.html">Blog</a>
         <a href="../playground.html">Playground</a>
+        <a href="../knowledge-atlas.html">Atlas</a>
       </div>
     </div>
   </footer>

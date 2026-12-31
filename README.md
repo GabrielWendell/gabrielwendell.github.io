@@ -30,12 +30,17 @@ HTML files.
 3. If applicable, add the new ID to a collection's ordered `postIds` array.
    The corresponding post entry's `collectionIds` must include that collection.
    Use the featured collection ID to select the homepage feature.
-4. From the repository root, regenerate the static blog and collection pages
+4. Add the resource links and citation data to `blog/resources.js` (do not invent
+   unavailable data, notebooks, or download links). If relevant, associate the
+   article with an experiment in `playground/labs-data.js` and a concept in
+   `atlas/atlas-data.js`. From the repository root, regenerate the static blog and collection pages
    so that people without JavaScript and search engines can browse them:
 
    ```bash
    node scripts/build-blog-index.cjs
    node scripts/build-collections.cjs
+   node scripts/build-discovery.cjs
+   node scripts/build-explore-links.cjs
    ```
 
 5. Run the blog and existing site regression tests, preview locally, and
@@ -53,7 +58,7 @@ figures. The shared article enhancement is loaded by the reusable template.
 Reading mode is opt-in and can be exited with the visible toggle or Escape,
 restoring the normal navigation and Betti.
 
-Both HTML generators also
+All four generators also
 support `--check` to detect stale generated output without rewriting files.
 For a local preview from the repository root, start `python -m http.server 8000`
 and visit `http://localhost:8000/blog.html`. The original article HTML remains
@@ -65,6 +70,56 @@ introduce a database, server, analytics service, or account requirement.
 The original GitHub Pages hosting workflow is unchanged. Existing third-party
 MathJax/Prism dependencies remain as used by their respective articles.
 
+
+## Scientific blog — Phases V–VIII
+
+This extension retains the original nine article URLs, site style, Fourier Zoo,
+and the Phase I–IV catalogue, collections, reading mode and article features.
+
+- **V — Reproducibility and discovery:** each article has an index of available
+  supporting material and a citation/BibTeX panel. The finite-field notebook
+  is available in `notebooks/finite-field-counts.ipynb`. Article metadata,
+  RSS (`feed.xml`), `sitemap.xml` and `robots.txt` are static files; regenerate
+  the metadata and discovery files whenever the catalogue changes. The
+  notebook is a self-contained illustration, not a rerun of other articles'
+  computations. Publication dates retain their known precision.
+- **VI — Scientific Playground:** `playground.html` links the existing Fourier
+  Zoo and five new interactive browser laboratories in `playground/labs.html`.
+  The Ising Lab uses a finite square-lattice Metropolis simulation; the Topology
+  Lab computes finite Vietoris–Rips H0/H1 over a small point cloud; the Chaos
+  Lab explores the logistic map; the MHD Lab illustrates a linear Alfvén wave
+  in ideal MHD; the Exoplanet Lab uses a uniform-brightness stellar disk and
+  a delay-coordinate embedding. These are pedagogical models with explicit
+  assumptions, not observational fitting or production CFD tools.
+- **VII — Betti as a scientific curator:** use the existing mascot button
+  and open its curator tools for contextual reading, experiments, prerequisites,
+  glossary search and a rotating set of challenges. No account, backend or
+  generative service is involved.
+- **VIII — Knowledge Atlas:** `knowledge-atlas.html` provides a searchable
+  graph of topics, concepts, article and collection entries, experiments and
+  selected research projects. It has overview/focus views and shareable
+  selected-node URLs. The graph is a curated thematic map, not a citation
+  network or a formal statement of mathematical implication. The detailed
+  connection list exposes all first-hop links even when the visualization
+  limits the number of visible nodes.
+
+The existing static GitHub Pages workflow is unchanged. To maintain the new
+features, edit the following data sources:
+
+| Path | Purpose |
+| --- | --- |
+| `blog/catalog.js` | Article and collection catalogue |
+| `blog/resources.js` | Verified article resources and citation metadata |
+| `playground/labs-data.js` | Laboratory catalogue, topics and related articles |
+| `atlas/atlas-data.js` | Curated concepts, research entries and thematic edges |
+| `scripts/build-discovery.cjs` | Rebuild static resource panels, metadata, feed and sitemap |
+| `scripts/build-explore-links.cjs` | Rebuild reciprocal blog/lab/Atlas links |
+
+Run all four generators from the repository root, followed by their
+`--check` modes and `node --test tests/*.cjs`. Serve the site locally using the
+instructions below and review `blog.html`, `playground.html`,
+`playground/labs.html`, and `knowledge-atlas.html` on desktop and mobile.
+No added npm or server dependencies are required.
 
 ## CNN time-series classification post
 

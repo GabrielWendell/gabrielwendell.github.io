@@ -43,6 +43,33 @@
   <link rel="stylesheet" href="article.css" />
   <script src="catalog.js" defer></script>
   <script src="article.js" defer></script>
+  <!-- BLOG-DISCOVERY: head:start -->
+  <link rel="canonical" href="https://gabrielwendell.github.io/blog/von-neumann-elephant-part-1.html" />
+  <link rel="alternate" type="application/rss+xml" title="Gabriel Wendell – Blog RSS" href="../feed.xml" />
+  <meta name="author" content="Gabriel Wendell Celestino Rocha" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Gabriel Wendell – Blog" />
+  <meta property="og:title" content="The Elephant in the Room: Von Neumann and the Art of Overfitting" />
+  <meta property="og:description" content="From a famous joke in theoretical physics to overfitting, the bias–variance trade-off, Occam&#39;s razor, and an interactive experiment on polynomial regression." />
+  <meta property="og:url" content="https://gabrielwendell.github.io/blog/von-neumann-elephant-part-1.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Elephant in the Room: Von Neumann and the Art of Overfitting" />
+  <meta name="twitter:description" content="From a famous joke in theoretical physics to overfitting, the bias–variance trade-off, Occam&#39;s razor, and an interactive experiment on polynomial regression." />
+  <meta property="og:image" content="https://gabrielwendell.github.io/blog_assets/covers/overfitting.png" />
+  <meta property="og:image:alt" content="Low- and high-degree polynomial fits to noisy observations" />
+  <meta name="twitter:image" content="https://gabrielwendell.github.io/blog_assets/covers/overfitting.png" />
+  <meta name="twitter:image:alt" content="Low- and high-degree polynomial fits to noisy observations" />
+  <meta property="article:author" content="https://gabrielwendell.github.io/" />
+  <meta property="article:tag" content="machine-learning" />
+  <meta property="article:tag" content="overfitting" />
+  <meta property="article:tag" content="mathematical-physics" />
+  <meta property="article:tag" content="philosophy-of-science" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The Elephant in the Room: Von Neumann and the Art of Overfitting","mainEntityOfPage":{"@type":"WebPage","@id":"https://gabrielwendell.github.io/blog/von-neumann-elephant-part-1.html"},"description":"From a famous joke in theoretical physics to overfitting, the bias–variance trade-off, Occam's razor, and an interactive experiment on polynomial regression.","url":"https://gabrielwendell.github.io/blog/von-neumann-elephant-part-1.html","inLanguage":"en","author":{"@type":"Person","name":"Gabriel Wendell Celestino Rocha","url":"https://gabrielwendell.github.io/"},"image":"https://gabrielwendell.github.io/blog_assets/covers/overfitting.png","isPartOf":{"@type":"Blog","name":"Gabriel Wendell – Blog","url":"https://gabrielwendell.github.io/blog.html"},"keywords":"machine-learning, overfitting, mathematical-physics, philosophy-of-science"}</script>
+  <script src="reproducibility.js" defer></script>
+  <!-- BLOG-DISCOVERY: head:end -->
+  <!-- BLOG-EXPLORE: head:start -->
+  <link rel="stylesheet" href="explore-links.css" />
+  <!-- BLOG-EXPLORE: head:end -->
 </head>
 <body class="blog-post elephant-post">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -59,6 +86,7 @@
         <a href="../cv.html" class="nav-link">CV</a>
         <a href="../blog.html" class="nav-link active" aria-current="page">Blog</a>
         <a href="../playground.html" class="nav-link">Playground</a>
+        <a href="../knowledge-atlas.html" class="nav-link">Atlas</a>
       </nav>
     </div>
   </header>
@@ -178,6 +206,50 @@ for degree in range(14):
 </ol>
 
 </article>
+  <!-- BLOG-EXPLORE: links:start -->
+      <section class="blog-explore-panel blog-explore-article" aria-labelledby="blog-explore-title">
+        <div class="blog-explore-heading"><div>
+          <h2 id="blog-explore-title">Keep exploring</h2>
+          <p>Connect the article to mathematical concepts and associated experiments.</p>
+        </div><a class="blog-explore-action" href="../knowledge-atlas.html?node=article%3Avon-neumann-elephant-part-1&amp;view=focus">Explore this article in the Atlas →</a></div>
+        <div class="blog-explore-labs"><a class="blog-explore-lab" href="../playground/fourier-zoo.html"><span class="blog-explore-symbol" aria-hidden="true">∑</span><span><strong>Fourier Zoo</strong><small>Build, animate and morph contours with Fourier descriptors.</small></span><span aria-hidden="true">→</span></a></div>
+      </section>
+  <!-- BLOG-EXPLORE: links:end -->
+  <!-- BLOG-DISCOVERY: resources:start -->
+      <section class="article-resources" id="reproducibility" aria-labelledby="article-resources-title">
+        <h2 id="article-resources-title">Resources &amp; citation</h2>
+        <p>The example concerns synthetic regression data. The Python and browser programs explore polynomial fitting; differences in their implementations need not yield identical numerical outputs.</p>
+        <p><strong>Environment:</strong> Python 3 and NumPy.</p>
+        <h3>Code, data and reference material</h3>
+        <ul class="article-resource-links">
+          <li><a href="../python_codes/von_neumann_elephant/overfitting.py" download>Polynomial regression example</a> <span class="article-resource-type">Python</span></li>
+          <li><a href="../blog_assets/von_neumann_elephant/overfitting.js" download>Interactive implementation</a> <span class="article-resource-type">JavaScript</span></li>
+        </ul>
+        <details class="article-resource-commands">
+          <summary>Run the example locally</summary>
+          <p>In an isolated Python environment, run these commands from the repository root. Dependencies are not version-pinned unless specified above.</p>
+          <pre><code>python -m pip install numpy
+python python_codes/von_neumann_elephant/overfitting.py</code></pre>
+        </details>
+        <h3>How to cite this article</h3>
+        <p class="article-citation">Gabriel Wendell Celestino Rocha. <time datetime="2026-12">December 2026</time>. <cite>The Elephant in the Room: Von Neumann and the Art of Overfitting</cite>. Gabriel Wendell’s Blog. <a href="https://gabrielwendell.github.io/blog/von-neumann-elephant-part-1.html">Permanent article URL</a>.</p>
+        <details class="article-bibtex">
+          <summary>BibTeX citation</summary>
+          <label for="article-bibtex-text">Copy or select the citation below.</label>
+          <textarea id="article-bibtex-text" rows="9" spellcheck="false" readonly>@misc{rocha2026vonneumannelephantpart1,
+  author = {Rocha, Gabriel Wendell Celestino},
+  title = {{The Elephant in the Room: Von Neumann and the Art of Overfitting}},
+  year = {2026},
+  month = dec,
+  howpublished = {Gabriel Wendell&#39;s Blog},
+  url = {https://gabrielwendell.github.io/blog/von-neumann-elephant-part-1.html},
+  note = {Blog post}
+}</textarea>
+          <button type="button" class="article-copy-citation" hidden>Copy BibTeX</button>
+          <span class="article-copy-status" role="status" aria-live="polite"></span>
+        </details>
+      </section>
+  <!-- BLOG-DISCOVERY: resources:end -->
 
       <section class="section">
         <p class="section-intro">
@@ -200,6 +272,7 @@ for degree in range(14):
         <a href="../cv.html">CV</a>
         <a href="../blog.html">Blog</a>
         <a href="../playground.html">Playground</a>
+        <a href="../knowledge-atlas.html">Atlas</a>
       </div>
     </div>
   </footer>

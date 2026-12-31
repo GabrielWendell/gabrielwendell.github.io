@@ -227,7 +227,8 @@
       });
       section.appendChild(list);
     }
-    article.insertAdjacentElement("afterend", section);
+    const resourcePanel = column.querySelector("#reproducibility");
+    (resourcePanel || article).insertAdjacentElement("afterend", section);
   }
 
   function enhance() {
@@ -258,6 +259,11 @@
     const trail = el("nav", "article-breadcrumbs");
     trail.setAttribute("aria-label", "Blog navigation");
     trail.append(internalLink("blog.html", "← All articles"), el("span", "", "/"), internalLink("blog/collections.html", "Collections"));
+    if (document.getElementById("reproducibility")) {
+      const resourcesLink = el("a", "article-resources-link", "Resources & citation");
+      resourcesLink.href = "#reproducibility";
+      trail.append(el("span", "", "/"), resourcesLink);
+    }
     const toggle = el("button", "article-reading-toggle", "Reading mode");
     toggle.type = "button";
     toggle.setAttribute("aria-pressed", "false");

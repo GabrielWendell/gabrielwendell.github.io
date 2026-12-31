@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const {metadataHead} = require('./discovery-helpers.cjs');
 const root = path.resolve(__dirname, '..');
 const sandbox = {window: {}};
 vm.runInNewContext(fs.readFileSync(path.join(root, 'blog/catalog.js'), 'utf8'), sandbox, {filename: 'blog/catalog.js'});
@@ -13,12 +14,12 @@ const overviewPath = 'blog/collections.html';
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const rel = (from, to) => path.posix.relative(path.posix.dirname(from), to) || '.';
 const link = (from, to, text, attrs = '') => `<a href="${esc(rel(from, to))}"${attrs ? ' ' + attrs : ''}>${esc(text)}</a>`;
-const html = (title, description, dest, inner) => {
+const html = (title, description, dest, inner, cover) => {
   const makeLink = (item, label, extra = '') => link(dest, item, label, extra);
   const nav = [
     ['index.html', 'Home'], ['research.html', 'Research'], ['publications.html', 'Publications'],
     ['talks.html', 'Talks'], ['software.html', 'Software'], ['teaching.html', 'Teaching'],
-    ['cv.html', 'CV'], ['blog.html', 'Blog'], ['playground.html', 'Playground']
+    ['cv.html', 'CV'], ['blog.html', 'Blog'], ['playground.html', 'Playground'], ['knowledge-atlas.html', 'Atlas']
   ];
   const navLinks = nav.map(([p, name]) => makeLink(p, name, `class="nav-link${p === 'blog.html' ? ' active' : ''}"${p === 'blog.html' ? ' aria-current="true"' : ''}`)).join('\n        ');
   const footerLinks = nav.map(([p, name]) => makeLink(p, name)).join('\n        ');
@@ -30,6 +31,7 @@ const html = (title, description, dest, inner) => {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>${esc(title)} – Gabriel Wendell – Blog</title>
   <meta name="description" content="${esc(description)}" />
+${metadataHead({dest, title, description, cover})}
   <link rel="stylesheet" href="${rel(dest, 'style.css')}" />
   <link rel="stylesheet" href="${rel(dest, 'blog/collections.css')}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -168,5 +170,5 @@ function write(dest, content) {
   fs.writeFileSync(target, content, 'utf8');
   console.log(`Wrote ${dest}`);
 }
-write(overviewPath, html('Collections', 'Curated reading paths through Gabriel Wendell’s scientific research notes.', overviewPath, overview));
-for (const collection of catalog.collections) write(collection.path, html(collection.title, collection.description, collection.path, renderCollection(collection)));
+write(overviewPath, html('Collections', 'Curated reading paths through Gabriel Wendell’s scientific research notes.', overviewPath, overview, catalog.collections.find(c => c.id === catalog.featuredCollectionId)?.cover));
+for (const collection of catalog.collections) write(collection.path, html(collection.title, collection.description, collection.path, renderCollection(collection), collection.cover));

@@ -15,6 +15,27 @@
   <script src="mascot/mascot.js" defer></script>
   <script src="blog/catalog.js" defer></script>
   <script src="blog/index.js" defer></script>
+  <!-- BLOG-DISCOVERY: head:start -->
+  <link rel="canonical" href="https://gabrielwendell.github.io/blog.html" />
+  <link rel="alternate" type="application/rss+xml" title="Gabriel Wendell – Blog RSS" href="feed.xml" />
+  <meta name="author" content="Gabriel Wendell Celestino Rocha" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Gabriel Wendell – Blog" />
+  <meta property="og:title" content="Gabriel Wendell – Blog" />
+  <meta property="og:description" content="Research notes, mathematical essays and interactive computational experiments by Gabriel Wendell." />
+  <meta property="og:url" content="https://gabrielwendell.github.io/blog.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gabriel Wendell – Blog" />
+  <meta name="twitter:description" content="Research notes, mathematical essays and interactive computational experiments by Gabriel Wendell." />
+  <meta property="og:image" content="https://gabrielwendell.github.io/blog_assets/covers/fourier-menagerie.png" />
+  <meta property="og:image:alt" content="Fourier contours of an elephant and an owl" />
+  <meta name="twitter:image" content="https://gabrielwendell.github.io/blog_assets/covers/fourier-menagerie.png" />
+  <meta name="twitter:image:alt" content="Fourier contours of an elephant and an owl" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","name":"Gabriel Wendell – Blog","description":"Research notes, mathematical essays and interactive computational experiments by Gabriel Wendell.","url":"https://gabrielwendell.github.io/blog.html","inLanguage":"en","author":{"@type":"Person","name":"Gabriel Wendell Celestino Rocha","url":"https://gabrielwendell.github.io/"},"image":"https://gabrielwendell.github.io/blog_assets/covers/fourier-menagerie.png"}</script>
+  <!-- BLOG-DISCOVERY: head:end -->
+  <!-- BLOG-EXPLORE: head:start -->
+  <link rel="stylesheet" href="blog/explore-links.css" />
+  <!-- BLOG-EXPLORE: head:end -->
 </head>
 <body class="blog-index">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -31,6 +52,7 @@
         <a href="cv.html" class="nav-link">CV</a>
         <a href="blog.html" class="nav-link active" aria-current="page">Blog</a>
         <a href="playground.html" class="nav-link">Playground</a>
+        <a href="knowledge-atlas.html" class="nav-link">Atlas</a>
       </nav>
     </div>
   </header>
@@ -44,6 +66,9 @@
         <div class="blog-header-links">
           <a class="btn btn-outline" href="#browse">Browse articles</a>
           <a class="btn btn-outline" href="#collections">Explore collections</a>
+  <!-- BLOG-DISCOVERY: rss-link:start -->
+          <a class="btn btn-outline" href="feed.xml" type="application/rss+xml">RSS feed</a>
+  <!-- BLOG-DISCOVERY: rss-link:end -->
         </div>
       </header>
 
@@ -256,6 +281,17 @@
         </div>
       </section>
 
+  <!-- BLOG-EXPLORE: links:start -->
+      <section class="blog-section blog-explore-panel" id="scientific-playground" aria-labelledby="blog-explore-title">
+        <div class="blog-explore-heading"><div><h2 id="blog-explore-title">From theory to experiment</h2><p>Try a scientific model yourself, then follow its connections in the Knowledge Atlas.</p></div><div class="blog-explore-actions"><a class="blog-explore-action" href="playground.html">All experiments →</a><a class="blog-explore-action" href="knowledge-atlas.html">Knowledge Atlas →</a></div></div>
+        <div class="blog-explore-labs"><a class="blog-explore-lab" href="playground/fourier-zoo.html"><span class="blog-explore-symbol" aria-hidden="true">∑</span><span><strong>Fourier Zoo</strong><small>Build, animate and morph contours with Fourier descriptors.</small></span><span aria-hidden="true">→</span></a>
+<a class="blog-explore-lab" href="playground/labs.html#ising"><span class="blog-explore-symbol" aria-hidden="true">σ</span><span><strong>Ising Lab</strong><small>Observe magnetic domains and fluctuations in a finite two-dimensional spin lattice.</small></span><span aria-hidden="true">→</span></a>
+<a class="blog-explore-lab" href="playground/labs.html#topology"><span class="blog-explore-symbol" aria-hidden="true">β</span><span><strong>Topology Lab</strong><small>Follow components and loops in a Vietoris–Rips complex as the distance threshold grows.</small></span><span aria-hidden="true">→</span></a>
+<a class="blog-explore-lab" href="playground/labs.html#chaos"><span class="blog-explore-symbol" aria-hidden="true">λ</span><span><strong>Chaos Lab</strong><small>Explore the logistic map and its transition from fixed points to periodic or chaotic dynamics.</small></span><span aria-hidden="true">→</span></a>
+<a class="blog-explore-lab" href="playground/labs.html#mhd"><span class="blog-explore-symbol" aria-hidden="true">B</span><span><strong>MHD Lab</strong><small>Study the phase, propagation and energy of a linear ideal-MHD Alfvén wave.</small></span><span aria-hidden="true">→</span></a>
+<a class="blog-explore-lab" href="playground/labs.html#exoplanet"><span class="blog-explore-symbol" aria-hidden="true">⊕</span><span><strong>Exoplanet Lab</strong><small>Generate a uniform-star transit light curve and inspect its delay-coordinate embedding.</small></span><span aria-hidden="true">→</span></a></div>
+      </section>
+  <!-- BLOG-EXPLORE: links:end -->
       <section class="blog-section blog-about" aria-labelledby="about-blog-title">
         <h2 id="about-blog-title">About this blog</h2>
         <p>These posts are primarily for learning and sharing ideas. They may contain incomplete results, toy models, and work in progress. If you spot an error or want to discuss something, feel free to <a href="mailto:gabrielwendell@fisica.ufrn.br">send me an email</a>.</p>
@@ -276,6 +312,7 @@
         <a href="cv.html">CV</a>
         <a href="blog.html">Blog</a>
         <a href="playground.html">Playground</a>
+        <a href="knowledge-atlas.html">Atlas</a>
       </div>
     </div>
   </footer>

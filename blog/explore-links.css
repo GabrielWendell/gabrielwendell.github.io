@@ -1,0 +1,19 @@
+/* Reciprocal blog/Playground/Atlas discovery panels; no global CSS overrides. */
+:is(.blog-index,.blog-post) .blog-explore-panel{padding:clamp(1rem,2.7vw,1.45rem);border:1px solid #3b5876;border-radius:1rem;background:linear-gradient(145deg,#142641,#0d182b 73%);color:#e5edf8;min-width:0}
+.blog-post .blog-explore-panel{max-width:900px;margin:1.4rem auto}
+.blog-post.article-enhanced .blog-explore-panel{max-width:none;margin:1.4rem 0}
+.blog-explore-heading{display:flex;justify-content:space-between;gap:.8rem;align-items:flex-start;flex-wrap:wrap;margin-bottom:.8rem}
+.blog-explore-heading h2{font-size:1.25rem;letter-spacing:-.02em}
+.blog-explore-heading p,.blog-explore-note{font-size:.86rem;color:#c0d0e5;margin-top:.3rem;line-height:1.6}
+.blog-explore-actions{display:flex;gap:.45rem;flex-wrap:wrap}
+.blog-explore-action{font-size:.81rem;font-weight:650;display:inline-flex;align-items:center;border:1px solid #5c7d9e;border-radius:.55rem;padding:.45rem .7rem;text-decoration:none;color:#b9e9ff;background:#112139}
+.blog-explore-action:hover{border-color:#8fddff;background:#1e3955;text-decoration:none}
+.blog-explore-labs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.blog-explore-lab{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:.55rem;align-items:center;padding:.68rem;border:1px solid #344d6b;border-radius:.6rem;background:#0c192b;color:#dcecff;text-decoration:none}
+.blog-explore-lab:hover{background:#1b3049;border-color:#88d4f6;text-decoration:none}
+.blog-explore-lab strong{font-size:.88rem;color:#dff1ff;display:block}
+.blog-explore-lab small{font-size:.74rem;line-height:1.4;color:#bbcee3;display:block;margin-top:.19rem}
+.blog-explore-symbol{display:grid;place-items:center;color:#a4dcff;background:#243d59;border-radius:.55rem;width:2rem;height:2rem;font-weight:650;font-size:1.1rem}
+.blog-explore-panel :is(a,button):focus-visible{outline:2px solid #b4e9ff;outline-offset:3px}
+@media(max-width:650px){.blog-explore-labs{grid-template-columns:1fr}}
+@media print{.blog-post .blog-explore-panel{display:none!important}}

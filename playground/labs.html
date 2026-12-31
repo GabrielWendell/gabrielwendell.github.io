@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scientific Labs – Gabriel Wendell</title>
+  <meta name="description" content="Hands-on, reproducible demonstrations of Ising spins, Vietoris–Rips homology, logistic-map dynamics, Alfvén waves and planetary transits.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../mascot/mascot.css">
+  <link rel="stylesheet" href="playground.css">
+  <link rel="stylesheet" href="labs.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="../mascot/mascot.js" defer></script>
+  <script src="labs-data.js" defer></script>
+  <script src="labs-core.js" defer></script>
+  <script src="labs-app.js" defer></script>
+</head>
+<body class="playground-page scientific-labs-page">
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="site-header"><div class="container nav-container">
+      <a href="../index.html" class="brand">Gabriel Wendell</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../research.html" class="nav-link">Research</a>
+        <a href="../publications.html" class="nav-link">Publications</a>
+        <a href="../talks.html" class="nav-link">Talks</a>
+        <a href="../software.html" class="nav-link">Software</a>
+        <a href="../teaching.html" class="nav-link">Teaching</a>
+        <a href="../cv.html" class="nav-link">CV</a>
+        <a href="../blog.html" class="nav-link">Blog</a>
+        <a href="../playground.html" class="nav-link active" aria-current="page">Playground</a>
+        <a href="../knowledge-atlas.html" class="nav-link">Atlas</a>
+      </nav>
+  </div></header>
+  <main id="main-content" tabindex="-1"><div class="container pg-container">
+  <header class="playground-heading labs-heading">
+    <p><a href="../playground.html">← Playground</a></p>
+    <h1 class="page-title">Scientific Labs</h1>
+    <p>Five self-contained scientific experiments that run locally in your browser. Change parameters, inspect the results, and connect each model to research and mathematical reading.</p>
+  </header>
+  <nav class="lab-nav" aria-label="Choose a scientific lab">
+    <a href="#ising" data-select-lab="ising"><span>σ</span> Ising</a>
+    <a href="#topology" data-select-lab="topology"><span>β</span> Topology</a>
+    <a href="#chaos" data-select-lab="chaos"><span>λ</span> Chaos</a>
+    <a href="#mhd" data-select-lab="mhd"><span>B</span> MHD</a>
+    <a href="#exoplanet" data-select-lab="exoplanet"><span>⊕</span> Exoplanet</a>
+    <a href="fourier-zoo.html"><span>∑</span> Fourier Zoo ↗</a>
+  </nav>
+  <noscript><p class="lab-note">JavaScript is required for the interactive plots and controls. Model equations, assumptions, and reading recommendations remain available below.</p></noscript>
+<section class="lab-experiment" id="ising" aria-labelledby="ising-title" data-lab-panel>
+  <header class="lab-experiment-heading">
+    <div><h2 id="ising-title">Ising Lab</h2><p>A finite ferromagnet: how temperature and a magnetic field change a lattice of interacting spins.</p></div>
+    <span class="lab-model-label">Model + experiment</span>
+  </header>
+  <div class="lab-workspace">
+    <aside class="lab-parameters" aria-label="Ising Lab parameters"><h3>Parameters</h3><div class="lab-control"><div class="lab-range-head"><label for="ising-temp">Temperature k<sub>B</sub>T/J</label> <output for="ising-temp" id="ising-temp-value">2.25</output></div><input type="range" id="ising-temp" min="0.5" max="5" step="0.05" value="2.25"></div><div class="lab-control"><div class="lab-range-head"><label for="ising-field">Field h/J</label> <output for="ising-field" id="ising-field-value">0</output></div><input type="range" id="ising-field" min="-1" max="1" step="0.05" value="0"></div><div class="lab-control"><label for="ising-seed">Random seed</label><input id="ising-seed" type="number" min="0" max="4294967295" step="1" value="23" inputmode="numeric"></div><div class="lab-control"><label for="ising-start">Initial state</label><select id="ising-start"><option value="random">Random spins</option><option value="ordered">All spins up</option></select></div><div class="lab-actions"><button id="ising-run" type="button" class="pg-button primary" aria-pressed="false">Run</button><button id="ising-step" type="button" class="pg-button">One sweep</button><button id="ising-reset" type="button" class="pg-button">Reset</button></div></aside>
+    <div class="lab-visuals"><div class="lab-plot"><h3>32 × 32 periodic lattice</h3><canvas id="ising-grid" width="400" height="400" role="img" aria-label="Ising spin lattice: light blue spins up, purple spins down">Ising spin lattice: light blue spins up, purple spins down. The numeric summaries and model description below provide an alternative.</canvas></div><div class="lab-plot"><h3>Recent magnetization</h3><canvas id="ising-trace" width="460" height="285" role="img" aria-label="Magnetization per spin versus Monte Carlo sweeps">Magnetization per spin versus Monte Carlo sweeps. The numeric summaries and model description below provide an alternative.</canvas></div><div class="lab-legend"><span><i class="lab-swatch cyan"></i> s = +1</span><span><i class="lab-swatch violet"></i> s = −1</span><span>Time is Monte Carlo sweeps, not physical time.</span></div></div>
+  </div>
+  <dl class="lab-metrics" aria-label="Ising Lab numerical summary"><div><dt>Sweeps</dt><dd id="ising-sweeps">0</dd></div><div><dt>Magnetization m</dt><dd id="ising-m">—</dd></div><div><dt>Energy / spin (J)</dt><dd id="ising-energy">—</dd></div><div><dt>Accepted flips</dt><dd id="ising-accept">—</dd></div></dl>
+  <details class="lab-theory"><summary>Model, assumptions and suggested experiment</summary><p class="lab-equation">E/J = −Σ<sub>⟨ij⟩</sub>s<sub>i</sub>s<sub>j</sub> − (h/J)Σ<sub>i</sub>s<sub>i</sub>; acceptance = min(1, exp(−ΔE/k<sub>B</sub>T)).</p><p>Nearest-neighbor square lattice, periodic boundaries, J &gt; 0. Each sweep makes 1024 randomly selected single-spin flip attempts. All quantities shown are instantaneous; this is not an equilibrium estimate or a critical-temperature measurement. </p><p><strong>Try:</strong> reset with all spins up and h = 0, then compare the disorder after 100 sweeps at T = 1 and T = 4. At zero field the infinite square-lattice model has a transition at k<sub>B</sub>T<sub>c</sub>/J ≈ 2.269, but the finite simulation rounds it.</p></details>
+  <div class="lab-reading"><h3>Continue exploring</h3><a class="lab-related" href="../research.html#topic-phase-transitions">Research: phase transitions <span aria-hidden="true">→</span></a><a class="lab-related" href="../research.html#topic-barkhausen">Research: Barkhausen noise <span aria-hidden="true">→</span></a><a class="lab-related" href="../knowledge-atlas.html?node=lab%3Aising&amp;view=focus">Explore this experiment in the Atlas <span aria-hidden="true">→</span></a></div>
+</section>
+<section class="lab-experiment" id="topology" aria-labelledby="topology-title" data-lab-panel>
+  <header class="lab-experiment-heading">
+    <div><h2 id="topology-title">Topology Lab</h2><p>Compute the homology of a Vietoris–Rips complex directly from an evolving distance threshold.</p></div>
+    <span class="lab-model-label">Model + experiment</span>
+  </header>
+  <div class="lab-workspace">
+    <aside class="lab-parameters" aria-label="Topology Lab parameters"><h3>Parameters</h3><div class="lab-control"><div class="lab-range-head"><label for="topology-shape">Point cloud</label><select id="topology-shape"><option value="circle">Noisy circle</option><option value="clusters">Two clusters</option><option value="random">Random points</option></select></div><div class="lab-control"><label for="topology-seed">Random seed</label><input id="topology-seed" type="number" min="0" max="4294967295" step="1" value="23" inputmode="numeric"></div><div class="lab-control"><label for="topology-eps">Threshold ε</label> <output for="topology-eps" id="topology-eps-value">0.42</output></div><input type="range" id="topology-eps" min="0" max="1.8" step="0.01" value="0.42"></div><div class="lab-actions"><button id="topology-reset" type="button" class="pg-button primary">Reset cloud</button></div></aside>
+    <div class="lab-visuals"><div class="lab-plot"><h3>Point cloud + simplices</h3><canvas id="topology-cloud" width="400" height="360" role="img" aria-label="Vietoris–Rips complex of 18 two-dimensional points, edges and filled triangles">Vietoris–Rips complex of 18 two-dimensional points, edges and filled triangles. The numeric summaries and model description below provide an alternative.</canvas></div><div class="lab-plot"><h3>Betti numbers versus scale</h3><canvas id="topology-curve" width="460" height="310" role="img" aria-label="Exact stepwise Betti numbers beta zero and beta one versus distance threshold">Exact stepwise Betti numbers beta zero and beta one versus distance threshold. The numeric summaries and model description below provide an alternative.</canvas></div><div class="lab-legend"><span><i class="lab-swatch cyan"></i> β₀</span><span><i class="lab-swatch violet"></i> β₁</span><span>White points · blue edges · shaded 2-simplices</span></div></div>
+  </div>
+  <dl class="lab-metrics" aria-label="Topology Lab numerical summary"><div><dt>β₀ · components</dt><dd id="topology-b0">—</dd></div><div><dt>β₁ · loops</dt><dd id="topology-b1">—</dd></div><div><dt>Edges</dt><dd id="topology-edges">—</dd></div><div><dt>Triangles</dt><dd id="topology-triangles">—</dd></div></dl>
+  <details class="lab-theory"><summary>Model, assumptions and suggested experiment</summary><p class="lab-equation">β₀ = # connected components; β₁ = E − V + β₀ − rank<sub>𝔽₂</sub>(∂₂).</p><p>For each threshold ε, include every edge of length ≤ ε and every triangle whose three edges exist. Compute β₀ by union–find and β₁ using the rank of the triangle-to-edge boundary over the two-element field. Higher-dimensional simplices do not affect these two groups. The Betti curves are evaluated at actual edge lengths, not a binned approximation. These are rank summaries versus scale, not a persistence barcode.</p><p><strong>Try:</strong> increase ε for the circle cloud. The components merge, a long loop appears, and at larger scales it is filled by triangles. Compare with two clusters.</p></details>
+  <div class="lab-reading"><h3>Continue exploring</h3><a class="lab-related" href="../blog/topological_light_curves.html">Topological representation of light curves <span aria-hidden="true">→</span></a><a class="lab-related" href="../blog/topological_stellar_spectra.html">Stellar spectra and persistent homology <span aria-hidden="true">→</span></a><a class="lab-related" href="../blog/topological-representation-of-exoplanet-transits.html">Exoplanet transits <span aria-hidden="true">→</span></a><a class="lab-related" href="../blog/why-cant-i-take-my-underwear-off-topologically.html">Topology of a pair of pants <span aria-hidden="true">→</span></a><a class="lab-related" href="../research.html#approach">Research: topological methods <span aria-hidden="true">→</span></a><a class="lab-related" href="../knowledge-atlas.html?node=lab%3Atopology&amp;view=focus">Explore this experiment in the Atlas <span aria-hidden="true">→</span></a></div>
+</section>
+<section class="lab-experiment" id="chaos" aria-labelledby="chaos-title" data-lab-panel>
+  <header class="lab-experiment-heading">
+    <div><h2 id="chaos-title">Chaos Lab</h2><p>An elementary nonlinear recurrence exposes periodic windows, bifurcations and sensitivity to initial conditions.</p></div>
+    <span class="lab-model-label">Model + experiment</span>
+  </header>
+  <div class="lab-workspace">
+    <aside class="lab-parameters" aria-label="Chaos Lab parameters"><h3>Parameters</h3><div class="lab-control"><div class="lab-range-head"><label for="chaos-r">Control parameter r</label> <output for="chaos-r" id="chaos-r-value">3.83</output></div><input type="range" id="chaos-r" min="2.5" max="4" step="0.001" value="3.83"></div><div class="lab-control"><div class="lab-range-head"><label for="chaos-x0">Initial x₀</label> <output for="chaos-x0" id="chaos-x0-value">0.347</output></div><input type="range" id="chaos-x0" min="0.01" max="0.99" step="0.001" value="0.347"></div><div class="lab-actions"><button id="chaos-reset" type="button" class="pg-button primary">Reset</button></div></aside>
+    <div class="lab-visuals"><div class="lab-plot"><h3>Two nearby trajectories</h3><canvas id="chaos-orbit" width="480" height="320" role="img" aria-label="Logistic iterates versus iteration index for two initial conditions">Logistic iterates versus iteration index for two initial conditions. The numeric summaries and model description below provide an alternative.</canvas></div><div class="lab-plot"><h3>Bifurcation diagram</h3><canvas id="chaos-bifurcation" width="480" height="320" role="img" aria-label="Logistic map asymptotic samples versus parameter r, with selected r marked">Logistic map asymptotic samples versus parameter r, with selected r marked. The numeric summaries and model description below provide an alternative.</canvas></div><div class="lab-legend"><span><i class="lab-swatch cyan"></i> x₀</span><span><i class="lab-swatch violet"></i> x₀ + 10⁻⁶</span><span>Vertical marker = selected r.</span></div></div>
+  </div>
+  <dl class="lab-metrics" aria-label="Chaos Lab numerical summary"><div><dt>Finite-time λ</dt><dd id="chaos-lyap">—</dd></div><div><dt>x₁₀₀</dt><dd id="chaos-last">—</dd></div><div><dt>|Δx₁₀₀|</dt><dd id="chaos-distance">—</dd></div></dl>
+  <details class="lab-theory"><summary>Model, assumptions and suggested experiment</summary><p class="lab-equation">x<sub>n+1</sub> = r x<sub>n</sub>(1 − x<sub>n</sub>), λ ≈ (1/N) Σ log|r (1 − 2 x<sub>n</sub>)|.</p><p>The orbit plot uses n = 0,…,100. λ is an estimate from 500 iterates after a 200-step burn-in; finite samples and numerical precision matter, especially near bifurcations. The bifurcation plot uses 320 r values, a fixed x₀ = 0.347123, 230 discarded steps and 50 retained iterates per value. A positive finite-time estimate alone is not a proof of chaos.</p><p><strong>Try:</strong> compare r = 2.9, 3.2, 3.83 and 3.99. Notice that period windows interrupt apparently chaotic regions.</p></details>
+  <div class="lab-reading"><h3>Continue exploring</h3><a class="lab-related" href="../blog/topological_light_curves.html">Time-series and delay-embedding mathematics <span aria-hidden="true">→</span></a><a class="lab-related" href="../research.html#topic-complex-systems">Research: complex systems <span aria-hidden="true">→</span></a><a class="lab-related" href="../knowledge-atlas.html?node=lab%3Achaos&amp;view=focus">Explore this experiment in the Atlas <span aria-hidden="true">→</span></a></div>
+</section>
+<section class="lab-experiment" id="mhd" aria-labelledby="mhd-title" data-lab-panel>
+  <header class="lab-experiment-heading">
+    <div><h2 id="mhd-title">MHD Lab</h2><p>Explore one right-going transverse Alfvén wave in a uniform, ideal magnetohydrodynamic plasma.</p></div>
+    <span class="lab-model-label">Model + experiment</span>
+  </header>
+  <div class="lab-workspace">
+    <aside class="lab-parameters" aria-label="MHD Lab parameters"><h3>Parameters</h3><div class="lab-control"><div class="lab-range-head"><label for="mhd-b">Background field B₀</label> <output for="mhd-b" id="mhd-b-value">1</output></div><input type="range" id="mhd-b" min="0.5" max="2.5" step="0.05" value="1"></div><div class="lab-control"><div class="lab-range-head"><label for="mhd-rho">Density ρ₀</label> <output for="mhd-rho" id="mhd-rho-value">1</output></div><input type="range" id="mhd-rho" min="0.5" max="3" step="0.05" value="1"></div><div class="lab-control"><div class="lab-range-head"><label for="mhd-amplitude">Relative amplitude A</label> <output for="mhd-amplitude" id="mhd-amplitude-value">0.12</output></div><input type="range" id="mhd-amplitude" min="0.02" max="0.2" step="0.01" value="0.12"></div><div class="lab-control"><div class="lab-range-head"><label for="mhd-k">Wavenumber k</label> <output for="mhd-k" id="mhd-k-value">2</output></div><input type="range" id="mhd-k" min="1" max="5" step="1" value="2"></div><div class="lab-control"><div class="lab-range-head"><label for="mhd-t">Normalized time t</label> <output for="mhd-t" id="mhd-t-value">0</output></div><input type="range" id="mhd-t" min="0" max="10" step="0.01" value="0"></div><div class="lab-actions"><button id="mhd-run" type="button" class="pg-button primary" aria-pressed="false">Animate</button><button id="mhd-reset" type="button" class="pg-button">Reset</button></div></aside>
+    <div class="lab-visuals"><div class="lab-plot"><h3>Normalized transverse fields</h3><canvas id="mhd-wave" width="630" height="380" role="img" aria-label="Transverse magnetic and velocity perturbations against normalized x">Transverse magnetic and velocity perturbations against normalized x. The numeric summaries and model description below provide an alternative.</canvas></div><div class="lab-plot"><h3>Field-line geometry (illustrative)</h3><canvas id="mhd-field" width="470" height="300" role="img" aria-label="Perturbed magnetic field line shape at the current wave phase">Perturbed magnetic field line shape at the current wave phase. The numeric summaries and model description below provide an alternative.</canvas></div><div class="lab-legend"><span><i class="lab-swatch cyan"></i> δBᵧ/B₀</span><span><i class="lab-swatch violet"></i> δvᵧ/vₐ</span><span>Spatial domain: x ∈ [0, 2π].</span></div></div>
+  </div>
+  <dl class="lab-metrics" aria-label="MHD Lab numerical summary"><div><dt>Alfvén speed vₐ</dt><dd id="mhd-va">—</dd></div><div><dt>Angular frequency ω</dt><dd id="mhd-omega">—</dd></div><div><dt>Mean magnetic energy</dt><dd id="mhd-mag">—</dd></div><div><dt>Mean kinetic energy</dt><dd id="mhd-kin">—</dd></div></dl>
+  <details class="lab-theory"><summary>Model, assumptions and suggested experiment</summary><p class="lab-equation">v<sub>A</sub> = B₀/√ρ₀, ω = k v<sub>A</sub>, δB<sub>y</sub> = A B₀ sin(kx − ωt), δv<sub>y</sub> = −δB<sub>y</sub>/√ρ₀.</p><p>Normalized units with μ₀ = 1, positive B₀ along x, constant density, infinitesimal-amplitude linearization, no resistivity or viscosity. The phase-averaged perturbation energy densities are ⟨δBᵧ²/2⟩ = ⟨ρ₀δvᵧ²/2⟩ = A²B₀²/4. The upper amplitude limit is only illustrative; this is not a nonlinear MHD solver, instability calculation or prediction of reconnection.</p><p><strong>Try:</strong> double B₀ at fixed ρ₀ and k, then quadruple density relative to a low-density reference. Verify vₐ ∝ B₀ρ₀<sup>−1/2</sup>. The field-line curves integrate dy/dx = δBᵧ/B₀ at a fixed t and are plotted with the transverse displacement magnified for visibility.</p></details>
+  <div class="lab-reading"><h3>Continue exploring</h3><a class="lab-related" href="../research.html#topic-mhd">Research: magnetohydrodynamics <span aria-hidden="true">→</span></a><a class="lab-related" href="../knowledge-atlas.html?node=lab%3Amhd&amp;view=focus">Explore this experiment in the Atlas <span aria-hidden="true">→</span></a></div>
+</section>
+<section class="lab-experiment" id="exoplanet" aria-labelledby="exoplanet-title" data-lab-panel>
+  <header class="lab-experiment-heading">
+    <div><h2 id="exoplanet-title">Exoplanet Lab</h2><p>Generate a simple photometric transit and examine the resulting delay-coordinate geometry.</p></div>
+    <span class="lab-model-label">Model + experiment</span>
+  </header>
+  <div class="lab-workspace">
+    <aside class="lab-parameters" aria-label="Exoplanet Lab parameters"><h3>Parameters</h3><div class="lab-control"><div class="lab-range-head"><label for="exo-k">Radius ratio Rₚ/R★</label> <output for="exo-k" id="exo-k-value">0.12</output></div><input type="range" id="exo-k" min="0.03" max="0.25" step="0.005" value="0.12"></div><div class="lab-control"><div class="lab-range-head"><label for="exo-impact">Impact parameter b/R★</label> <output for="exo-impact" id="exo-impact-value">0.35</output></div><input type="range" id="exo-impact" min="0" max="1.25" step="0.01" value="0.35"></div><div class="lab-control"><div class="lab-range-head"><label for="exo-delay">Delay τ (samples)</label> <output for="exo-delay" id="exo-delay-value">15</output></div><input type="range" id="exo-delay" min="1" max="55" step="1" value="15"></div><div class="lab-actions"><button id="exo-reset" type="button" class="pg-button primary">Reset</button></div></aside>
+    <div class="lab-visuals"><div class="lab-plot"><h3>Normalized transit light curve</h3><canvas id="exo-curve" width="500" height="340" role="img" aria-label="Normalized flux versus projected horizontal coordinate in stellar radii">Normalized flux versus projected horizontal coordinate in stellar radii. The numeric summaries and model description below provide an alternative.</canvas></div><div class="lab-plot"><h3>Delay embedding</h3><canvas id="exo-embedding" width="450" height="340" role="img" aria-label="Flux at sample i plus delay versus flux at sample i">Flux at sample i plus delay versus flux at sample i. The numeric summaries and model description below provide an alternative.</canvas></div><div class="lab-legend"><span><i class="lab-swatch cyan"></i> Uniform-disk flux</span><span><i class="lab-swatch violet"></i> Delay pairs (color follows sample order)</span></div></div>
+  </div>
+  <dl class="lab-metrics" aria-label="Exoplanet Lab numerical summary"><div><dt>Transit depth (ppm)</dt><dd id="exo-depth">—</dd></div><div><dt>Minimum flux</dt><dd id="exo-min">—</dd></div><div><dt>Geometry</dt><dd id="exo-type">—</dd></div><div><dt>Embedding points</dt><dd id="exo-pairs">—</dd></div></dl>
+  <details class="lab-theory"><summary>Model, assumptions and suggested experiment</summary><p class="lab-equation">F(x) = 1 − area(D★ ∩ Dₚ)/π, d = √(x² + b²), X<sub>i</sub> = (F<sub>i</sub>, F<sub>i+τ</sub>).</p><p>Exact overlap of two opaque circular disks in projection, uniform stellar surface brightness, R★ = 1, constant projected orbital speed across the local chord and 241 uniformly spaced samples. No limb darkening, instrumental noise, eccentricity or acceleration; the article treats a more realistic light-curve model. This delay plot is a geometric representation, not proof of successful classification or evidence of a physical dynamical attractor.</p><p><strong>Try:</strong> increase radius ratio with a fully crossing chord and compare depth ≈ (Rₚ/R★)². Then move toward a grazing or absent transit; alter τ and observe how the delay geometry changes.</p></details>
+  <div class="lab-reading"><h3>Continue exploring</h3><a class="lab-related" href="../blog/topological-representation-of-exoplanet-transits.html">Topological representation of exoplanet transits <span aria-hidden="true">→</span></a><a class="lab-related" href="../blog/topological_light_curves.html">Topological representation of light curves <span aria-hidden="true">→</span></a><a class="lab-related" href="../research.html#astronomical">Research: astrophysics <span aria-hidden="true">→</span></a><a class="lab-related" href="../knowledge-atlas.html?node=lab%3Aexoplanet&amp;view=focus">Explore this experiment in the Atlas <span aria-hidden="true">→</span></a></div>
+</section>  <p class="lab-note">These demonstrations are educational and intentionally limited. All models and controls run on your device, require no account, and do not upload any data. <a href="labs-core.js">Inspect the numerical model source</a> or <a href="../blog.html">browse all mathematical articles</a>.</p>
+</div></main>
+<footer class="site-footer"><div class="footer-inner">
+      <div>© <span id="year">2026</span> Gabriel Wendell Celestino Rocha.</div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../research.html">Research</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../talks.html">Talks</a>
+        <a href="../software.html">Software</a>
+        <a href="../teaching.html">Teaching</a>
+        <a href="../cv.html">CV</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../playground.html">Playground</a>
+        <a href="../knowledge-atlas.html">Atlas</a>
+      </div>
+  </div></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+</body>
+</html>

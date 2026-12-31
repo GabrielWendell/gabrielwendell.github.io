@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Gabriel Wendell – Blog</title>
+    <link>https://gabrielwendell.github.io/blog.html</link>
+    <description>Scientific research notes, mathematical essays and interactive computational experiments.</description>
+    <language>en</language>
+    <atom:link href="https://gabrielwendell.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Drawing a Mathematical Menagerie: From Von Neumann’s Elephant to Fourier Animals</title>
+      <link>https://gabrielwendell.github.io/blog/von-neumann-elephant-part-2.html</link>
+      <guid isPermaLink="true">https://gabrielwendell.github.io/blog/von-neumann-elephant-part-2.html</guid>
+      <description>Reconstruct the classic elephant and create an owl, fox, and whale using Fourier descriptors, interactive harmonic controls, and animated contour deformations.</description>
+      <dc:creator>Gabriel Wendell Celestino Rocha</dc:creator>
+      <dc:date>2026-12</dc:date>
+      <category>Topology &amp; Geometry</category>
+      <category>Pure Mathematics</category>
+      <category>Scientific Computing</category>
+    </item>
+    <item>
+      <title>The Elephant in the Room: Von Neumann and the Art of Overfitting</title>
+      <link>https://gabrielwendell.github.io/blog/von-neumann-elephant-part-1.html</link>
+      <guid isPermaLink="true">https://gabrielwendell.github.io/blog/von-neumann-elephant-part-1.html</guid>
+      <description>From a famous joke in theoretical physics to overfitting, the bias–variance trade-off, Occam&#39;s razor, and an interactive experiment on polynomial regression.</description>
+      <dc:creator>Gabriel Wendell Celestino Rocha</dc:creator>
+      <dc:date>2026-12</dc:date>
+      <category>Machine Learning</category>
+      <category>Mathematical Physics</category>
+      <category>Scientific Computing</category>
+    </item>
+    <item>
+      <title>1D versus 2D CNNs for Time-Series Classification</title>
+      <link>https://gabrielwendell.github.io/blog/cnn_1d_vs_2d_time_series.html</link>
+      <guid isPermaLink="true">https://gabrielwendell.github.io/blog/cnn_1d_vs_2d_time_series.html</guid>
+      <description>Compare numerical sequences and pixel plots through information-preserving encodings, computational bounds, and reproducible CNN experiments on synthetic time series.</description>
+      <dc:creator>Gabriel Wendell Celestino Rocha</dc:creator>
+      <dc:date>2026-11-21</dc:date>
+      <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
+      <category>Machine Learning</category>
+      <category>Scientific Computing</category>
+    </item>
+    <item>
+      <title>Why Do Finite Fields Have Prime-Power Size?</title>
+      <link>https://gabrielwendell.github.io/blog/finite_field.html</link>
+      <guid isPermaLink="true">https://gabrielwendell.github.io/blog/finite_field.html</guid>
+      <description>A combinatorial route from unique factorization to an Euler-product generating function, Möbius inversion, and the existence of irreducible polynomials of every degree over finite prime fields.</description>
+      <dc:creator>Gabriel Wendell Celestino Rocha</dc:creator>
+      <dc:date>2026-09-16</dc:date>
+      <pubDate>Wed, 16 Sep 2026 00:00:00 GMT</pubDate>
+      <category>Pure Mathematics</category>
+    </item>
+    <item>
+      <title>Why Can&#39;t I Take My Underwear Off While Wearing Pants? (Topologically)</title>
+      <link>https://gabrielwendell.github.io/blog/why-cant-i-take-my-underwear-off-topologically.html</link>
+      <guid isPermaLink="true">https://gabrielwendell.github.io/blog/why-cant-i-take-my-underwear-off-topologically.html</guid>
+      <description>A playful but rigorous investigation of an everyday puzzle using pair-of-pants surfaces, fundamental groups, knot theory, spatial graphs, Alexander duality, and ambient isotopy.</description>
+      <dc:creator>Gabriel Wendell Celestino Rocha</dc:creator>
+      <dc:date>2026-09-04</dc:date>
+      <pubDate>Fri, 04 Sep 2026 00:00:00 GMT</pubDate>
+      <category>Topology &amp; Geometry</category>
+      <category>Pure Mathematics</category>
+      <category>Scientific Curiosities</category>
+    </item>
+    <item>
+      <title>A Topological Representation of Exoplanet Transits</title>
+      <link>https://gabrielwendell.github.io/blog/topological-representation-of-exoplanet-transits.html</link>
+      <guid isPermaLink="true">https://gabrielwendell.github.io/blog/topological-representation-of-exoplanet-transits.html</guid>
+      <description>From a limb-darkened exoplanet transit light curve to a delay-coordinate point cloud and persistent homology, with an interactive demonstration and reproducible Python example.</description>
+      <dc:creator>Gabriel Wendell Celestino Rocha</dc:creator>
+      <dc:date>2026-08-28</dc:date>
+      <pubDate>Fri, 28 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Astrophysics</category>
+      <category>Topology &amp; Geometry</category>
+      <category>Scientific Computing</category>
+    </item>
+    <item>
+      <title>Topological Representation of Stellar Spectra</title>
+      <link>https://gabrielwendell.github.io/blog/topological_stellar_spectra.html</link>
+      <guid isPermaLink="true">https://gabrielwendell.github.io/blog/topological_stellar_spectra.html</guid>
+      <description>How can an absorption spectrum be converted into a multiscale topological object? We build the construction from first principles and test it on a reproducible synthetic spectrum near the Mg I b triplet.</description>
+      <dc:creator>Gabriel Wendell Celestino Rocha</dc:creator>
+      <dc:date>2026-08-20</dc:date>
+      <pubDate>Thu, 20 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Astrophysics</category>
+      <category>Topology &amp; Geometry</category>
+      <category>Scientific Computing</category>
+    </item>
+    <item>
+      <title>Topological Representation of Light Curves</title>
+      <link>https://gabrielwendell.github.io/blog/topological_light_curves.html</link>
+      <guid isPermaLink="true">https://gabrielwendell.github.io/blog/topological_light_curves.html</guid>
+      <description>A two-part note on how a one-dimensional light curve can be converted into a geometric and topological object, and how this viewpoint helps characterize periodicity, transients, and structure beyond classical summary statistics.</description>
+      <dc:creator>Gabriel Wendell Celestino Rocha</dc:creator>
+      <dc:date>2026-04-17</dc:date>
+      <pubDate>Fri, 17 Apr 2026 00:00:00 GMT</pubDate>
+      <category>Astrophysics</category>
+      <category>Topology &amp; Geometry</category>
+      <category>Scientific Computing</category>
+    </item>
+    <item>
+      <title>Welcome to my research notes</title>
+      <link>https://gabrielwendell.github.io/blog/welcome.html</link>
+      <guid isPermaLink="true">https://gabrielwendell.github.io/blog/welcome.html</guid>
+      <description>An overview of what you can expect to find here: notes on physics, topological data analysis, machine learning, and small computational experiments that do not fit into formal papers.</description>
+      <dc:creator>Gabriel Wendell Celestino Rocha</dc:creator>
+      <dc:date>2026-01-15</dc:date>
+      <pubDate>Thu, 15 Jan 2026 00:00:00 GMT</pubDate>
+      <category>General</category>
+    </item>
+  </channel>
+</rss>

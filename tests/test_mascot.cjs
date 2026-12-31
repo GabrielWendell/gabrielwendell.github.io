@@ -17,7 +17,7 @@ const source = fs.readFileSync(path.join(__dirname, "..", "mascot", "mascot.js")
 const storage = new Map();
 const session = new Map();
 
-function instance(urlPath = "/prefix/index.html", reduce = false) {
+function instance(urlPath = "/prefix/index.html", reduce = false, catalog = null, labs = null) {
   let clock = 0;
   let nextId = 0;
   const timers = new Map();
@@ -35,8 +35,14 @@ function instance(urlPath = "/prefix/index.html", reduce = false) {
       this.hidden = false;
       this.style = { setProperty: (key, value) => { this.style[key] = value; } };
       this.classList = { add: (name) => { this.className += " " + name; } };
-      this.textContent = "";
+      this._text = "";
+      this.value = "";
     }
+    set textContent(value) {
+      this._text = String(value);
+      this.children = [];
+    }
+    get textContent() { return this._text + this.children.map(child => child.textContent).join(""); }
     setAttribute(key, value) {
       this.attrs[key] = String(value);
       if (key === "hidden") this.hidden = true;
@@ -91,6 +97,8 @@ function instance(urlPath = "/prefix/index.html", reduce = false) {
   mediaQuery.matches = reduce;
   const window = new Node("window");
   window.matchMedia = () => mediaQuery;
+  if (catalog) window.BLOG_CATALOG = catalog;
+  if (labs) window.LAB_CATALOG = labs;
   window.localStorage = {
     getItem: (key) => storage.get(key) ?? null,
     setItem: (key, value) => storage.set(key, value)
@@ -111,11 +119,13 @@ function instance(urlPath = "/prefix/index.html", reduce = false) {
   // Deterministic random input; behavior such as non-repeating trivia stays testable.
   const deterministicMath = Object.create(Math);
   deterministicMath.random = () => 0.5;
+  const [pathname, hash = ""] = urlPath.split("#");
+  const location = { pathname, hash: hash ? "#" + hash : "" };
   vm.runInNewContext(source, {
     document,
     window,
     sessionStorage,
-    location: { pathname: urlPath },
+    location,
     performance: { now: () => clock },
     URL,
     Math: deterministicMath,
@@ -136,7 +146,7 @@ function instance(urlPath = "/prefix/index.html", reduce = false) {
     }
     clock = target;
   };
-  return { document, window, mediaQuery, find, click, advance };
+  return { document, window, mediaQuery, location, find, click, advance };
 }
 
 // Welcome behavior, artwork reference, gaze, blink, sleep and wake.
@@ -246,7 +256,100 @@ assert.equal(repeat.find("betti-widget").dataset.paused, "false");
 repeat.find("betti-art").dispatch("error");
 assert.ok(repeat.find("betti-widget").className.includes("betti-art-failed"));
 
+// Curator is opt-in and context-aware while the normal navigation remains available.
+const transit = instance("/prefix/blog/topological-representation-of-exoplanet-transits.html");
+transit.click("betti-trigger");
+assert.equal(transit.find("betti-curator").hidden, true);
+assert.equal(transit.find("betti-curator-toggle").attrs["aria-expanded"], "false");
+transit.click("betti-curator-toggle");
+assert.equal(transit.find("betti-curator").hidden, false);
+assert.equal(transit.find("betti-curator-toggle").attrs["aria-expanded"], "true");
+assert.equal(transit.find("betti-curator-link").attrs.href,
+  "https://example.org/prefix/blog/topological_light_curves.html");
+assert.ok(transit.find("betti-curator-view-path").textContent.includes("Delay embeddings"));
+assert.ok(transit.find("betti-curator-view-path").textContent.includes("Exoplanet Lab"));
+assert.ok(transit.find("betti-curator-view-path").textContent.includes("Topological Representations"));
+assert.equal(transit.find("betti-curator-atlas").attrs.href, "https://example.org/prefix/knowledge-atlas.html");
+
+// Context-prioritized terms, free-text search, empty state, and pagination.
+transit.click("betti-curator-tab-glossary");
+assert.equal(transit.find("betti-curator-tab-glossary").attrs["aria-pressed"], "true");
+assert.equal(transit.find("betti-curator-view-path").hidden, true);
+assert.equal(transit.find("betti-curator-view-glossary").hidden, false);
+assert.equal(transit.find("betti-glossary-list").children.length, 8);
+assert.equal(transit.find("betti-glossary-term").textContent, "Delay-coordinate embedding");
+transit.click("betti-glossary-more");
+assert.equal(transit.find("betti-glossary-list").children.length, 16);
+const search = transit.find("betti-glossary-search");
+search.value = "finite field";
+search.dispatch("input");
+assert.equal(transit.find("betti-glossary-term").textContent, "Finite field");
+assert.equal(transit.find("betti-glossary-more").hidden, true);
+search.value = "definitely nonexistent";
+search.dispatch("input");
+assert.equal(transit.find("betti-glossary-list").children.length, 0);
+assert.ok(transit.find("betti-glossary-status").textContent.includes("No glossary terms"));
+search.value = "alfven";
+search.dispatch("input");
+assert.equal(transit.find("betti-glossary-term").textContent, "Alfvén wave");
+
+// Challenge only reveals its answer on request; advancing hides the new answer.
+transit.click("betti-curator-tab-challenge");
+const firstQuestion = transit.find("betti-challenge-question").textContent;
+assert.ok(firstQuestion.includes("transit"));
+assert.equal(transit.find("betti-challenge-answer").hidden, true);
+transit.click("betti-challenge-answer-button");
+assert.equal(transit.find("betti-challenge-answer-button").attrs["aria-expanded"], "true");
+assert.equal(transit.find("betti-challenge-answer").hidden, false);
+assert.ok(transit.find("betti-challenge-answer").textContent.includes("1%"));
+transit.click("betti-challenge-next");
+assert.notEqual(transit.find("betti-challenge-question").textContent, firstQuestion);
+assert.equal(transit.find("betti-challenge-answer").hidden, true);
+transit.document.dispatch("keydown", { key: "Escape", defaultPrevented: false, preventDefault() {} });
+assert.equal(transit.find("betti-panel").hidden, true);
+
+// The lab hub can change context through hash navigation without reloading.
+const lab = instance("/prefix/playground/labs.html#mhd");
+lab.click("betti-trigger");
+assert.equal(lab.find("betti-panel-subtitle").textContent, "In the scientific laboratory");
+lab.click("betti-curator-toggle");
+assert.ok(lab.find("betti-curator-note").textContent.includes("distinct physical models"));
+lab.click("betti-curator-tab-glossary");
+assert.equal(lab.find("betti-glossary-term").textContent, "Magnetohydrodynamics (MHD)");
+lab.location.hash = "#ising";
+lab.window.dispatch("hashchange");
+assert.equal(lab.find("betti-glossary-term").textContent, "Ising model");
+lab.click("betti-curator-tab-challenge");
+assert.ok(lab.find("betti-challenge-question").textContent.includes("Ising spins"));
+
+// Additional nested pages have tailored contexts; all relative links respect site prefix.
+const collection = instance("/prefix/blog/collections/von-neumann-elephant.html");
+collection.click("betti-trigger");
+assert.equal(collection.find("betti-panel-subtitle").textContent, "Curated reading paths");
+collection.click("betti-curator-toggle");
+assert.equal(collection.find("betti-curator-link").attrs.href, "https://example.org/prefix/blog/von-neumann-elephant-part-1.html");
+const atlas = instance("/prefix/knowledge-atlas.html");
+atlas.click("betti-trigger");
+assert.equal(atlas.find("betti-panel-subtitle").textContent, "Charting scientific ideas");
+
+// Future articles use shared catalog metadata when provided; fallback is not a second blog index.
+const future = instance("/prefix/blog/future.html", false, {
+  posts: [
+    { id: "future", path: "blog/future.html", prerequisites: ["A real prerequisite"], related: ["welcome"], collectionIds: ["new"] },
+    { id: "welcome", title: "Catalog title", path: "blog/welcome.html" }
+  ],
+  collections: [{ id: "new", title: "Catalog collection", path: "blog/collections/new.html" }]
+}, [{ id: "newlab", title: "Catalog laboratory", path: "playground/labs.html#topology", postIds: ["future"] }]);
+future.click("betti-trigger");
+future.click("betti-curator-toggle");
+assert.ok(future.find("betti-curator-view-path").textContent.includes("A real prerequisite"));
+assert.ok(future.find("betti-curator-view-path").textContent.includes("Catalog title"));
+assert.ok(future.find("betti-curator-view-path").textContent.includes("Catalog collection"));
+assert.ok(future.find("betti-curator-view-path").textContent.includes("Catalog laboratory"));
+
 console.log("Betti mocked-DOM tests passed.");
 console.log("Validated: startup, artwork URL/fallback, arrival, blink, cursor, sleep/wake,");
 console.log("panel/focus/Escape/ARIA state, curiosity rotation, repeated-click reaction,");
-console.log("outside click, persisted preferences, context routing, reduced motion, visibility.");
+console.log("outside click, persisted preferences, context routing, reduced motion, visibility,");
+console.log("curated recommendations, catalog preference/fallback, glossary search and pagination,");
+console.log("challenge reveal/rotation, nested collection/atlas routes, and lab hash updates.");

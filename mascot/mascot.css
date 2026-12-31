@@ -677,3 +677,237 @@
     display: none !important;
   }
 }
+
+/* The local scientific curator is deliberately collapsed until requested.
+   Only one tool is visible at a time; the panel itself remains scrollable. */
+.betti-widget .betti-panel-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--betti-bg);
+}
+
+.betti-widget .betti-curator-toggle {
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid rgba(117, 216, 255, .48);
+  border-radius: 9px;
+  background: rgba(37, 91, 127, .23);
+  color: var(--betti-accent);
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.betti-widget .betti-curator-toggle::after {
+  content: "+";
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1;
+}
+.betti-widget .betti-curator-toggle[aria-expanded="true"]::after { content: "−"; }
+.betti-widget .betti-curator-toggle:hover {
+  border-color: var(--betti-accent);
+  background: rgba(37, 91, 127, .35);
+}
+
+.betti-widget .betti-curator {
+  min-width: 0;
+  border: 1px solid var(--betti-border);
+  border-radius: 10px;
+  background: rgba(11, 19, 37, .8);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  overflow-wrap: anywhere;
+}
+.betti-widget .betti-curator-intro,
+.betti-widget .betti-curator-note {
+  margin: 0;
+  color: var(--betti-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.betti-widget .betti-curator-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  background: #07101f;
+  border: 1px solid var(--betti-border);
+  border-radius: 9px;
+}
+.betti-widget .betti-curator-tab {
+  min-width: 0;
+  min-height: 36px;
+  padding: 5px 2px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--betti-muted);
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+.betti-widget .betti-curator-tab:hover,
+.betti-widget .betti-curator-tab[aria-pressed="true"] {
+  color: var(--betti-text);
+  background: #18283f;
+  border-color: rgba(117, 216, 255, .42);
+}
+
+.betti-widget .betti-curator-view {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 8px;
+}
+.betti-widget .betti-curator-background,
+.betti-widget .betti-curator-resource,
+.betti-widget .betti-challenge-answer {
+  margin: 0;
+  padding: 9px;
+  border-radius: 8px;
+  background: var(--betti-surface);
+  border: 1px solid var(--betti-border);
+}
+.betti-widget .betti-curator-background strong,
+.betti-widget .betti-curator-label {
+  display: block;
+  margin: 0 0 3px;
+  color: #c5baff;
+  font-size: 10px;
+  font-weight: 700;
+}
+.betti-widget .betti-curator-background p {
+  margin: 0;
+  color: var(--betti-text);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.betti-widget .betti-curator-link,
+.betti-widget .betti-curator-inline-link,
+.betti-widget .betti-curator-atlas {
+  display: block;
+  color: var(--betti-accent);
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(117, 216, 255, .45);
+  text-underline-offset: 2px;
+}
+.betti-widget .betti-curator-link:hover,
+.betti-widget .betti-curator-inline-link:hover,
+.betti-widget .betti-curator-atlas:hover { text-decoration-color: var(--betti-accent); }
+.betti-widget .betti-curator-atlas {
+  margin-top: 2px;
+  padding: 7px 5px 3px;
+}
+
+.betti-widget .betti-curator-search-label {
+  color: var(--betti-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.betti-widget .betti-glossary-search {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  border: 1px solid var(--betti-border);
+  border-radius: 7px;
+  padding: 8px;
+  background: #07101f;
+  color: var(--betti-text);
+  font: inherit;
+  font-size: 12px;
+  color-scheme: dark;
+}
+.betti-widget .betti-glossary-search:focus-visible {
+  outline: 2px solid var(--betti-accent);
+  outline-offset: 2px;
+}
+.betti-widget .betti-glossary-search::placeholder { color: #8291ac; opacity: 1; }
+.betti-widget .betti-glossary-status,
+.betti-widget .betti-challenge-counter {
+  margin: 0;
+  color: var(--betti-muted);
+  font-size: 11px;
+}
+.betti-widget .betti-glossary-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+.betti-widget .betti-glossary-term {
+  margin: 0;
+  padding: 8px 8px 4px;
+  border-top: 1px solid var(--betti-border);
+  color: #c6baff;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+.betti-widget .betti-glossary-definition {
+  margin: 0;
+  padding: 0 8px 9px;
+  color: var(--betti-text);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.betti-widget .betti-curator-inline-link { margin-top: 6px; }
+
+.betti-widget .betti-glossary-more,
+.betti-widget .betti-challenge-answer-button,
+.betti-widget .betti-challenge-next {
+  flex: 1 1 90px;
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 1px solid var(--betti-border);
+  border-radius: 7px;
+  background: #16233b;
+  color: var(--betti-accent);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.betti-widget .betti-glossary-more:hover,
+.betti-widget .betti-challenge-answer-button:hover,
+.betti-widget .betti-challenge-next:hover {
+  border-color: var(--betti-accent);
+  background: #1c304a;
+}
+.betti-widget .betti-challenge-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.betti-widget .betti-challenge-question,
+.betti-widget .betti-challenge-answer p {
+  margin: 0;
+  color: var(--betti-text);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.betti-widget .betti-challenge-answer {
+  border-color: rgba(117, 216, 255, .38);
+}
+
+@media (max-width: 640px) {
+  .betti-widget .betti-curator-toggle,
+  .betti-widget .betti-curator-tab,
+  .betti-widget .betti-glossary-search,
+  .betti-widget .betti-glossary-more,
+  .betti-widget .betti-challenge-answer-button,
+  .betti-widget .betti-challenge-next { min-height: 44px; }
+  .betti-widget .betti-glossary-search { font-size: 16px; }
+}

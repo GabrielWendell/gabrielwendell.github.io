@@ -122,6 +122,38 @@
   <!-- Betti: interactive website companion -->
   <link rel="stylesheet" href="../mascot/mascot.css" />
   <script src="../mascot/mascot.js" defer></script>
+  <link rel="stylesheet" href="article.css" />
+  <script src="catalog.js" defer></script>
+  <script src="article.js" defer></script>
+  <!-- BLOG-DISCOVERY: head:start -->
+  <link rel="canonical" href="https://gabrielwendell.github.io/blog/topological_stellar_spectra.html" />
+  <link rel="alternate" type="application/rss+xml" title="Gabriel Wendell – Blog RSS" href="../feed.xml" />
+  <meta name="author" content="Gabriel Wendell Celestino Rocha" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Gabriel Wendell – Blog" />
+  <meta property="og:title" content="Topological Representation of Stellar Spectra" />
+  <meta property="og:description" content="How can an absorption spectrum be converted into a multiscale topological object? We build the construction from first principles and test it on a reproducible synthetic spectrum near the Mg I b triplet." />
+  <meta property="og:url" content="https://gabrielwendell.github.io/blog/topological_stellar_spectra.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Topological Representation of Stellar Spectra" />
+  <meta name="twitter:description" content="How can an absorption spectrum be converted into a multiscale topological object? We build the construction from first principles and test it on a reproducible synthetic spectrum near the Mg I b triplet." />
+  <meta property="og:image" content="https://gabrielwendell.github.io/blog_assets/stellar-spectra-topology/stellar-spectrum-topology-overview.png" />
+  <meta property="og:image:alt" content="A stellar absorption spectrum and the persistence of its topological features" />
+  <meta name="twitter:image" content="https://gabrielwendell.github.io/blog_assets/stellar-spectra-topology/stellar-spectrum-topology-overview.png" />
+  <meta name="twitter:image:alt" content="A stellar absorption spectrum and the persistence of its topological features" />
+  <meta property="article:author" content="https://gabrielwendell.github.io/" />
+  <meta property="article:published_time" content="2026-08-20" />
+  <meta property="article:tag" content="tda" />
+  <meta property="article:tag" content="stellar-spectra" />
+  <meta property="article:tag" content="spectroscopy" />
+  <meta property="article:tag" content="astrophysics" />
+  <meta property="article:tag" content="persistent-homology" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Topological Representation of Stellar Spectra","mainEntityOfPage":{"@type":"WebPage","@id":"https://gabrielwendell.github.io/blog/topological_stellar_spectra.html"},"description":"How can an absorption spectrum be converted into a multiscale topological object? We build the construction from first principles and test it on a reproducible synthetic spectrum near the Mg I b triplet.","url":"https://gabrielwendell.github.io/blog/topological_stellar_spectra.html","inLanguage":"en","author":{"@type":"Person","name":"Gabriel Wendell Celestino Rocha","url":"https://gabrielwendell.github.io/"},"image":"https://gabrielwendell.github.io/blog_assets/stellar-spectra-topology/stellar-spectrum-topology-overview.png","isPartOf":{"@type":"Blog","name":"Gabriel Wendell – Blog","url":"https://gabrielwendell.github.io/blog.html"},"keywords":"tda, stellar-spectra, spectroscopy, astrophysics, persistent-homology","datePublished":"2026-08-20"}</script>
+  <script src="reproducibility.js" defer></script>
+  <!-- BLOG-DISCOVERY: head:end -->
+  <!-- BLOG-EXPLORE: head:start -->
+  <link rel="stylesheet" href="explore-links.css" />
+  <!-- BLOG-EXPLORE: head:end -->
 </head>
 <body class="blog-post">
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -139,6 +171,7 @@
         <a href="../cv.html" class="nav-link">CV</a>
         <a href="../blog.html" class="nav-link active" aria-current="page">Blog</a>
         <a href="../playground.html" class="nav-link">Playground</a>
+        <a href="../knowledge-atlas.html" class="nav-link">Atlas</a>
       </nav>
     </div>
   </header>
@@ -254,7 +287,7 @@
           </figcaption>
         </figure>
 
-        <h3>2.1 Discretization as a path complex</h3>
+        <h3 id="section-2-1-discretization-as-a-path-complex">2.1 Discretization as a path complex</h3>
         <p>
           An observed spectrum is sampled at wavelengths
           $\lambda_0&lt;\lambda_1&lt;\cdots&lt;\lambda_{n-1}$ with fluxes $f_i=f(\lambda_i)$. The natural
@@ -333,7 +366,7 @@
           </figcaption>
         </figure>
 
-        <h3>3.1 What happens to the essential component?</h3>
+        <h3 id="section-3-1-what-happens-to-the-essential-component">3.1 What happens to the essential component?</h3>
         <p>
           Ordinary $H_0$ persistence contains one component that never dies: the one born at the
           global minimum. Mathematically, its interval is $[b_\star,\infty)$. That is inconvenient in
@@ -344,7 +377,7 @@
           alternative when one wants every class to receive a finite death.
         </p>
 
-        <h3>3.2 Useful summaries</h3>
+        <h3 id="section-3-2-useful-summaries">3.2 Useful summaries</h3>
         <p>
           A persistence diagram is a variable-size multiset, but several fixed or functional
           summaries are convenient for comparison and machine learning:
@@ -362,7 +395,7 @@
             for averages, statistical tests, or conventional machine-learning models.</li>
         </ul>
 
-        <h3>3.3 The wavelength caveat</h3>
+        <h3 id="section-3-3-the-wavelength-caveat">3.3 The wavelength caveat</h3>
         <div class="post-note">
           <p><strong>A standard persistence diagram does not retain absolute wavelength.</strong>
           Two identical line patterns translated along the wavelength axis can have the same diagram.
@@ -613,7 +646,7 @@ def synthetic_spectrum(wavelength, line_list, fwhm_kms,
           </table>
         </div>
 
-        <h3>7.1 What did topology add?</h3>
+        <h3 id="section-7-1-what-did-topology-add">7.1 What did topology add?</h3>
         <p>
           Equivalent width barely changes because convolution redistributes absorption without
           changing its area. Yet the topology changes strongly: the number of robust troughs falls
@@ -636,7 +669,7 @@ def synthetic_spectrum(wavelength, line_list, fwhm_kms,
           synthetic grids.
         </p>
 
-        <h3>7.2 Why persistence is not just line depth</h3>
+        <h3 id="section-7-2-why-persistence-is-not-just-line-depth">7.2 Why persistence is not just line depth</h3>
         <p>
           A line depth compares a minimum with an externally chosen continuum. Persistence compares
           the same minimum with the <em>local merge level</em> determined by its neighbors. For an
@@ -692,7 +725,7 @@ def synthetic_spectrum(wavelength, line_list, fwhm_kms,
           </table>
         </div>
 
-        <h3>8.1 Uncertainty propagation</h3>
+        <h3 id="section-8-1-uncertainty-propagation">8.1 Uncertainty propagation</h3>
         <p>
           Suppose flux uncertainties and their covariance are available. Draw Monte Carlo spectra
           $f^{(r)}$, repeat the same normalization or continuum-marginalization procedure, and compute
@@ -702,7 +735,7 @@ def synthetic_spectrum(wavelength, line_list, fwhm_kms,
           line-spread-function, and continuum-fit errors.
         </p>
 
-        <h3>8.2 Comparing many stars</h3>
+        <h3 id="section-8-2-comparing-many-stars">8.2 Comparing many stars</h3>
         <p>
           For a survey, one can compute diagrams in fixed rest-frame windows and compare them with
           bottleneck or Wasserstein distances. Persistence landscapes or persistence images convert
@@ -712,7 +745,7 @@ def synthetic_spectrum(wavelength, line_list, fwhm_kms,
           topology to carry all information by itself.
         </p>
 
-        <h2 class="section-title">9. Limitations and extensions</h2>
+        <h2 class="section-title" id="section-9-limitations-and-extensions">9. Limitations and extensions</h2>
         <ul class="item-list">
           <li><strong>Continuum dependence:</strong> persistence values change when the baseline is
             biased. The continuum model must be controlled or marginalized.</li>
@@ -731,7 +764,7 @@ def synthetic_spectrum(wavelength, line_list, fwhm_kms,
             must be tested against synthetic grids, repeated observations, and classical baselines.</li>
         </ul>
 
-        <h2 class="section-title">10. Takeaways</h2>
+        <h2 class="section-title" id="section-10-takeaways">10. Takeaways</h2>
         <p>
           The topological representation developed here is simple: normalize the spectrum, build the
           sublevel filtration of its flux, and record the $H_0$ birth-and-merge pairs. Yet this simple
@@ -755,7 +788,7 @@ def synthetic_spectrum(wavelength, line_list, fwhm_kms,
           </a>
         </div>
 
-        <h2 class="section-title">References and further reading</h2>
+        <h2 class="section-title" id="section-references-and-further-reading">References and further reading</h2>
         <ul class="item-list">
           <li>
             H. Edelsbrunner, D. Letscher, and A. Zomorodian,
@@ -803,6 +836,55 @@ def synthetic_spectrum(wavelength, line_list, fwhm_kms,
           <a href="mailto:gabrielwendell@fisica.ufrn.br">send me an email</a>.
         </p>
       </article>
+  <!-- BLOG-EXPLORE: links:start -->
+      <section class="blog-explore-panel blog-explore-article" aria-labelledby="blog-explore-title">
+        <div class="blog-explore-heading"><div>
+          <h2 id="blog-explore-title">Keep exploring</h2>
+          <p>Connect the article to mathematical concepts and associated experiments.</p>
+        </div><a class="blog-explore-action" href="../knowledge-atlas.html?node=article%3Atopological_stellar_spectra&amp;view=focus">Explore this article in the Atlas →</a></div>
+        <div class="blog-explore-labs"><a class="blog-explore-lab" href="../playground/labs.html#topology"><span class="blog-explore-symbol" aria-hidden="true">β</span><span><strong>Topology Lab</strong><small>Follow components and loops in a Vietoris–Rips complex as the distance threshold grows.</small></span><span aria-hidden="true">→</span></a></div>
+      </section>
+  <!-- BLOG-EXPLORE: links:end -->
+  <!-- BLOG-DISCOVERY: resources:start -->
+      <section class="article-resources" id="reproducibility" aria-labelledby="article-resources-title">
+        <h2 id="article-resources-title">Resources &amp; citation</h2>
+        <p>The supplied experiment constructs synthetic stellar spectra. The standalone Python script writes its generated figures to the repository&#39;s assets directory; the published figures are linked separately.</p>
+        <p><strong>Environment:</strong> Python 3, NumPy, SciPy and Matplotlib.</p>
+        <h3>Code, data and reference material</h3>
+        <ul class="article-resource-links">
+          <li><a href="../python_codes/topological_stellar_spectra.py" download>Synthetic spectra and persistence</a> <span class="article-resource-type">Python</span></li>
+          <li><a href="../blog_assets/stellar-spectra-topology/stellar-spectrum-topology-overview.png" download>Overview figure</a> <span class="article-resource-type">PNG</span></li>
+          <li><a href="../blog_assets/stellar-spectra-topology/stellar-spectrum-sublevel-filtration.png" download>Sublevel filtration figure</a> <span class="article-resource-type">PNG</span></li>
+          <li><a href="../blog_assets/stellar-spectra-topology/stellar-spectrum-broadening-comparison.png" download>Broadening comparison figure</a> <span class="article-resource-type">PNG</span></li>
+          <li><a href="#experiment">Experimental design</a></li>
+          <li><a href="#results">Results</a></li>
+        </ul>
+        <details class="article-resource-commands">
+          <summary>Run the example locally</summary>
+          <p>In an isolated Python environment, run these commands from the repository root. Dependencies are not version-pinned unless specified above.</p>
+          <pre><code>python -m pip install numpy scipy matplotlib
+python python_codes/topological_stellar_spectra.py</code></pre>
+        </details>
+        <h3>How to cite this article</h3>
+        <p class="article-citation">Gabriel Wendell Celestino Rocha. <time datetime="2026-08-20">August 20, 2026</time>. <cite>Topological Representation of Stellar Spectra</cite>. Gabriel Wendell’s Blog. <a href="https://gabrielwendell.github.io/blog/topological_stellar_spectra.html">Permanent article URL</a>.</p>
+        <details class="article-bibtex">
+          <summary>BibTeX citation</summary>
+          <label for="article-bibtex-text">Copy or select the citation below.</label>
+          <textarea id="article-bibtex-text" rows="9" spellcheck="false" readonly>@misc{rocha2026topologicalstellarspectra,
+  author = {Rocha, Gabriel Wendell Celestino},
+  title = {{Topological Representation of Stellar Spectra}},
+  year = {2026},
+  month = aug,
+  date = {2026-08-20},
+  howpublished = {Gabriel Wendell&#39;s Blog},
+  url = {https://gabrielwendell.github.io/blog/topological_stellar_spectra.html},
+  note = {Blog post}
+}</textarea>
+          <button type="button" class="article-copy-citation" hidden>Copy BibTeX</button>
+          <span class="article-copy-status" role="status" aria-live="polite"></span>
+        </details>
+      </section>
+  <!-- BLOG-DISCOVERY: resources:end -->
 
       <section class="section">
         <p class="section-intro">← <a href="../blog.html">Back to the blog index</a></p>
@@ -823,6 +905,7 @@ def synthetic_spectrum(wavelength, line_list, fwhm_kms,
         <a href="../cv.html">CV</a>
         <a href="../blog.html">Blog</a>
         <a href="../playground.html">Playground</a>
+        <a href="../knowledge-atlas.html">Atlas</a>
       </div>
     </div>
   </footer>

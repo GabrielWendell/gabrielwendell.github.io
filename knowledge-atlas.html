@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Knowledge Atlas – Gabriel Wendell</title>
+  <meta name="description" content="Explore a curated network of scientific topics, mathematical concepts, articles, research projects and interactive experiments." />
+  <link rel="canonical" href="https://gabrielwendell.github.io/knowledge-atlas.html" />
+  <meta property="og:title" content="Knowledge Atlas – Gabriel Wendell" />
+  <meta property="og:description" content="Explore the connections between mathematical concepts, research notes, and interactive scientific experiments." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gabrielwendell.github.io/knowledge-atlas.html" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="atlas/atlas.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="mascot/mascot.css" />
+  <link rel="alternate" type="application/rss+xml" title="Gabriel Wendell's research notes" href="feed.xml" />
+  <script src="mascot/mascot.js" defer></script>
+  <script src="blog/catalog.js" defer></script>
+  <script src="playground/labs-data.js" defer></script>
+  <script src="atlas/atlas-data.js" defer></script>
+  <script src="atlas/atlas-core.js" defer></script>
+  <script src="atlas/atlas-app.js" defer></script>
+</head>
+<body class="atlas-page">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header"><div class="container nav-container">
+    <a href="index.html" class="brand">Gabriel Wendell</a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="research.html" class="nav-link">Research</a>
+      <a href="publications.html" class="nav-link">Publications</a>
+      <a href="talks.html" class="nav-link">Talks</a>
+      <a href="software.html" class="nav-link">Software</a>
+      <a href="teaching.html" class="nav-link">Teaching</a>
+      <a href="cv.html" class="nav-link">CV</a>
+      <a href="blog.html" class="nav-link">Blog</a>
+      <a href="playground.html" class="nav-link">Playground</a>
+      <a href="knowledge-atlas.html" class="nav-link active" aria-current="page">Atlas</a>
+    </nav>
+  </div></header>
+  <main id="main-content" tabindex="-1">
+    <div class="container atlas-container">
+      <header class="atlas-hero">
+        <div>
+          <p class="page-kicker">Explore &amp; connect</p>
+          <h1 class="page-title">Knowledge Atlas</h1>
+          <p class="page-subtitle">A map of the ideas behind my research notes, mathematical concepts, and interactive laboratories. Follow a connection, discover a related article, or explore a physical model.</p>
+          <div class="atlas-hero-links"><a href="blog.html">Read articles ↗</a><a href="playground.html">Run experiments ↗</a><a href="research.html">Explore research ↗</a></div>
+        </div>
+        <div class="atlas-summary" id="atlas-summary" hidden aria-label="Atlas catalog statistics">
+          <div><strong id="atlas-topic-count">0</strong><span>Topics</span></div>
+          <div><strong id="atlas-concept-count">0</strong><span>Concepts</span></div>
+          <div><strong id="atlas-resource-count">0</strong><span>Linked resources</span></div>
+        </div>
+      </header>
+      <section class="atlas-workbench" id="atlas-workbench" hidden aria-label="Explore the knowledge network">
+        <div class="atlas-search-panel">
+          <div class="atlas-search-top">
+            <div class="atlas-field atlas-field-search"><label for="atlas-search">Find a topic or concept</label><input type="search" id="atlas-search" placeholder="e.g. persistent homology, Fourier, Alfvén…" autocomplete="off" /></div>
+            <div class="atlas-field"><label for="atlas-kind">Filter nodes</label><select id="atlas-kind"><option value="all">All node types</option><option value="topic">Topics</option><option value="concept">Concepts</option><option value="article">Articles</option><option value="collection">Collections</option><option value="lab">Experiments</option><option value="research">Research</option></select></div>
+            <button type="button" class="atlas-button secondary" id="atlas-clear">Clear search</button>
+          </div>
+          <p id="atlas-search-status" class="atlas-status" role="status" aria-live="polite"></p>
+          <div id="atlas-search-results" class="atlas-results" aria-label="Search results"></div>
+        </div>
+        <div class="atlas-main-grid">
+          <section class="atlas-map-card" aria-labelledby="atlas-map-heading">
+            <header class="atlas-map-head">
+              <div><h2 id="atlas-map-heading">Topic network</h2><p id="atlas-map-description">Select a node to explore its connections.</p></div>
+              <div class="atlas-map-actions" role="group" aria-label="Map view">
+                <button type="button" id="atlas-overview" class="atlas-button secondary" aria-pressed="true">Overview</button>
+                <button type="button" id="atlas-focus" class="atlas-button secondary" aria-pressed="false">Focus</button>
+              </div>
+            </header>
+            <div class="atlas-graph-wrap" tabindex="0" role="region" aria-label="Scrollable interactive network">
+              <svg id="atlas-graph" viewBox="0 0 900 580" role="group" aria-labelledby="atlas-graph-title atlas-graph-desc" xmlns="http://www.w3.org/2000/svg">
+                <title id="atlas-graph-title">Interactive scientific knowledge network</title>
+                <desc id="atlas-graph-desc">Use Tab to select a node and Enter to explore its neighboring concepts and resources. The full accessible connections list is shown in the details panel.</desc>
+                <g id="atlas-edges" aria-hidden="true"></g>
+                <g id="atlas-nodes"></g>
+              </svg>
+            </div>
+            <p class="atlas-graph-caption" id="atlas-graph-caption"></p>
+            <div class="atlas-legend" aria-label="Node type legend">
+              <span data-kind="topic">Topic</span><span data-kind="concept">Concept</span><span data-kind="article">Article</span><span data-kind="collection">Collection</span><span data-kind="lab">Experiment</span><span data-kind="research">Research</span>
+            </div>
+          </section>
+          <aside class="atlas-inspector" aria-labelledby="atlas-detail-title">
+            <div id="atlas-detail"></div>
+            <div class="atlas-share"><button type="button" id="atlas-share" class="atlas-button secondary">Copy link to this view</button><input id="atlas-share-url" type="url" aria-label="Shareable atlas URL" readonly hidden /><p id="atlas-share-status" class="atlas-status" role="status" aria-live="polite"></p></div>
+          </aside>
+        </div>
+        <p class="atlas-method">Connections are curated from the site's article, concept, research, and experiment metadata. They represent thematic associations—not measured similarity, a citation network, or mathematical implication.</p>
+      </section>
+      <section id="atlas-fallback" class="atlas-fallback" aria-labelledby="atlas-fallback-title">
+        <h2 id="atlas-fallback-title">Explore the site</h2>
+        <p>The interactive atlas requires JavaScript. You can still browse the original content.</p>
+        <div class="atlas-fallback-links"><a href="blog.html">All research notes</a><a href="blog/collections.html">Thematic collections</a><a href="playground.html">Scientific Playground</a><a href="research.html">Research projects</a></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><div>© <span id="year">2026</span> Gabriel Wendell Celestino Rocha.</div><div class="footer-links">
+    <a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="talks.html">Talks</a><a href="software.html">Software</a><a href="teaching.html">Teaching</a><a href="cv.html">CV</a><a href="blog.html">Blog</a><a href="playground.html">Playground</a><a href="knowledge-atlas.html">Atlas</a>
+  </div></div></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

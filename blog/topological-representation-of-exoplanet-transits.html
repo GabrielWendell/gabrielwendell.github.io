@@ -272,6 +272,34 @@
   <link rel="stylesheet" href="article.css" />
   <script src="catalog.js" defer></script>
   <script src="article.js" defer></script>
+  <!-- BLOG-DISCOVERY: head:start -->
+  <link rel="canonical" href="https://gabrielwendell.github.io/blog/topological-representation-of-exoplanet-transits.html" />
+  <link rel="alternate" type="application/rss+xml" title="Gabriel Wendell – Blog RSS" href="../feed.xml" />
+  <meta name="author" content="Gabriel Wendell Celestino Rocha" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Gabriel Wendell – Blog" />
+  <meta property="og:title" content="A Topological Representation of Exoplanet Transits" />
+  <meta property="og:description" content="From a limb-darkened exoplanet transit light curve to a delay-coordinate point cloud and persistent homology, with an interactive demonstration and reproducible Python example." />
+  <meta property="og:url" content="https://gabrielwendell.github.io/blog/topological-representation-of-exoplanet-transits.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="A Topological Representation of Exoplanet Transits" />
+  <meta name="twitter:description" content="From a limb-darkened exoplanet transit light curve to a delay-coordinate point cloud and persistent homology, with an interactive demonstration and reproducible Python example." />
+  <meta property="og:image" content="https://gabrielwendell.github.io/blog_assets/topological-exoplanet-transit/topological_exoplanet_transit.png" />
+  <meta property="og:image:alt" content="Simulated transit light curve and its topological representation" />
+  <meta name="twitter:image" content="https://gabrielwendell.github.io/blog_assets/topological-exoplanet-transit/topological_exoplanet_transit.png" />
+  <meta name="twitter:image:alt" content="Simulated transit light curve and its topological representation" />
+  <meta property="article:author" content="https://gabrielwendell.github.io/" />
+  <meta property="article:published_time" content="2026-08-28" />
+  <meta property="article:tag" content="tda" />
+  <meta property="article:tag" content="exoplanets" />
+  <meta property="article:tag" content="time-series" />
+  <meta property="article:tag" content="persistent-homology" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"A Topological Representation of Exoplanet Transits","mainEntityOfPage":{"@type":"WebPage","@id":"https://gabrielwendell.github.io/blog/topological-representation-of-exoplanet-transits.html"},"description":"From a limb-darkened exoplanet transit light curve to a delay-coordinate point cloud and persistent homology, with an interactive demonstration and reproducible Python example.","url":"https://gabrielwendell.github.io/blog/topological-representation-of-exoplanet-transits.html","inLanguage":"en","author":{"@type":"Person","name":"Gabriel Wendell Celestino Rocha","url":"https://gabrielwendell.github.io/"},"image":"https://gabrielwendell.github.io/blog_assets/topological-exoplanet-transit/topological_exoplanet_transit.png","isPartOf":{"@type":"Blog","name":"Gabriel Wendell – Blog","url":"https://gabrielwendell.github.io/blog.html"},"keywords":"tda, exoplanets, time-series, persistent-homology","datePublished":"2026-08-28"}</script>
+  <script src="reproducibility.js" defer></script>
+  <!-- BLOG-DISCOVERY: head:end -->
+  <!-- BLOG-EXPLORE: head:start -->
+  <link rel="stylesheet" href="explore-links.css" />
+  <!-- BLOG-EXPLORE: head:end -->
 </head>
 
 <body class="blog-post">
@@ -289,6 +317,7 @@
         <a href="../cv.html" class="nav-link">CV</a>
         <a href="../blog.html" class="nav-link active" aria-current="page">Blog</a>
         <a href="../playground.html" class="nav-link">Playground</a>
+        <a href="../knowledge-atlas.html" class="nav-link">Atlas</a>
       </nav>
     </div>
   </header>
@@ -908,6 +937,54 @@ print(f"Dominant H1 persistence: {dominant_h1:.3f}")</code></pre>
           <a href="mailto:gabrielwendell@fisica.ufrn.br">send me an email</a>.
         </p>
       </article>
+  <!-- BLOG-EXPLORE: links:start -->
+      <section class="blog-explore-panel blog-explore-article" aria-labelledby="blog-explore-title">
+        <div class="blog-explore-heading"><div>
+          <h2 id="blog-explore-title">Keep exploring</h2>
+          <p>Connect the article to mathematical concepts and associated experiments.</p>
+        </div><a class="blog-explore-action" href="../knowledge-atlas.html?node=article%3Atopological-representation-of-exoplanet-transits&amp;view=focus">Explore this article in the Atlas →</a></div>
+        <div class="blog-explore-labs"><a class="blog-explore-lab" href="../playground/labs.html#topology"><span class="blog-explore-symbol" aria-hidden="true">β</span><span><strong>Topology Lab</strong><small>Follow components and loops in a Vietoris–Rips complex as the distance threshold grows.</small></span><span aria-hidden="true">→</span></a>
+<a class="blog-explore-lab" href="../playground/labs.html#exoplanet"><span class="blog-explore-symbol" aria-hidden="true">⊕</span><span><strong>Exoplanet Lab</strong><small>Generate a uniform-star transit light curve and inspect its delay-coordinate embedding.</small></span><span aria-hidden="true">→</span></a></div>
+      </section>
+  <!-- BLOG-EXPLORE: links:end -->
+  <!-- BLOG-DISCOVERY: resources:start -->
+      <section class="article-resources" id="reproducibility" aria-labelledby="article-resources-title">
+        <h2 id="article-resources-title">Resources &amp; citation</h2>
+        <p>The example uses a simulated, noisy transit light curve, not measured telescope data. The Python source documents the modeling and topological analysis.</p>
+        <p><strong>Environment:</strong> Python 3, NumPy, Matplotlib, scikit-learn, batman-package, ripser and persim.</p>
+        <h3>Code, data and reference material</h3>
+        <ul class="article-resource-links">
+          <li><a href="../python_codes/topological_exoplanet_transit.py" download>Synthetic transit analysis</a> <span class="article-resource-type">Python</span></li>
+          <li><a href="../blog_assets/topological-exoplanet-transit/topological_exoplanet_transit.png" download>Published example figure</a> <span class="article-resource-type">PNG</span></li>
+          <li><a href="#section-6-1-dependencies">Original dependency instructions</a></li>
+          <li><a href="#section-5-interactive-transit-to-topology-laboratory">Interactive transit laboratory</a></li>
+        </ul>
+        <details class="article-resource-commands">
+          <summary>Run the example locally</summary>
+          <p>In an isolated Python environment, run these commands from the repository root. Dependencies are not version-pinned unless specified above.</p>
+          <pre><code>python -m pip install numpy matplotlib scikit-learn batman-package ripser persim
+python python_codes/topological_exoplanet_transit.py</code></pre>
+        </details>
+        <h3>How to cite this article</h3>
+        <p class="article-citation">Gabriel Wendell Celestino Rocha. <time datetime="2026-08-28">August 28, 2026</time>. <cite>A Topological Representation of Exoplanet Transits</cite>. Gabriel Wendell’s Blog. <a href="https://gabrielwendell.github.io/blog/topological-representation-of-exoplanet-transits.html">Permanent article URL</a>.</p>
+        <details class="article-bibtex">
+          <summary>BibTeX citation</summary>
+          <label for="article-bibtex-text">Copy or select the citation below.</label>
+          <textarea id="article-bibtex-text" rows="9" spellcheck="false" readonly>@misc{rocha2026topologicalrepresentationofexoplanettransits,
+  author = {Rocha, Gabriel Wendell Celestino},
+  title = {{A Topological Representation of Exoplanet Transits}},
+  year = {2026},
+  month = aug,
+  date = {2026-08-28},
+  howpublished = {Gabriel Wendell&#39;s Blog},
+  url = {https://gabrielwendell.github.io/blog/topological-representation-of-exoplanet-transits.html},
+  note = {Blog post}
+}</textarea>
+          <button type="button" class="article-copy-citation" hidden>Copy BibTeX</button>
+          <span class="article-copy-status" role="status" aria-live="polite"></span>
+        </details>
+      </section>
+  <!-- BLOG-DISCOVERY: resources:end -->
 
       <section class="section post-nav">
         <div class="post-nav-inner">
@@ -931,6 +1008,7 @@ print(f"Dominant H1 persistence: {dominant_h1:.3f}")</code></pre>
         <a href="../cv.html">CV</a>
         <a href="../blog.html">Blog</a>
         <a href="../playground.html">Playground</a>
+        <a href="../knowledge-atlas.html">Atlas</a>
       </div>
     </div>
   </footer>
