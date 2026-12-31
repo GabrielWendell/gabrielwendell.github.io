@@ -1,7 +1,70 @@
 # gabrielwendell.github.io
 
 Static source for Gabriel Wendell's academic website. The site is served from
-the repository root; no build step is required for the HTML pages.
+the repository root; no build step is required to deploy the already-generated
+HTML pages.
+
+## Scientific blog — Phases I–IV
+
+Open `blog.html` for the redesigned scientific blog. It includes a featured
+series, a companion link to the Fourier Zoo, a searchable catalogue with
+topic/format/technical-level/tag filters, and curated thematic collections.
+The nine original article URLs are unchanged. The article enhancements share
+a common stylesheet and script; the original equations, code, references,
+figures, interactive demonstrations, and downloads remain in their original
+HTML files.
+
+### Publishing or curating a post
+
+1. Copy `blog/post-template.html` to a distinct, stable article filename;
+   write the article and retain the common article CSS/JavaScript, site
+   navigation, and mascot includes. Give major headings unique, descriptive
+   IDs where practical (existing IDs should not change).
+2. Add the article to `blog/catalog.js`. Use a unique ID matching its filename
+   stem and site-root-relative `path`; supply the title, excerpt, publication
+   month, display date, topics, format, level, searchable tags, cover image
+   with alt text, estimated reading minutes, prerequisites, related article
+   IDs, and any collection IDs. Keep the articles in newest-first order.
+   Reading times are approximate and do not include time spent running
+   experiments or solving derivations.
+3. If applicable, add the new ID to a collection's ordered `postIds` array.
+   The corresponding post entry's `collectionIds` must include that collection.
+   Use the featured collection ID to select the homepage feature.
+4. From the repository root, regenerate the static blog and collection pages
+   so that people without JavaScript and search engines can browse them:
+
+   ```bash
+   node scripts/build-blog-index.cjs
+   node scripts/build-collections.cjs
+   ```
+
+5. Run the blog and existing site regression tests, preview locally, and
+   commit the catalogue, generated HTML, and any new article assets.
+
+   ```bash
+   node --test tests/*.cjs
+   ```
+
+The generators require only Node.js, with no npm installation. The cover
+art for five articles is committed as PNG; if you want to regenerate those
+illustrations, run `python blog_assets/covers/generate_covers.py` with
+NumPy and Matplotlib available. Four other cards reuse existing scientific
+figures. The shared article enhancement is loaded by the reusable template.
+Reading mode is opt-in and can be exited with the visible toggle or Escape,
+restoring the normal navigation and Betti.
+
+Both HTML generators also
+support `--check` to detect stale generated output without rewriting files.
+For a local preview from the repository root, start `python -m http.server 8000`
+and visit `http://localhost:8000/blog.html`. The original article HTML remains
+readable without JavaScript; enhanced navigation, search, and interactive
+experiments require JavaScript.
+
+The blog uses only static files and browser-side JavaScript. It does not
+introduce a database, server, analytics service, or account requirement.
+The original GitHub Pages hosting workflow is unchanged. Existing third-party
+MathJax/Prism dependencies remain as used by their respective articles.
+
 
 ## CNN time-series classification post
 
@@ -31,7 +94,7 @@ in addition to the files exposed individually on the website.
 
 ## Von Neumann elephant blog series
 
-Two articles are listed first in `blog.html` in reading order (Part I, then Part II).
+The two articles appear in the featured collection in reading order (Part I, then Part II), and in the searchable article archive.
 Both use the shared site navigation, styling and Betti mascot. Each article links
 to its companion and back to the blog index.
 

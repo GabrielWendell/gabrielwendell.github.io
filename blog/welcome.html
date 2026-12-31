@@ -36,13 +36,18 @@
   <!-- Betti: interactive website companion -->
   <link rel="stylesheet" href="../mascot/mascot.css" />
   <script src="../mascot/mascot.js" defer></script>
+  <!-- Shared article navigation and reading experience -->
+  <link rel="stylesheet" href="article.css" />
+  <script src="catalog.js" defer></script>
+  <script src="article.js" defer></script>
 </head>
 
 <body class="blog-post">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="container nav-container">
       <a href="../index.html" class="brand">Gabriel Wendell</a>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Main navigation">
         <a href="../index.html" class="nav-link">Home</a>
         <a href="../research.html" class="nav-link">Research</a>
         <a href="../publications.html" class="nav-link">Publications</a>
@@ -50,13 +55,13 @@
         <a href="../software.html" class="nav-link">Software</a>
         <a href="../teaching.html" class="nav-link">Teaching</a>
         <a href="../cv.html" class="nav-link">CV</a>
-        <a href="../blog.html" class="nav-link active">Blog</a>
+        <a href="../blog.html" class="nav-link active" aria-current="page">Blog</a>
         <a href="../playground.html" class="nav-link">Playground</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <div class="container">
       <header class="page-header">
         <p class="page-kicker">Blog</p>
@@ -74,7 +79,7 @@
       </header>
 
       <article class="section">
-        <h2 class="section-title">1. Why this blog exists</h2>
+        <h2 class="section-title" id="section-1-why-this-blog-exists">1. Why this blog exists</h2>
         <p class="section-intro">
           Most of my work lives in papers, talks, and code repositories. That is great for finished
           results, but not so great for the messy in-between stage where ideas are tried, broken,
@@ -95,9 +100,9 @@
           articles, and I expect many of them to evolve as projects move forward.
         </p>
 
-        <h2 class="section-title">2. What you will find here</h2>
+        <h2 class="section-title" id="section-2-what-you-will-find-here">2. What you will find here</h2>
 
-        <h3>2.1 Conceptual notes</h3>
+        <h3 id="section-2-1-conceptual-notes">2.1 Conceptual notes</h3>
         <p>
           Short explanations of ideas that I use frequently in my work, such as:
         </p>
@@ -107,7 +112,7 @@
           <li>Connections between TDA, graphs, and representations used in ML models.</li>
         </ul>
 
-        <h3>2.2 Computational experiments</h3>
+        <h3 id="section-2-2-computational-experiments">2.2 Computational experiments</h3>
         <p>
           Many posts will include small Python scripts or Jupyter-style snippets where I try
           things out on synthetic or real data. Examples include:
@@ -122,7 +127,7 @@
           notebooks so that you can reproduce or modify the experiments.
         </p>
 
-        <h3>2.3 Teaching and learning material</h3>
+        <h3 id="section-2-3-teaching-and-learning-material">2.3 Teaching and learning material</h3>
         <p>
           I also plan to use the blog to share material that may be useful for students:
         </p>
@@ -132,7 +137,7 @@
           <li>Annotated references and reading suggestions for people entering the area.</li>
         </ul>
 
-        <h2 class="section-title">3. Who this blog is for</h2>
+        <h2 class="section-title" id="section-3-who-this-blog-is-for">3. Who this blog is for</h2>
         <p>
           The primary audience I have in mind is:
         </p>
@@ -146,7 +151,7 @@
           with basic calculus, linear algebra, and programming will certainly help.
         </p>
 
-        <h2 class="section-title">4. How to read and use these posts</h2>
+        <h2 class="section-title" id="section-4-how-to-read-and-use-these-posts">4. How to read and use these posts</h2>
         <p>
           You should think of these posts as invitations rather than final answers. Feel free to:
         </p>

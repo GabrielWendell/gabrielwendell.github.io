@@ -4,22 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gabriel Wendell – Blog</title>
-  <meta name="description"
-        content="Short notes and articles by Gabriel Wendell on physics, topological data analysis, and machine learning." />
+  <meta name="description" content="Research notes, mathematical essays and interactive computational experiments by Gabriel Wendell." />
   <link rel="stylesheet" href="style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+  <link rel="stylesheet" href="blog/index.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <!-- Betti: interactive website companion -->
   <link rel="stylesheet" href="mascot/mascot.css" />
   <script src="mascot/mascot.js" defer></script>
+  <script src="blog/catalog.js" defer></script>
+  <script src="blog/index.js" defer></script>
 </head>
-<body>
+<body class="blog-index">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="container nav-container">
       <a href="index.html" class="brand">Gabriel Wendell</a>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Main navigation">
         <a href="index.html" class="nav-link">Home</a>
         <a href="research.html" class="nav-link">Research</a>
         <a href="publications.html" class="nav-link">Publications</a>
@@ -27,229 +29,243 @@
         <a href="software.html" class="nav-link">Software</a>
         <a href="teaching.html" class="nav-link">Teaching</a>
         <a href="cv.html" class="nav-link">CV</a>
-        <a href="blog.html" class="nav-link active">Blog</a>
+        <a href="blog.html" class="nav-link active" aria-current="page">Blog</a>
         <a href="playground.html" class="nav-link">Playground</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <div class="container">
-      <header class="page-header">
+  <main id="main-content">
+    <div class="container blog-index-content">
+      <header class="page-header blog-index-header">
         <p class="page-kicker">Notes &amp; ideas</p>
         <h1 class="page-title">Blog</h1>
-        <p class="page-subtitle">
-          Short notes on physics, <strong>topological data analysis</strong>,
-          <strong>topological machine learning</strong>, and the computational tools I use
-          day-to-day. These posts are informal and often technical – more like research notes
-          than polished papers.
-        </p>
+        <p class="page-subtitle">Research notes, mathematical essays, and computational experiments on physics, topology, machine learning, and the mathematics behind them.</p>
+        <div class="blog-header-links">
+          <a class="btn btn-outline" href="#browse">Browse articles</a>
+          <a class="btn btn-outline" href="#collections">Explore collections</a>
+        </div>
       </header>
 
-      <section class="section">
-        <h2 class="section-title">Latest posts</h2>
-        <p class="section-intro">Explore the companion <a href="playground/fourier-zoo.html">Fourier Zoo</a> in the Playground: interactive animal profiles, morphing, and a creature builder.</p>
-        <p class="section-intro">
-        </p>
-
-                <div class="card-grid">
-
-          <!-- Von Neumann Elephant series: Part II -->
-          <article class="card">
-            <div class="card-meta">Fourier analysis · December 2026 · Part II</div>
-            <h3 class="card-title">
-              <a href="blog/von-neumann-elephant-part-2.html">Drawing a Mathematical Menagerie: From Von Neumann’s Elephant to Fourier Animals</a>
-            </h3>
-            <p class="card-body">
-              Reconstruct the classic elephant and create an owl, fox, and whale using Fourier
-              descriptors, interactive harmonic controls, and animated contour deformations.
-            </p>
-            <div class="card-links">
-              <span>Tags:</span>
-              <span>fourier-analysis</span> · <span>geometry</span> · <span>scientific-computing</span>
+      <section class="blog-section blog-featured" aria-label="Featured collection">
+        <!-- BLOG-GENERATED: featured:start -->
+        <div class="blog-featured-frame">
+            <div class="blog-featured-cover blog-cover-illustration"><img src="blog_assets/covers/fourier-menagerie.png" alt="Fourier contours of an elephant and an owl" fetchpriority="high" decoding="async" /></div>
+            <div class="blog-featured-body">
+              <p class="page-kicker">Featured series <span aria-hidden="true">·</span> 2 parts</p>
+              <h2><a href="blog/collections/von-neumann-elephant.html">From Overfitting to Fourier Animals</a></h2>
+              <p class="blog-featured-summary">Follow a famous mathematical joke from model complexity and generalization to Fourier descriptors, harmonic reconstruction, and animated geometric creatures.</p>
+              <ol class="blog-feature-parts" aria-label="Series reading order"><li><span class="blog-feature-part">01</span> <a href="blog/von-neumann-elephant-part-1.html">The Elephant in the Room: Von Neumann and the Art of Overfitting</a></li><li><span class="blog-feature-part">02</span> <a href="blog/von-neumann-elephant-part-2.html">Drawing a Mathematical Menagerie: From Von Neumann’s Elephant to Fourier Animals</a></li></ol>
+              <div class="blog-featured-actions">
+                <a class="btn btn-primary" href="blog/collections/von-neumann-elephant.html">Explore series</a>
+                <a class="btn btn-outline" href="playground/fourier-zoo.html">Fourier Zoo <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
-          </article>
-
-          <!-- Von Neumann Elephant series: Part I -->
-          <article class="card">
-            <div class="card-meta">Machine learning · December 2026 · Part I</div>
-            <h3 class="card-title">
-              <a href="blog/von-neumann-elephant-part-1.html">The Elephant in the Room: Von Neumann and the Art of Overfitting</a>
-            </h3>
-            <p class="card-body">
-              From a famous joke in theoretical physics to overfitting, the bias–variance trade-off,
-              Occam's razor, and an interactive experiment on polynomial regression.
-            </p>
-            <div class="card-links">
-              <span>Tags:</span>
-              <span>machine-learning</span> · <span>overfitting</span> · <span>philosophy-of-science</span>
-            </div>
-          </article>
-
-          <!-- 1D versus 2D CNNs Post -->
-          <article class="card">
-            <div class="card-meta">Machine learning · November 2026</div>
-            <h3 class="card-title">
-              <a href="blog/cnn_1d_vs_2d_time_series.html">1D versus 2D CNNs for Time-Series Classification</a>
-            </h3>
-            <p class="card-body">
-              Compare numerical sequences and pixel plots through information-preserving encodings,
-              computational bounds, and reproducible CNN experiments on synthetic time series.
-            </p>
-            <div class="card-links">
-              <span>Tags:</span>
-              <span>machine-learning</span> · <span>time-series</span> ·
-              <span>cnn</span> · <span>scientific-computing</span>
-            </div>
-          </article>
-
-          <!-- Finite Fields Post -->
-          <article class="card">
-            <div class="card-meta">Algebra · September 2026</div>
-            <h3 class="card-title">
-              <a href="blog/finite_field.html">
-                Why Do Finite Fields Have Prime-Power Size?
-              </a>
-            </h3>
-            <p class="card-body">
-              A combinatorial route from unique factorization to an Euler-product generating function, Möbius inversion,
-              and the existence of irreducible polynomials of every degree over finite prime fields.
-            </p>
-            <div class="card-links">
-              <span>Tags:</span>
-              <a href="#">finite-fields</a> · <a href="#">algebra</a> ·
-              <a href="#">number-theory</a> · <a href="#">generating-functions</a>
-            </div>
-          </article>
-
-          <!-- Topological Underwear Post -->
-          <article class="card">
-            <div class="card-meta">Topology · September 2026</div>
-            <h3 class="card-title">
-              <a href="blog/why-cant-i-take-my-underwear-off-topologically.html">
-                Why Can't I Take My Underwear Off While Wearing Pants? (Topologically)
-              </a>
-            </h3>
-            <p class="card-body">
-              A playful but rigorous investigation of an everyday puzzle using pair-of-pants surfaces,
-              fundamental groups, knot theory, spatial graphs, Alexander duality, and ambient isotopy.
-            </p>
-            <div class="card-links">
-              <span>Tags:</span>
-              <a href="#">topology</a> · <a href="#">algebraic-topology</a> ·
-              <a href="#">knot-theory</a> · <a href="#">fundamental-groups</a>
-            </div>
-          </article>
-
-          <!-- Topological Exoplanet Transit Post -->
-          <article class="card">
-            <div class="card-meta">TDA · August 2026</div>
-            <h3 class="card-title">
-              <a href="blog/topological-representation-of-exoplanet-transits.html">
-                Topological Representation of Exoplanet Transits
-              </a>
-            </h3>
-            <p class="card-body">
-              From a limb-darkened exoplanet transit light curve to a delay-coordinate point cloud and persistent homology, with an 
-              interactive demonstration and reproducible Python example.
-            </p>
-            <div class="card-links">
-              <span>Tags:</span>
-              <a href="#">tda</a> · <a href="#">exoplanets</a> · <a href="#">time-series</a> · <a href="#">persistent-homology</a>
-            </div>
-          </article>
-
-          <!-- Topological Stellar Spectra Post -->
-          <article class="card">
-            <div class="card-meta">TDA · August 2026</div>
-            <h3 class="card-title">
-              <a href="blog/topological_stellar_spectra.html">
-                Topological Representation of Stellar Spectra
-              </a>
-            </h3>
-            <p class="card-body">
-              How can an absorption spectrum be converted into a multiscale topological object? We build the construction 
-              from first principles and test it on a reproducible synthetic spectrum near the Mg I b triplet.
-            </p>
-            <div class="card-links">
-              <span>Tags:</span>
-              <a href="#">tda</a> · <a href="#">stellar-spectra</a> · <a href="#">spectroscopy</a> · <a href="#">astrophysics</a>
-            </div>
-          </article>
-
-          <!-- Topological Light Curves Post -->
-          <article class="card">
-            <div class="card-meta">TDA · April 2026</div>
-            <h3 class="card-title">
-              <a href="blog/topological_light_curves.html">
-                Topological Representation of Light Curves
-              </a>
-            </h3>
-            <p class="card-body">
-              A two-part note on how a one-dimensional light curve can be converted into a geometric 
-              and topological object, and how this viewpoint helps us characterize periodicity, transients, 
-              and structure beyond classical summary statistics.
-            </p>
-            <div class="card-links">
-              <span>Tags:</span>
-              <a href="#">tda</a> · <a href="#">time-series</a> · <a href="#">light-curves</a> · <a href="#">astrophysics</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card-meta">Intro · January 2026</div>
-            <h3 class="card-title">
-              <a href="blog/welcome.html">
-                Welcome to my research notes
-              </a>
-            </h3>
-            <p class="card-body">
-              An overview of what you can expect to find here: notes on physics, topological
-              data analysis, machine learning, and small computational experiments that do not
-              fit into formal papers.
-            </p>
-            <div class="card-links">
-              <span>Tags:</span>
-              <a href="#">intro</a> · <a href="#">tda</a> · <a href="#">machine-learning</a>
-            </div>
-          </article>
-
-          <!-- (Optional) future posts: uncomment or replace as you write them
-          <article class="card">
-            <div class="card-meta">TDA · January 2026</div>
-            <h3 class="card-title">
-              <a href="blog/topological-summaries-gw-time-series.html">
-                Topological summaries of gravitational-wave-like time series
-              </a>
-            </h3>
-            <p class="card-body">
-              A hands-on exploration of how persistence diagrams behave on noisy time-series data
-              inspired by gravitational-wave searches at low SNR.
-            </p>
-            <div class="card-links">
-              <span>Tags:</span>
-              <a href="#">tda</a> · <a href="#">time-series</a> · <a href="#">gravitational-waves</a>
-            </div>
-          </article>
-          -->
-        </div>
-
+          </div>
+        <!-- BLOG-GENERATED: featured:end -->
       </section>
 
-      <section class="section">
-        <h2 class="section-title">About this blog</h2>
-        <p class="section-intro">
-          Posts here are mostly for learning and sharing ideas. They may contain incomplete results,
-          toy models, or work-in-progress thoughts. If you spot an error or want to discuss something,
-          feel free to <a href="mailto:gabrielwendell@fisica.ufrn.br">send me an email</a>.
-        </p>
+      <section class="blog-section" id="browse" aria-labelledby="browse-title">
+        <div class="blog-section-heading">
+          <div>
+            <h2 id="browse-title" tabindex="-1">Browse articles</h2>
+            <p>Explore research notes by topic, format, technical level, or keyword.</p>
+          </div>
+          <a href="blog/collections.html" class="blog-section-link">All collections <span aria-hidden="true">↗</span></a>
+        </div>
+        <form id="blog-filter-form" class="blog-filter-panel" role="search" aria-label="Find blog articles" hidden>
+          <div class="blog-filter-search">
+            <label for="blog-search">Search articles</label>
+            <input id="blog-search" name="q" type="search" placeholder="e.g. persistent homology, Fourier, CNN…" autocomplete="off" />
+            <button type="button" id="blog-filter-reset" class="blog-reset">Clear filters</button>
+          </div>
+          <!-- BLOG-GENERATED: filters:start -->
+          <div class="blog-filter-facets">
+            <div class="blog-filter-field">
+              <label for="blog-topic">Topic</label>
+              <select id="blog-topic" name="topic"><option value="">All topics</option><option value="astrophysics">Astrophysics</option><option value="general">General</option><option value="machine-learning">Machine Learning</option><option value="mathematical-physics">Mathematical Physics</option><option value="pure-mathematics">Pure Mathematics</option><option value="scientific-computing">Scientific Computing</option><option value="scientific-curiosities">Scientific Curiosities</option><option value="topology-and-geometry">Topology &amp; Geometry</option></select>
+            </div>
+            <div class="blog-filter-field">
+              <label for="blog-format">Format</label>
+              <select id="blog-format" name="format"><option value="">All formats</option><option value="interactive-experiment">Interactive experiment</option><option value="introduction">Introduction</option><option value="mathematical-essay">Mathematical essay</option><option value="technical-article">Technical article</option></select>
+            </div>
+            <div class="blog-filter-field">
+              <label for="blog-level">Technical level</label>
+              <select id="blog-level" name="level"><option value="">All levels</option><option value="introductory">Introductory</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
+            </div>
+            <div class="blog-filter-field">
+              <label for="blog-tag">Tag</label>
+              <select id="blog-tag" name="tag"><option value="">All tags</option><option value="algebra">algebra</option><option value="algebraic-topology">algebraic topology</option><option value="astrophysics">astrophysics</option><option value="cnn">CNN</option><option value="exoplanets">exoplanets</option><option value="finite-fields">finite fields</option><option value="fourier-analysis">fourier analysis</option><option value="fundamental-groups">fundamental groups</option><option value="generating-functions">generating functions</option><option value="geometry">geometry</option><option value="intro">intro</option><option value="knot-theory">knot theory</option><option value="light-curves">light curves</option><option value="machine-learning">machine learning</option><option value="mathematical-physics">mathematical physics</option><option value="number-theory">number theory</option><option value="overfitting">overfitting</option><option value="persistent-homology">persistent homology</option><option value="philosophy-of-science">philosophy of science</option><option value="scientific-computing">scientific computing</option><option value="spectroscopy">spectroscopy</option><option value="stellar-spectra">stellar spectra</option><option value="tda">TDA</option><option value="time-series">time series</option><option value="topology">topology</option></select>
+            </div>
+          </div>
+          <!-- BLOG-GENERATED: filters:end -->
+        </form>
+        <noscript><p class="blog-noscript">Interactive filters require JavaScript; all articles remain available below.</p></noscript>
+        <div class="blog-results" id="blog-results" hidden>
+          <p id="blog-result-count" role="status" aria-live="polite" aria-atomic="true"></p>
+          <p>Newest first</p>
+        </div>
+        <div class="blog-empty" id="blog-empty" hidden>
+          <h3>No articles match these filters.</h3>
+          <p>Try a different keyword or clear your selections.</p>
+          <button class="btn btn-outline" type="button" id="blog-empty-reset">Clear all filters</button>
+        </div>
+        <div class="blog-article-grid" id="blog-article-grid">
+          <!-- BLOG-GENERATED: articles:start -->
+          <article class="blog-entry" data-post-id="von-neumann-elephant-part-2">
+              <div class="blog-entry-cover blog-cover-illustration"><img src="blog_assets/covers/fourier-menagerie.png" alt="Fourier contours of an elephant and an owl" loading="lazy" decoding="async" /></div>
+              <div class="blog-entry-body">
+                <p class="blog-entry-meta"><time datetime="2026-12">December 2026</time><span aria-hidden="true">·</span>13 min read<span aria-hidden="true">·</span>Part 2</p>
+                <p class="blog-entry-topic">Topology &amp; Geometry</p>
+                <h3><a href="blog/von-neumann-elephant-part-2.html">Drawing a Mathematical Menagerie: From Von Neumann’s Elephant to Fourier Animals</a></h3>
+                <p class="blog-entry-excerpt">Reconstruct the classic elephant and create an owl, fox, and whale using Fourier descriptors, interactive harmonic controls, and animated contour deformations.</p>
+                <p class="blog-entry-form"><span>Interactive experiment</span><span>Intermediate</span></p>
+                <div class="blog-tags" aria-label="Article tags"><a class="blog-tag" href="blog.html?tag=fourier-analysis#browse" data-filter-tag="fourier-analysis">fourier analysis</a><a class="blog-tag" href="blog.html?tag=geometry#browse" data-filter-tag="geometry">geometry</a><a class="blog-tag" href="blog.html?tag=scientific-computing#browse" data-filter-tag="scientific-computing">scientific computing</a></div>
+              </div>
+            </article>
+          <article class="blog-entry" data-post-id="von-neumann-elephant-part-1">
+              <div class="blog-entry-cover blog-cover-illustration"><img src="blog_assets/covers/overfitting.png" alt="Low- and high-degree polynomial fits to noisy observations" loading="lazy" decoding="async" /></div>
+              <div class="blog-entry-body">
+                <p class="blog-entry-meta"><time datetime="2026-12">December 2026</time><span aria-hidden="true">·</span>13 min read<span aria-hidden="true">·</span>Part 1</p>
+                <p class="blog-entry-topic">Machine Learning</p>
+                <h3><a href="blog/von-neumann-elephant-part-1.html">The Elephant in the Room: Von Neumann and the Art of Overfitting</a></h3>
+                <p class="blog-entry-excerpt">From a famous joke in theoretical physics to overfitting, the bias–variance trade-off, Occam&#39;s razor, and an interactive experiment on polynomial regression.</p>
+                <p class="blog-entry-form"><span>Interactive experiment</span><span>Intermediate</span></p>
+                <div class="blog-tags" aria-label="Article tags"><a class="blog-tag" href="blog.html?tag=machine-learning#browse" data-filter-tag="machine-learning">machine learning</a><a class="blog-tag" href="blog.html?tag=overfitting#browse" data-filter-tag="overfitting">overfitting</a><a class="blog-tag" href="blog.html?tag=mathematical-physics#browse" data-filter-tag="mathematical-physics">mathematical physics</a><a class="blog-tag" href="blog.html?tag=philosophy-of-science#browse" data-filter-tag="philosophy-of-science">philosophy of science</a></div>
+              </div>
+            </article>
+          <article class="blog-entry" data-post-id="cnn_1d_vs_2d_time_series">
+              <div class="blog-entry-cover"><img src="blog_assets/cnn_time_series/01_representations.png" alt="Numerical sequences and their reversible pixel plots" loading="lazy" decoding="async" /></div>
+              <div class="blog-entry-body">
+                <p class="blog-entry-meta"><time datetime="2026-11">November 2026</time><span aria-hidden="true">·</span>18 min read</p>
+                <p class="blog-entry-topic">Machine Learning</p>
+                <h3><a href="blog/cnn_1d_vs_2d_time_series.html">1D versus 2D CNNs for Time-Series Classification</a></h3>
+                <p class="blog-entry-excerpt">Compare numerical sequences and pixel plots through information-preserving encodings, computational bounds, and reproducible CNN experiments on synthetic time series.</p>
+                <p class="blog-entry-form"><span>Technical article</span><span>Advanced</span></p>
+                <div class="blog-tags" aria-label="Article tags"><a class="blog-tag" href="blog.html?tag=machine-learning#browse" data-filter-tag="machine-learning">machine learning</a><a class="blog-tag" href="blog.html?tag=time-series#browse" data-filter-tag="time-series">time series</a><a class="blog-tag" href="blog.html?tag=cnn#browse" data-filter-tag="cnn">CNN</a><a class="blog-tag" href="blog.html?tag=scientific-computing#browse" data-filter-tag="scientific-computing">scientific computing</a></div>
+              </div>
+            </article>
+          <article class="blog-entry" data-post-id="finite_field">
+              <div class="blog-entry-cover blog-cover-illustration"><img src="blog_assets/covers/finite-fields.png" alt="A multiplication table modulo 7 illustrating finite-field arithmetic" loading="lazy" decoding="async" /></div>
+              <div class="blog-entry-body">
+                <p class="blog-entry-meta"><time datetime="2026-09">September 2026</time><span aria-hidden="true">·</span>9 min read</p>
+                <p class="blog-entry-topic">Pure Mathematics</p>
+                <h3><a href="blog/finite_field.html">Why Do Finite Fields Have Prime-Power Size?</a></h3>
+                <p class="blog-entry-excerpt">A combinatorial route from unique factorization to an Euler-product generating function, Möbius inversion, and the existence of irreducible polynomials of every degree over finite prime fields.</p>
+                <p class="blog-entry-form"><span>Mathematical essay</span><span>Advanced</span></p>
+                <div class="blog-tags" aria-label="Article tags"><a class="blog-tag" href="blog.html?tag=finite-fields#browse" data-filter-tag="finite-fields">finite fields</a><a class="blog-tag" href="blog.html?tag=algebra#browse" data-filter-tag="algebra">algebra</a><a class="blog-tag" href="blog.html?tag=number-theory#browse" data-filter-tag="number-theory">number theory</a><a class="blog-tag" href="blog.html?tag=generating-functions#browse" data-filter-tag="generating-functions">generating functions</a></div>
+              </div>
+            </article>
+          <article class="blog-entry" data-post-id="why-cant-i-take-my-underwear-off-topologically">
+              <div class="blog-entry-cover blog-cover-illustration"><img src="blog_assets/covers/topology-pants.png" alt="A stylized pair-of-pants surface with three boundary components" loading="lazy" decoding="async" /></div>
+              <div class="blog-entry-body">
+                <p class="blog-entry-meta"><time datetime="2026-09">September 2026</time><span aria-hidden="true">·</span>12 min read</p>
+                <p class="blog-entry-topic">Topology &amp; Geometry</p>
+                <h3><a href="blog/why-cant-i-take-my-underwear-off-topologically.html">Why Can&#39;t I Take My Underwear Off While Wearing Pants? (Topologically)</a></h3>
+                <p class="blog-entry-excerpt">A playful but rigorous investigation of an everyday puzzle using pair-of-pants surfaces, fundamental groups, knot theory, spatial graphs, Alexander duality, and ambient isotopy.</p>
+                <p class="blog-entry-form"><span>Mathematical essay</span><span>Advanced</span></p>
+                <div class="blog-tags" aria-label="Article tags"><a class="blog-tag" href="blog.html?tag=topology#browse" data-filter-tag="topology">topology</a><a class="blog-tag" href="blog.html?tag=algebraic-topology#browse" data-filter-tag="algebraic-topology">algebraic topology</a><a class="blog-tag" href="blog.html?tag=knot-theory#browse" data-filter-tag="knot-theory">knot theory</a><a class="blog-tag" href="blog.html?tag=fundamental-groups#browse" data-filter-tag="fundamental-groups">fundamental groups</a></div>
+              </div>
+            </article>
+          <article class="blog-entry" data-post-id="topological-representation-of-exoplanet-transits">
+              <div class="blog-entry-cover"><img src="blog_assets/topological-exoplanet-transit/topological_exoplanet_transit.png" alt="Simulated transit light curve and its topological representation" loading="lazy" decoding="async" /></div>
+              <div class="blog-entry-body">
+                <p class="blog-entry-meta"><time datetime="2026-08">August 2026</time><span aria-hidden="true">·</span>16 min read</p>
+                <p class="blog-entry-topic">Astrophysics</p>
+                <h3><a href="blog/topological-representation-of-exoplanet-transits.html">A Topological Representation of Exoplanet Transits</a></h3>
+                <p class="blog-entry-excerpt">From a limb-darkened exoplanet transit light curve to a delay-coordinate point cloud and persistent homology, with an interactive demonstration and reproducible Python example.</p>
+                <p class="blog-entry-form"><span>Interactive experiment</span><span>Advanced</span></p>
+                <div class="blog-tags" aria-label="Article tags"><a class="blog-tag" href="blog.html?tag=tda#browse" data-filter-tag="tda">TDA</a><a class="blog-tag" href="blog.html?tag=exoplanets#browse" data-filter-tag="exoplanets">exoplanets</a><a class="blog-tag" href="blog.html?tag=time-series#browse" data-filter-tag="time-series">time series</a><a class="blog-tag" href="blog.html?tag=persistent-homology#browse" data-filter-tag="persistent-homology">persistent homology</a></div>
+              </div>
+            </article>
+          <article class="blog-entry" data-post-id="topological_stellar_spectra">
+              <div class="blog-entry-cover"><img src="blog_assets/stellar-spectra-topology/stellar-spectrum-topology-overview.png" alt="A stellar absorption spectrum and the persistence of its topological features" loading="lazy" decoding="async" /></div>
+              <div class="blog-entry-body">
+                <p class="blog-entry-meta"><time datetime="2026-08">August 2026</time><span aria-hidden="true">·</span>16 min read</p>
+                <p class="blog-entry-topic">Astrophysics</p>
+                <h3><a href="blog/topological_stellar_spectra.html">Topological Representation of Stellar Spectra</a></h3>
+                <p class="blog-entry-excerpt">How can an absorption spectrum be converted into a multiscale topological object? We build the construction from first principles and test it on a reproducible synthetic spectrum near the Mg I b triplet.</p>
+                <p class="blog-entry-form"><span>Technical article</span><span>Advanced</span></p>
+                <div class="blog-tags" aria-label="Article tags"><a class="blog-tag" href="blog.html?tag=tda#browse" data-filter-tag="tda">TDA</a><a class="blog-tag" href="blog.html?tag=stellar-spectra#browse" data-filter-tag="stellar-spectra">stellar spectra</a><a class="blog-tag" href="blog.html?tag=spectroscopy#browse" data-filter-tag="spectroscopy">spectroscopy</a><a class="blog-tag" href="blog.html?tag=astrophysics#browse" data-filter-tag="astrophysics">astrophysics</a><a class="blog-tag" href="blog.html?tag=persistent-homology#browse" data-filter-tag="persistent-homology">persistent homology</a></div>
+              </div>
+            </article>
+          <article class="blog-entry" data-post-id="topological_light_curves">
+              <div class="blog-entry-cover"><img src="blog_assets/topological-light-curves/delay_embedding_3d.png" alt="Three-dimensional delay-coordinate representation of a synthetic light curve" loading="lazy" decoding="async" /></div>
+              <div class="blog-entry-body">
+                <p class="blog-entry-meta"><time datetime="2026-04">April 2026</time><span aria-hidden="true">·</span>10 min read</p>
+                <p class="blog-entry-topic">Astrophysics</p>
+                <h3><a href="blog/topological_light_curves.html">Topological Representation of Light Curves</a></h3>
+                <p class="blog-entry-excerpt">A two-part note on how a one-dimensional light curve can be converted into a geometric and topological object, and how this viewpoint helps characterize periodicity, transients, and structure beyond classical summary statistics.</p>
+                <p class="blog-entry-form"><span>Technical article</span><span>Intermediate</span></p>
+                <div class="blog-tags" aria-label="Article tags"><a class="blog-tag" href="blog.html?tag=tda#browse" data-filter-tag="tda">TDA</a><a class="blog-tag" href="blog.html?tag=time-series#browse" data-filter-tag="time-series">time series</a><a class="blog-tag" href="blog.html?tag=light-curves#browse" data-filter-tag="light-curves">light curves</a><a class="blog-tag" href="blog.html?tag=astrophysics#browse" data-filter-tag="astrophysics">astrophysics</a><a class="blog-tag" href="blog.html?tag=persistent-homology#browse" data-filter-tag="persistent-homology">persistent homology</a></div>
+              </div>
+            </article>
+          <article class="blog-entry" data-post-id="welcome">
+              <div class="blog-entry-cover blog-cover-illustration"><img src="blog_assets/covers/field-notes.png" alt="A mathematical torus visualized as a geometric mesh and point cloud" loading="lazy" decoding="async" /></div>
+              <div class="blog-entry-body">
+                <p class="blog-entry-meta"><time datetime="2026-01">January 2026</time><span aria-hidden="true">·</span>3 min read</p>
+                <p class="blog-entry-topic">General</p>
+                <h3><a href="blog/welcome.html">Welcome to my research notes</a></h3>
+                <p class="blog-entry-excerpt">An overview of what you can expect to find here: notes on physics, topological data analysis, machine learning, and small computational experiments that do not fit into formal papers.</p>
+                <p class="blog-entry-form"><span>Introduction</span><span>Introductory</span></p>
+                <div class="blog-tags" aria-label="Article tags"><a class="blog-tag" href="blog.html?tag=intro#browse" data-filter-tag="intro">intro</a><a class="blog-tag" href="blog.html?tag=tda#browse" data-filter-tag="tda">TDA</a><a class="blog-tag" href="blog.html?tag=machine-learning#browse" data-filter-tag="machine-learning">machine learning</a></div>
+              </div>
+            </article>
+          <!-- BLOG-GENERATED: articles:end -->
+        </div>
+      </section>
+
+      <section class="blog-section blog-collections" id="collections" aria-labelledby="collections-title">
+        <div class="blog-section-heading">
+          <div>
+            <h2 id="collections-title">Thematic collections</h2>
+            <p>Follow interconnected notes in a suggested reading order.</p>
+          </div>
+          <a href="blog/collections.html" class="blog-section-link">View all collections <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="blog-collection-grid">
+          <!-- BLOG-GENERATED: collections:start -->
+          <article class="blog-collection">
+              <div class="blog-collection-cover blog-cover-illustration"><img src="blog_assets/covers/fourier-menagerie.png" alt="Fourier contours of an elephant and an owl" loading="lazy" decoding="async" /></div>
+              <div class="blog-collection-body">
+                <p class="blog-entry-meta">Two-part series <span aria-hidden="true">·</span> 2 articles</p>
+                <h3><a href="blog/collections/von-neumann-elephant.html">From Overfitting to Fourier Animals</a></h3>
+                <p>Follow a famous mathematical joke from model complexity and generalization to Fourier descriptors, harmonic reconstruction, and animated geometric creatures.</p>
+                <a class="blog-collection-demo" href="playground/fourier-zoo.html">Companion: Fourier Zoo <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          <article class="blog-collection">
+              <div class="blog-collection-cover"><img src="blog_assets/topological-light-curves/delay_embedding_3d.png" alt="Three-dimensional delay-coordinate representation of a synthetic light curve" loading="lazy" decoding="async" /></div>
+              <div class="blog-collection-body">
+                <p class="blog-entry-meta">Thematic collection <span aria-hidden="true">·</span> 3 articles</p>
+                <h3><a href="blog/collections/topological-representations.html">Topological Representations</a></h3>
+                <p>Explore how signals become geometric and topological objects through delay embeddings, sublevel filtrations, and persistent homology, with applications to astronomical observations.</p>
+                
+              </div>
+            </article>
+          <article class="blog-collection">
+              <div class="blog-collection-cover"><img src="blog_assets/cnn_time_series/01_representations.png" alt="Numerical sequences and their reversible pixel plots" loading="lazy" decoding="async" /></div>
+              <div class="blog-collection-body">
+                <p class="blog-entry-meta">Thematic collection <span aria-hidden="true">·</span> 2 articles</p>
+                <h3><a href="blog/collections/mathematics-of-learning.html">Mathematics of Learning</a></h3>
+                <p>Investigate the relationship between models, representations, and data: from bias–variance and generalization to information preservation, convolution, and computational efficiency.</p>
+                
+              </div>
+            </article>
+          <!-- BLOG-GENERATED: collections:end -->
+        </div>
+      </section>
+
+      <section class="blog-section blog-about" aria-labelledby="about-blog-title">
+        <h2 id="about-blog-title">About this blog</h2>
+        <p>These posts are primarily for learning and sharing ideas. They may contain incomplete results, toy models, and work in progress. If you spot an error or want to discuss something, feel free to <a href="mailto:gabrielwendell@fisica.ufrn.br">send me an email</a>.</p>
       </section>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div>© <span id="year"></span> Gabriel Wendell Celestino Rocha.</div>
+      <div>© <span id="year">2026</span> Gabriel Wendell Celestino Rocha.</div>
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="research.html">Research</a>
@@ -263,9 +279,6 @@
       </div>
     </div>
   </footer>
-
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

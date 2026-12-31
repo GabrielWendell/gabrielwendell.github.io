@@ -39,12 +39,17 @@
   <link rel="stylesheet" href="../mascot/mascot.css" />
   <script src="../mascot/mascot.js" defer></script>
 <link rel="stylesheet" href="../blog_assets/von_neumann_elephant/post.css" />
+  <!-- Shared article navigation and reading experience -->
+  <link rel="stylesheet" href="article.css" />
+  <script src="catalog.js" defer></script>
+  <script src="article.js" defer></script>
 </head>
 <body class="blog-post elephant-post">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="container nav-container">
       <a href="../index.html" class="brand">Gabriel Wendell</a>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Main navigation">
         <a href="../index.html" class="nav-link">Home</a>
         <a href="../research.html" class="nav-link">Research</a>
         <a href="../publications.html" class="nav-link">Publications</a>
@@ -52,13 +57,13 @@
         <a href="../software.html" class="nav-link">Software</a>
         <a href="../teaching.html" class="nav-link">Teaching</a>
         <a href="../cv.html" class="nav-link">CV</a>
-        <a href="../blog.html" class="nav-link active">Blog</a>
+        <a href="../blog.html" class="nav-link active" aria-current="page">Blog</a>
         <a href="../playground.html" class="nav-link">Playground</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <div class="container">
       <header class="page-header">
         <p class="page-kicker">Blog · Von Neumann’s Elephant · Part I</p>
@@ -82,16 +87,16 @@
 <p class="section-intro">Suppose a mathematical model reproduces every point of an experiment perfectly. Is that a reason to celebrate? Perhaps. But before declaring that we have understood nature, we should ask a rather peculiar question: how many parameters would it take to draw an elephant?</p>
 <blockquote class="elephant-quote">“With four parameters I can fit an elephant, and with five I can make him wiggle his trunk.”<cite>Attributed to John von Neumann by Enrico Fermi, as recalled by Freeman Dyson (2004).</cite></blockquote>
 <p>I like this anecdote because, in a single sentence, it captures one of the most persistent problems in both mathematical physics and machine learning: the distinction between <em>describing what has already been observed</em> and <em>discovering a structure that will remain valid when we observe something new</em>.</p>
-<h2 class="section-title">1. An elephant walks into theoretical physics</h2>
+<h2 class="section-title" id="section-1-an-elephant-walks-into-theoretical-physics">1. An elephant walks into theoretical physics</h2>
 <p>In 1953, Freeman Dyson visited Enrico Fermi in Chicago to discuss his group's calculations of meson–proton scattering. The numerical agreement with the experimental measurements seemed promising. Fermi, however, was not satisfied with the theoretical basis of the calculation. In Dyson's account, published half a century later in <em>Nature</em> [1], Fermi asked about the number of adjustable quantities in the calculation. Dyson answered that there were four. Fermi responded with the remark he attributed to von Neumann.</p>
 <p>The anecdote is not a theorem about the number four, nor a claim that all elaborate theories are wrong. Fermi was questioning whether the calculation's agreement with the data was compelling evidence for its underlying theory, given the use of arbitrary cutoff procedures. He was also concerned with the absence of a convincing physical picture or controlled mathematical argument. Those are different criticisms, and both matter. Dyson later interpreted the encounter as having prevented his group from pursuing an unproductive line of research.</p>
 <p>There is a delightful postscript. In 2010, Jürgen Mayer, Khaled Khairy and Jonathon Howard actually produced an elephant-shaped contour using four complex numbers as sparse Fourier coefficients [2]. They used a fifth complex number to encode an additional trunk control and an eye location. The detail about <em>complex</em> parameters is important: four complex numbers contain eight real scalar components. We will revisit this in Part II and build our own mathematical menagerie.</p>
 <div class="lab-panel">
-  <div class="panel-top"><div><h3>Meet the elephant</h3><p>Four complex shape parameters; a separate illustrative trunk motion.</p></div><button type="button" id="hero-toggle" aria-pressed="false">Animate trunk</button></div>
+  <div class="panel-top"><div><h3 id="section-meet-the-elephant">Meet the elephant</h3><p>Four complex shape parameters; a separate illustrative trunk motion.</p></div><button type="button" id="hero-toggle" aria-pressed="false">Animate trunk</button></div>
   <canvas id="hero-elephant" role="img" aria-label="A Fourier elephant contour with a movable trunk" width="640" height="360">A schematic elephant, with two legs, a raised trunk and one eye.</canvas>
   <p class="lab-caption">The resting outline is reconstructed from Mayer et al. [2]; the motion here is a smooth deformation introduced for this post. No animal image is used as a drawing primitive.</p>
 </div>
-<h2 class="section-title">2. When fitting becomes overfitting</h2>
+<h2 class="section-title" id="section-2-when-fitting-becomes-overfitting">2. When fitting becomes overfitting</h2>
 <p>Consider a dataset $D=\{(x_i,y_i)\}_{i=1}^{n}$. Let us suppose, for the moment, that the observations are generated by</p>
 <p class="equation">$$ y_i = f_*(x_i)+\varepsilon_i,\qquad \mathbb E[\varepsilon_i\mid x_i]=0. $$</p>
 <p>The function $f_*$ represents the systematic component and $\varepsilon_i$ represents unpredictable measurement noise under this model. We choose a family of functions $\{f_\theta\}_{\theta\in\Theta}$ and estimate $\theta$ by minimizing the empirical squared loss:</p>
@@ -99,15 +104,15 @@
 <p>What we ultimately care about is usually something different: the risk on a new observation $(X,Y)$ drawn from the target distribution $P$.</p>
 <p class="equation">$$R(\theta)=\mathbb E_{(X,Y)\sim P}\left[(Y-f_\theta(X))^2\right].$$</p>
 <p>These quantities are related, but not identical. If we choose parameters using $D$, the estimation procedure can exploit accidental features of $D$ as though they were reproducible structure. <strong>Overfitting occurs when adaptation to the available data degrades performance on the relevant unseen data.</strong> A gap between training and independent validation error is a useful diagnostic, but the size of the gap alone does not tell the whole story; noisy estimates, distribution shift and model misspecification can also affect performance.</p>
-<h3>2.1. A perfect fit is surprisingly easy</h3>
+<h3 id="section-2-1-a-perfect-fit-is-surprisingly-easy">2.1. A perfect fit is surprisingly easy</h3>
 <p>For distinct real $x_1,\ldots,x_n$, there is a unique polynomial of degree at most $n-1$ that interpolates arbitrary observed values $y_i$:</p>
 <p class="equation">$$p(x)=\sum_{i=1}^{n}y_i\prod_{j\ne i}\frac{x-x_j}{x_i-x_j}.$$</p>
 <p>Evaluating the expression at a sample point, all but one term vanish, and $p(x_i)=y_i$. The training loss is therefore exactly zero in exact arithmetic. What has been established? That our chosen function family is expressive enough to interpolate the observations. We have said nothing about whether it reproduces the data-generating process away from them.</p>
 <p>Moreover, any $p(x)+q(x)\prod_{i=1}^{n}(x-x_i)$, for an arbitrary polynomial $q$, has exactly the same values at the training points. This gives infinitely many models that agree with every observation while potentially disagreeing everywhere else. The data alone cannot choose among them. Some extra assumption about the functions—smoothness, a degree bound, a prior or a physical law—is needed.</p>
-<h2 class="section-title">3. A small numerical experiment</h2>
+<h2 class="section-title" id="section-3-a-small-numerical-experiment">3. A small numerical experiment</h2>
 <p>Let us generate fourteen noisy observations from a known function, $f_*(x)=\sin(\pi x)+0.25\cos(2\pi x)$, for $x\in[-1,1]$. Independent Gaussian noise with standard deviation 0.18 is added to the training and evaluation sets. Keeping these data fixed, we fit least-squares polynomials of increasing degree using a Chebyshev basis for numerical stability. The hundred evaluation points are deliberately never used to estimate polynomial coefficients.</p>
 <div class="lab-panel">
-  <div class="panel-top"><div><h3>How much flexibility is too much?</h3><p>Slide from a constant fit to exact interpolation of the 14 observations.</p></div></div>
+  <div class="panel-top"><div><h3 id="section-how-much-flexibility-is-too-much">How much flexibility is too much?</h3><p>Slide from a constant fit to exact interpolation of the 14 observations.</p></div></div>
   <div class="lab-controls"><label for="degree">Polynomial degree <output id="degree-value">5</output></label><input type="range" id="degree" min="0" max="13" value="5" step="1"><label class="check-label"><input type="checkbox" id="show-holdout" checked> Show evaluation observations</label></div>
   <canvas id="fit-canvas" width="720" height="430" role="img" aria-label="Noisy training points, evaluation observations, underlying signal and polynomial fit"></canvas>
   <div class="lab-legend"><span><i style="--swatch:#93c5fd"></i> True signal</span><span><i style="--swatch:#fbbf24"></i> Polynomial fit</span><span><i style="--swatch:#f4f7fc"></i> Training</span><span><i style="--swatch:#64748b"></i> Evaluation</span></div>
@@ -118,7 +123,7 @@
 </div>
 <p>At very low polynomial degrees, we cannot capture even the broad shape of the signal. This is <em>underfitting</em>. At intermediate degrees the function becomes a reasonable approximation. At degree thirteen the training residual virtually disappears, yet pronounced oscillations emerge between observed points. In this particular realization, the evaluation MSE is approximately 0.037 at degree six and 0.789 at degree thirteen, despite the latter's essentially zero training error. These values are examples, not universal optimal degrees.</p>
 <p>The training curve can only improve (or remain unchanged) when the family of polynomials is enlarged, assuming exact minimization, because all lower-degree polynomials remain available. The evaluation curve has no such guarantee. That asymmetry is the elephant in the room.</p>
-<h3>3.1 Reproducing the experiment</h3>
+<h3 id="section-3-1-reproducing-the-experiment">3.1 Reproducing the experiment</h3>
 <p><a href="../python_codes/von_neumann_elephant/overfitting.py" download>Download the polynomial-fitting Python script (.py)</a>.</p>
 <div class="code-block" data-lang="python"><div class="code-block-header"><span>Python · NumPy</span><button type="button" class="code-copy-btn">Copy</button></div><pre><code class="language-python">import numpy as np
 from numpy.polynomial import Chebyshev
@@ -136,12 +141,12 @@ for degree in range(14):
     train_mse = np.mean((model(x) - y)**2)
     eval_mse = np.mean((model(x_eval) - y_eval)**2)
     print(degree, train_mse, eval_mse)</code></pre></div>
-<h2 class="section-title">4. The bias–variance perspective</h2>
+<h2 class="section-title" id="section-4-the-biasvariance-perspective">4. The bias–variance perspective</h2>
 <p>In squared-error regression, an illuminating decomposition can be obtained by imagining that we repeat the entire training procedure over independent realizations of the dataset. At a fixed test input $x$, write $\widehat f_D(x)$ for the fitted prediction and let $Y=f_*(x)+\varepsilon$, where the new noise is independent of the training set, conditionally on $x$, with variance $\sigma^2(x)$.</p>
 <p class="equation">$$\mathbb E_{D,Y\mid x}[(Y-\widehat f_D(x))^2]=\underbrace{(\mathbb E_D[\widehat f_D(x)]-f_*(x))^2}_{\text{bias}^2}+\underbrace{\mathrm{Var}_D[\widehat f_D(x)]}_{\text{variance}}+\underbrace{\sigma^2(x)}_{\text{noise}}.$$</p>
 <p>The decomposition follows by adding and subtracting $\mathbb E_D[\widehat f_D(x)]$ and expanding the square; the centered cross terms have zero expectation under the assumptions above. Restrictive models often have substantial bias; highly flexible, weakly constrained models can be sensitive to small changes in the dataset. The noise term is irreducible for predicting the particular noisy observation from $x$ alone under these assumptions.</p>
 <p>This motivates the familiar bias–variance trade-off. But the familiar U-shaped risk curve is not a universal law. Interpolating predictors can generalize well; in some regimes, test risk decreases again as capacity grows beyond the interpolation threshold, a phenomenon known as double descent [3]. In neural networks, optimization, architecture, data augmentation, weight sharing and implicit regularization all influence the solutions we actually learn. A billion weights do not automatically imply a billion independent ways to fit noise.</p>
-<h2 class="section-title">5. What can we do about it?</h2>
+<h2 class="section-title" id="section-5-what-can-we-do-about-it">5. What can we do about it?</h2>
 <p>There is no universal detector of overfitting that only looks at a trained model. We have to design an evaluation capable of revealing it.</p>
 <ul class="item-list">
 <li><strong>Separate training, validation and testing.</strong> Use validation to select architectures, hyperparameters or stopping times; retain an untouched test set for the final estimate. If data are scarce, use appropriate cross-validation, nested when tuning and evaluating on the same corpus.</li>
@@ -151,18 +156,18 @@ for degree in range(14):
 <li><strong>Look beyond one number.</strong> Inspect residuals, learning curves, seed-to-seed variation, calibration and performance on physically meaningful subgroups. Test outside the training regime when that is the intended application.</li>
 </ul>
 <p>For a scientific model, one more test is fundamental: derive predictions for observables or regimes that were not used during fitting. A model which predicts the right pressure field but violates an essential conservation law may still be useful for a narrow interpolation task; it is not automatically a reliable physical simulator.</p>
-<h2 class="section-title">6. Occam's razor, parsimony and the price of an explanation</h2>
+<h2 class="section-title" id="section-6-occam-s-razor-parsimony-and-the-price-of-an-explanation">6. Occam's razor, parsimony and the price of an explanation</h2>
 <p>The elephant's joke invites a philosophical question. If two models explain the available observations equally well, should we prefer the simpler one? Occam's razor offers a qualified methodological preference: other things being equal, avoid unnecessary assumptions [4]. Simplicity can mean fewer adjustable quantities, a shorter mathematical description, fewer postulated entities or less freedom to explain the data after the fact. These notions do not always agree.</p>
 <p>Statistics turns some of these preferences into explicit criteria. For maximum-likelihood fits with a regular model and $k$ estimated parameters, two familiar examples are</p>
 <p class="equation">$$\mathrm{AIC}=2k-2\log\widehat L,\qquad \mathrm{BIC}=k\log n-2\log\widehat L.$$</p>
 <p>Lower scores are preferred among comparable likelihood models fitted to the same data; AIC approximates a predictive information criterion under suitable assumptions, whereas the usual BIC is an asymptotic approximation related to Bayesian model evidence under additional regularity assumptions. Neither is a general-purpose penalty for arbitrary deep networks. Their existence nevertheless illustrates a useful principle: improving the fit comes with a complexity cost.</p>
 <p>A related perspective is compression: a theory is attractive when it explains many observations with a relatively short description. But one must count the information in the representation too. The four complex elephant parameters work because someone has chosen the relevant frequencies and assigned the coefficients to particular coordinate terms. That choice is already information. The number of adjustable scalars is at best a proxy for complexity. In an extreme mathematical example, Piantadosi [5] showed how a one-parameter construction can approximate arbitrary finite sets of values at integer inputs with a prescribed tolerance by encoding information in one real number. Finite numerical precision and any constraints on the parameter matter.</p>
 <p>There is also a danger in the opposite direction. A simplistic model can discard the mechanism responsible for the phenomenon. In physics, adding magnetic fields, turbulence or additional interactions may be necessary even when the resulting equations are less elegant. Parsimony asks us to remove unnecessary complexity, not necessary physics. An explanation must be judged against its predictions, assumptions and domain of validity.</p>
-<h2 class="section-title">7. A final thought</h2>
+<h2 class="section-title" id="section-7-a-final-thought">7. A final thought</h2>
 <p>The most interesting thing about von Neumann's elephant is not that we can draw one. It is that the ability to fit a shape tells us remarkably little about whether the representation is scientifically meaningful. Fermi's challenge survives in modern data analysis: a beautiful fit can be a discovery, but it can also be a particularly elaborate way of remembering the observations.</p>
 <p>In Part II, we will reverse the situation. Rather than treating the elephant as a warning, we will exploit its construction deliberately. We will use Fourier series to turn closed contours into compact mathematical representations, and then make the elephant, an owl, a fox and a whale come to life. In that problem fitting the shape is precisely the goal.</p>
 <p class="series-next"><a href="von-neumann-elephant-part-2.html">Continue to Part II — Drawing a Mathematical Menagerie →</a></p>
-<h2 class="section-title">References and further reading</h2>
+<h2 class="section-title" id="section-references-and-further-reading">References and further reading</h2>
 <ol class="item-list">
 <li>F. Dyson, <a href="https://doi.org/10.1038/427297a">A meeting with Enrico Fermi</a>, <em>Nature</em> 427, 297 (2004).</li>
 <li>J. Mayer, K. Khairy and J. Howard, <a href="https://doi.org/10.1119/1.3254017">Drawing an elephant with four complex parameters</a>, <em>American Journal of Physics</em> 78, 648–649 (2010).</li>

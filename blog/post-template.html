@@ -38,12 +38,18 @@
   <!-- Betti: interactive website companion -->
   <link rel="stylesheet" href="../mascot/mascot.css" />
   <script src="../mascot/mascot.js" defer></script>
+  <!-- Shared article navigation and reading experience -->
+  <!-- Publishing: add the article entry to catalog.js for topics, tags, prerequisites and related reading. -->
+  <link rel="stylesheet" href="article.css" />
+  <script src="catalog.js" defer></script>
+  <script src="article.js" defer></script>
 </head>
 <body class="blog-post">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="container nav-container">
       <a href="../index.html" class="brand">Gabriel Wendell</a>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Main navigation">
         <a href="../index.html" class="nav-link">Home</a>
         <a href="../research.html" class="nav-link">Research</a>
         <a href="../publications.html" class="nav-link">Publications</a>
@@ -51,13 +57,13 @@
         <a href="../software.html" class="nav-link">Software</a>
         <a href="../teaching.html" class="nav-link">Teaching</a>
         <a href="../cv.html" class="nav-link">CV</a>
-        <a href="../blog.html" class="nav-link active">Blog</a>
+        <a href="../blog.html" class="nav-link active" aria-current="page">Blog</a>
         <a href="../playground.html" class="nav-link">Playground</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <div class="container">
       <header class="page-header">
         <p class="page-kicker">Blog</p>
@@ -73,7 +79,7 @@
       </header>
 
       <article class="section">
-        <h2 class="section-title">1. Introduction</h2>
+        <h2 class="section-title" id="section-1-introduction">1. Introduction</h2>
         <p class="section-intro">
           Use this space to motivate the problem or idea. Explain the context briefly and mention any
           prerequisites (for example: basic topology, linear algebra, or familiarity with Python).
@@ -92,13 +98,13 @@
             $$x = {-b \pm \sqrt{b^2-4ac} \over 2a}$$
         </p>
 
-        <h2 class="section-title">2. Main idea</h2>
+        <h2 class="section-title" id="section-2-main-idea">2. Main idea</h2>
         <p>
           Break the post into logical sections. Use <code>&lt;h2&gt;</code> for main sections and
           <code>&lt;h3&gt;</code> for subsections.
         </p>
 
-        <h3>2.1 Example with code</h3>
+        <h3 id="section-2-1-example-with-code">2.1 Example with code</h3>
         <p>
           For small code snippets, use inline <code>&lt;code&gt;</code>. For longer blocks,
           <code>&lt;pre&gt;&lt;code&gt;</code> works well:
@@ -137,7 +143,7 @@ print(values[:5])
                       box-shadow: 0 12px 30px rgba(0,0,0,0.55);">
         </p>
 
-        <h2 class="section-title">3. Wrap-up</h2>
+        <h2 class="section-title" id="section-3-wrap-up">3. Wrap-up</h2>
         <p>
           Finish with a short summary of the main takeaways, possible extensions, and references to
           papers or software. You can add a short bibliography as a list:

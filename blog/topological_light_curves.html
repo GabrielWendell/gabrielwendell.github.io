@@ -34,13 +34,18 @@
   <!-- Betti: interactive website companion -->
   <link rel="stylesheet" href="../mascot/mascot.css" />
   <script src="../mascot/mascot.js" defer></script>
+  <!-- Shared article navigation and reading experience -->
+  <link rel="stylesheet" href="article.css" />
+  <script src="catalog.js" defer></script>
+  <script src="article.js" defer></script>
 </head>
 
 <body class="blog-post">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="container nav-container">
       <a href="../index.html" class="brand">Gabriel Wendell</a>
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Main navigation">
         <a href="../index.html" class="nav-link">Home</a>
         <a href="../research.html" class="nav-link">Research</a>
         <a href="../publications.html" class="nav-link">Publications</a>
@@ -48,13 +53,13 @@
         <a href="../software.html" class="nav-link">Software</a>
         <a href="../teaching.html" class="nav-link">Teaching</a>
         <a href="../cv.html" class="nav-link">CV</a>
-        <a href="../blog.html" class="nav-link active">Blog</a>
+        <a href="../blog.html" class="nav-link active" aria-current="page">Blog</a>
         <a href="../playground.html" class="nav-link">Playground</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <div class="container">
       <header class="page-header">
         <p class="page-kicker">Blog</p>
@@ -72,7 +77,7 @@
       </header>
 
       <article class="section">
-        <h2 class="section-title">1. Introduction</h2>
+        <h2 class="section-title" id="section-1-introduction">1. Introduction</h2>
         <p>
           Light curves are among the simplest and most useful objects in astronomy: they record how the
           observed brightness of a source changes in time. Yet, despite this apparent simplicity, a light
@@ -95,9 +100,9 @@
           it here as an <em>active</em> or <em>transient-bearing</em> synthetic light curve.
         </p>
 
-        <h2 class="section-title">Part I. Mathematical and computational foundations</h2>
+        <h2 class="section-title" id="section-part-i-mathematical-and-computational-foundations">Part I. Mathematical and computational foundations</h2>
 
-        <h3>2. From a scalar time series to a geometric object</h3>
+        <h3 id="section-2-from-a-scalar-time-series-to-a-geometric-object">2. From a scalar time series to a geometric object</h3>
         <p>
           Suppose we observe a light curve as a scalar sequence
           $$x_0, x_1, \dots, x_{N-1},$$
@@ -127,7 +132,7 @@
           but on the geometry induced by the embedding.
         </p>
 
-        <h3>3. Why topology enters the problem</h3>
+        <h3 id="section-3-why-topology-enters-the-problem">3. Why topology enters the problem</h3>
         <p>
           Once the light curve has been embedded, we can ask questions about its large-scale organization.
           Does the cloud wrap around a loop? Does it split into disconnected pieces? Does it contain voids,
@@ -153,7 +158,7 @@
           so persistent one-cycles become natural indicators of periodic organization.
         </p>
 
-        <h3>4. Filtrations and persistent homology</h3>
+        <h3 id="section-4-filtrations-and-persistent-homology">4. Filtrations and persistent homology</h3>
         <p>
           A point cloud alone is not yet a topological space in a useful computational sense. We therefore build
           a family of simplicial complexes from it. A common choice is the <strong>Vietoris–Rips filtration</strong>:
@@ -176,7 +181,7 @@
           than short-lived ones, which are often associated with noise or very local fluctuations.
         </p>
 
-        <h3>5. Interpreting topology in the context of light curves</h3>
+        <h3 id="section-5-interpreting-topology-in-the-context-of-light-curves">5. Interpreting topology in the context of light curves</h3>
         <p>
           The interpretation is not purely abstract; it has a dynamical meaning.
         </p>
@@ -193,7 +198,7 @@
           reconstructed state space.
         </p>
 
-        <h3>6. A practical computational pipeline</h3>
+        <h3 id="section-6-a-practical-computational-pipeline">6. A practical computational pipeline</h3>
         <p>
           A useful workflow for topological representations of light curves is the following:
         </p>
@@ -212,9 +217,9 @@
           example, however, evenly sampled data is enough to illustrate the main ideas.
         </p>
 
-        <h2 class="section-title">Part II. A synthetic active-light-curve example</h2>
+        <h2 class="section-title" id="section-part-ii-a-synthetic-active-light-curve-example">Part II. A synthetic active-light-curve example</h2>
 
-        <h3>7. Building the toy model</h3>
+        <h3 id="section-7-building-the-toy-model">7. Building the toy model</h3>
         <p>
           Let us construct a light curve that combines three ingredients:
         </p>
@@ -253,7 +258,7 @@
           Topology becomes useful precisely because it helps us distinguish this global baseline organization from localized deviations.
         </p>
 
-        <h3>8. Delay embedding of the synthetic light curve</h3>
+        <h3 id="section-8-delay-embedding-of-the-synthetic-light-curve">8. Delay embedding of the synthetic light curve</h3>
         <p>
           We now embed the normalized signal using a delay $\tau$ and embedding dimension $m=3$.
           Even when projected into two dimensions, the structure is already visible:
@@ -287,7 +292,7 @@
           produced by the transient event.
         </p>
 
-        <h3>9. Recurrence structure</h3>
+        <h3 id="section-9-recurrence-structure">9. Recurrence structure</h3>
         <p>
           Another way to visualize the organization of the embedded trajectory is through a recurrence matrix. Two states are marked as recurrent when
           they are close in the embedding space. Periodic or quasi-periodic dynamics often produce structured recurrence patterns, while noise and transients
@@ -305,7 +310,7 @@
           it lets us see whether the embedding already contains meaningful dynamical repetition.
         </p>
 
-        <h3>10. Minimal Python code</h3>
+        <h3 id="section-10-minimal-python-code">10. Minimal Python code</h3>
         <p>
           The following snippet generates a light curve similar to the one shown above and builds a delay embedding. It is intentionally compact and designed
           for exposition rather than production use.
@@ -374,7 +379,7 @@ H0, H1 = diagrams[0], diagrams[1]
 # A prominent long-lived point in H1 is often a signature of periodic structure.</code></pre>
 </div>
 
-        <h3>11. What the topology is telling us here</h3>
+        <h3 id="section-11-what-the-topology-is-telling-us-here">11. What the topology is telling us here</h3>
         <p>
           For this synthetic example, the main qualitative expectation is simple:
         </p>
@@ -389,7 +394,7 @@ H0, H1 = diagrams[0], diagrams[1]
           yet very different geometric organizations in delay space. Persistent homology provides a compact way to quantify that difference.
         </p>
 
-        <h2 class="section-title">12. Final remarks</h2>
+        <h2 class="section-title" id="section-12-final-remarks">12. Final remarks</h2>
         <p>
           The topological representation of a light curve begins with a conceptual shift: instead of seeing the signal only as a graph of flux versus time,
           we regard it as a sampled trajectory of an underlying system. Delay embeddings reconstruct part of that hidden geometry, and persistent homology
@@ -407,7 +412,7 @@ H0, H1 = diagrams[0], diagrams[1]
           affects the embedding; or use persistence images as features for a classifier of synthetic variable-star types.
         </p>
 
-        <h2 class="section-title">13. Suggested reading</h2>
+        <h2 class="section-title" id="section-13-suggested-reading">13. Suggested reading</h2>
         <ul class="item-list">
           <li>F. Takens, <em>Detecting Strange Attractors in Turbulence</em> (1981).</li>
           <li>H. Edelsbrunner and J. Harer, <em>Computational Topology: An Introduction</em> (2010).</li>

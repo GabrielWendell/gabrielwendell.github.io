@@ -268,9 +268,14 @@
   <!-- Betti: interactive website companion -->
   <link rel="stylesheet" href="../mascot/mascot.css" />
   <script src="../mascot/mascot.js" defer></script>
+  <!-- Shared article navigation and reading experience -->
+  <link rel="stylesheet" href="article.css" />
+  <script src="catalog.js" defer></script>
+  <script src="article.js" defer></script>
 </head>
 
 <body class="blog-post">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="container nav-container">
       <a href="../index.html" class="brand">Gabriel Wendell</a>
@@ -282,13 +287,13 @@
         <a href="../software.html" class="nav-link">Software</a>
         <a href="../teaching.html" class="nav-link">Teaching</a>
         <a href="../cv.html" class="nav-link">CV</a>
-        <a href="../blog.html" class="nav-link active">Blog</a>
+        <a href="../blog.html" class="nav-link active" aria-current="page">Blog</a>
         <a href="../playground.html" class="nav-link">Playground</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <div class="container">
       <header class="page-header">
         <p class="page-kicker">Astrophysics × topological data analysis</p>
@@ -306,7 +311,7 @@
       </header>
 
       <article class="section">
-        <h2 class="section-title">1. A transit is more than a dip</h2>
+        <h2 class="section-title" id="section-1-a-transit-is-more-than-a-dip">1. A transit is more than a dip</h2>
 
         <p class="article-lead">
           When a planet crosses the apparent disk of its host star, the observed stellar flux
@@ -342,9 +347,9 @@
           </p>
         </div>
 
-        <h2 class="section-title">Part I — Mathematical and computational foundations</h2>
+        <h2 class="section-title" id="section-part-i-mathematical-and-computational-foundations">Part I — Mathematical and computational foundations</h2>
 
-        <h3>2. The transit as a forward problem</h3>
+        <h3 id="section-2-the-transit-as-a-forward-problem">2. The transit as a forward problem</h3>
 
         <p>
           Let $I(x,y)$ be the specific intensity over the projected stellar disk, and let
@@ -431,7 +436,7 @@
           </table>
         </div>
 
-        <h3>3. From a scalar light curve to a point cloud</h3>
+        <h3 id="section-3-from-a-scalar-light-curve-to-a-point-cloud">3. From a scalar light curve to a point cloud</h3>
 
         <p>
           Suppose the normalized flux is sampled at times $t_i$ and written as $f_i=F(t_i)$. A
@@ -479,7 +484,7 @@
           </p>
         </div>
 
-        <h3>3.1 Choosing the lag and window length</h3>
+        <h3 id="section-3-1-choosing-the-lag-and-window-length">3.1 Choosing the lag and window length</h3>
 
         <p>
           There is no universally optimal pair $(m,\tau)$. If $\tau$ is too small, adjacent
@@ -496,7 +501,7 @@
           better treated as numerical artifacts than as astrophysical signatures.
         </p>
 
-        <h3>4. Vietoris-Rips complexes and persistent homology</h3>
+        <h3 id="section-4-vietoris-rips-complexes-and-persistent-homology">4. Vietoris-Rips complexes and persistent homology</h3>
 
         <p>
           Let $X=\{\mathbf{x}_1,\ldots,\mathbf{x}_n\}$ be the embedded point cloud with Euclidean
@@ -552,7 +557,7 @@
           </p>
         </div>
 
-        <h3>4.1 What is—and is not—being represented?</h3>
+        <h3 id="section-4-1-what-isand-is-notbeing-represented">4.1 What is—and is not—being represented?</h3>
 
         <p>
           The homology here is not the topology of the planet, the stellar surface, or the orbit in
@@ -570,7 +575,7 @@
           the scientific question.
         </p>
 
-        <h2 class="section-title">5. Interactive transit-to-topology laboratory</h2>
+        <h2 class="section-title" id="section-5-interactive-transit-to-topology-laboratory">5. Interactive transit-to-topology laboratory</h2>
 
         <p>
           The panel below uses a fast, stylized quadratic-limb-darkened transit surrogate. It is
@@ -631,9 +636,9 @@
           the topological calculation itself.
         </p>
 
-        <h2 class="section-title">Part II — A reproducible computational experiment</h2>
+        <h2 class="section-title" id="section-part-ii-a-reproducible-computational-experiment">Part II — A reproducible computational experiment</h2>
 
-        <h3>6. Scientific question and synthetic system</h3>
+        <h3 id="section-6-scientific-question-and-synthetic-system">6. Scientific question and synthetic system</h3>
 
         <p>
           The experiment asks a deliberately narrow question: <em>does the dominant one-dimensional
@@ -664,7 +669,7 @@
           </table>
         </div>
 
-        <h3>6.1 Dependencies</h3>
+        <h3 id="section-6-1-dependencies">6.1 Dependencies</h3>
 
 <div class="code-block" data-lang="bash">
   <div class="code-block-header">
@@ -674,7 +679,7 @@
   <pre><code class="language-bash">python -m pip install numpy matplotlib scikit-learn batman-package ripser persim</code></pre>
 </div>
 
-        <h3>6.2 The core pipeline</h3>
+        <h3 id="section-6-2-the-core-pipeline">6.2 The core pipeline</h3>
 
         <p>
           The essential implementation is short. The modular indices in
@@ -744,7 +749,7 @@ print(f"Dominant H1 persistence: {dominant_h1:.3f}")</code></pre>
           <a href="https://ripser.scikit-tda.org/en/latest/reference/stubs/ripser.ripser.html" target="_blank" rel="noopener">Ripser.py project</a>.
         </p>
 
-        <h3>7. Reading the result</h3>
+        <h3 id="section-7-reading-the-result">7. Reading the result</h3>
 
         <figure class="figure-frame">
           <img src="../blog_assets/topological-exoplanet-transit/topological_exoplanet_transit.png"
@@ -770,7 +775,7 @@ print(f"Dominant H1 persistence: {dominant_h1:.3f}")</code></pre>
           <em>controlled comparison under a frozen pipeline</em>.
         </p>
 
-        <h3>7.1 A stronger experiment: ensembles, not one noise realization</h3>
+        <h3 id="section-7-1-a-stronger-experiment-ensembles-not-one-noise-realization">7.1 A stronger experiment: ensembles, not one noise realization</h3>
 
         <p>
           The single sweep is pedagogical. A publication-quality robustness study would generate
@@ -805,7 +810,7 @@ print(f"Dominant H1 persistence: {dominant_h1:.3f}")</code></pre>
           be to add a shape-sensitive feature to a broader vetting system.
         </p>
 
-        <h3>8. Moving from synthetic to Kepler or TESS data</h3>
+        <h3 id="section-8-moving-from-synthetic-to-kepler-or-tess-data">8. Moving from synthetic to Kepler or TESS data</h3>
 
         <p>
           A real-data pipeline should preserve the same conceptual order while treating
@@ -841,7 +846,7 @@ print(f"Dominant H1 persistence: {dominant_h1:.3f}")</code></pre>
           </p>
         </div>
 
-        <h2 class="section-title">9. What could this representation be used for?</h2>
+        <h2 class="section-title" id="section-9-what-could-this-representation-be-used-for">9. What could this representation be used for?</h2>
 
         <p>
           A topological representation becomes most interesting when many transits are compared
@@ -864,7 +869,7 @@ print(f"Dominant H1 persistence: {dominant_h1:.3f}")</code></pre>
           different questions and should not be conflated.
         </p>
 
-        <h2 class="section-title">10. Final perspective</h2>
+        <h2 class="section-title" id="section-10-final-perspective">10. Final perspective</h2>
 
         <p>
           Delay coordinates turn the transit from a line on a plot into a trajectory through a
@@ -887,7 +892,7 @@ print(f"Dominant H1 persistence: {dominant_h1:.3f}")</code></pre>
           duration, and signal-to-noise ratio.
         </p>
 
-        <h2 class="section-title">References and software</h2>
+        <h2 class="section-title" id="section-references-and-software">References and software</h2>
 
         <ul class="item-list">
           <li>Mandel, K. &amp; Agol, E. (2002). <a href="https://arxiv.org/abs/astro-ph/0210099" target="_blank" rel="noopener"><em>Analytic Light Curves for Planetary Transit Searches</em></a>.</li>
