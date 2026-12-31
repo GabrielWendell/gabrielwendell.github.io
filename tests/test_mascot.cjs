@@ -332,6 +332,22 @@ const atlas = instance("/prefix/knowledge-atlas.html");
 atlas.click("betti-trigger");
 assert.equal(atlas.find("betti-panel-subtitle").textContent, "Charting scientific ideas");
 
+// New standalone maze and article get the tailored curator profile.
+const maze = instance("/prefix/playground/maze-physics.html");
+maze.click("betti-trigger");
+maze.click("betti-curator-toggle");
+assert.ok(maze.find("betti-curator-view-path").textContent.includes("Can a Fluid Solve a Maze?"));
+assert.equal(maze.find("betti-curator-link").attrs.href,"https://example.org/prefix/blog/can-a-fluid-solve-a-maze.html");
+maze.click("betti-curator-tab-glossary");
+assert.equal(maze.find("betti-glossary-term").textContent,"Hydraulic resistance");
+maze.click("betti-curator-tab-challenge");
+assert.ok(maze.find("betti-challenge-question").textContent.includes("parallel maze paths"));
+const mazePost = instance("/prefix/blog/can-a-fluid-solve-a-maze.html");
+mazePost.click("betti-trigger");
+mazePost.click("betti-curator-toggle");
+assert.equal(mazePost.find("betti-curator-link").attrs.href,"https://example.org/prefix/playground/maze-physics.html");
+assert.ok(mazePost.find("betti-curator-view-path").textContent.includes("Vector calculus"));
+
 // Future articles use shared catalog metadata when provided; fallback is not a second blog index.
 const future = instance("/prefix/blog/future.html", false, {
   posts: [

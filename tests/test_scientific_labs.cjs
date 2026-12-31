@@ -69,12 +69,13 @@ test("catalog deep links, reciprocal reading resources and hub links exist",()=>
  const html=fs.readFileSync(path.join(pg,"labs.html"),"utf8"),hub=fs.readFileSync(path.join(root,"playground.html"),"utf8"),zoo=fs.readFileSync(path.join(pg,"fourier-zoo.html"),"utf8");
  const postCtx={window:{}};vm.runInNewContext(fs.readFileSync(path.join(root,"blog/catalog.js"),"utf8"),postCtx);
  const posts=new Set(postCtx.window.BLOG_CATALOG.posts.map(p=>p.id));
- assert.equal(new Set(catalog.map(l=>l.id)).size,6);
+ assert.equal(new Set(catalog.map(l=>l.id)).size,7);
  for(const lab of catalog){
   const [file,hash]=lab.path.split("#");
   assert.ok(fs.existsSync(path.join(root,file)),file);
   for(const postId of lab.postIds)assert.ok(posts.has(postId),postId);
   if(lab.id==="fourier"){assert.ok(zoo.includes("node=lab%3Afourier"));continue;}
+  if(lab.id==="maze"){const maze=fs.readFileSync(path.join(root,file),"utf8");assert.ok(maze.includes("node=lab%3Amaze"));assert.ok(hub.includes(`href="${lab.path}"`));assert.ok(html.includes(`href="maze-physics.html"`));continue;}
   assert.equal(fromHash("#"+hash),lab.id);
   assert.ok(html.includes(`id="${hash}"`));assert.ok(html.includes(`data-select-lab="${hash}"`));
   assert.ok(html.includes(`node=lab%3A${hash}`));assert.ok(hub.includes(`href="${lab.path}"`));

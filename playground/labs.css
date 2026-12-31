@@ -77,7 +77,7 @@
 }
 .lab-hub-card:hover { background:#17283d;border-color:#89cfff; }
 .lab-hub-card:focus-visible { outline:2px solid #b5e8ff;outline-offset:4px; }
-.lab-hub-card canvas { display:block;width:100%;height:auto;aspect-ratio:320/150;background:#081522;border-bottom:1px solid #2c415b; }
+.lab-hub-card canvas, .lab-hub-card img { display:block;width:100%;height:auto;aspect-ratio:320/150;background:#081522;border-bottom:1px solid #2c415b; }
 .lab-hub-copy { padding:.85rem .95rem;display:flex;flex-direction:column;gap:.35rem;flex:1; }
 .lab-hub-copy h3 { font-size:1.06rem; margin:0;color:#eef6ff; }
 .lab-hub-copy p { margin:0;color:#b2c6df;font-size:.8rem;line-height:1.5;flex:1; }

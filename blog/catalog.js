@@ -7,6 +7,46 @@ window.BLOG_CATALOG = {
   "featuredCollectionId": "von-neumann-elephant",
   "posts": [
     {
+      "id": "can-a-fluid-solve-a-maze",
+      "path": "blog/can-a-fluid-solve-a-maze.html",
+      "title": "Can a Fluid Solve a Maze?",
+      "excerpt": "From the Hele–Shaw approximation and graph Laplacians to an interactive maze: derive steady pressure-driven flow, verify conservation, and find out why the most conductive route need not be the shortest.",
+      "date": "2026-12-31",
+      "dateLabel": "December 31, 2026",
+      "topics": [
+        "Fluid Dynamics & MHD",
+        "Mathematical Physics",
+        "Scientific Computing",
+        "Scientific Curiosities"
+      ],
+      "type": "Interactive experiment",
+      "level": "Advanced",
+      "tags": [
+        "fluid-dynamics",
+        "hele-shaw",
+        "graph-theory",
+        "finite-volume",
+        "numerical-methods",
+        "scientific-computing"
+      ],
+      "cover": {
+        "src": "blog_assets/maze_physics/cover.png",
+        "alt": "Pressure gradient and dominant flow through the high-permeability detour of a maze"
+      },
+      "readingMinutes": 28,
+      "prerequisites": [
+        "Vector calculus",
+        "Linear algebra",
+        "Basic graph theory"
+      ],
+      "related": [
+        "topological_light_curves",
+        "why-cant-i-take-my-underwear-off-topologically",
+        "von-neumann-elephant-part-1"
+      ],
+      "collectionIds": []
+    },
+    {
       "id": "von-neumann-elephant-part-2",
       "path": "blog/von-neumann-elephant-part-2.html",
       "title": "Drawing a Mathematical Menagerie: From Von Neumann’s Elephant to Fourier Animals",

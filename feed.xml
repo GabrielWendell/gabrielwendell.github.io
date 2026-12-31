@@ -7,6 +7,19 @@
     <language>en</language>
     <atom:link href="https://gabrielwendell.github.io/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Can a Fluid Solve a Maze?</title>
+      <link>https://gabrielwendell.github.io/blog/can-a-fluid-solve-a-maze.html</link>
+      <guid isPermaLink="true">https://gabrielwendell.github.io/blog/can-a-fluid-solve-a-maze.html</guid>
+      <description>From the Hele–Shaw approximation and graph Laplacians to an interactive maze: derive steady pressure-driven flow, verify conservation, and find out why the most conductive route need not be the shortest.</description>
+      <dc:creator>Gabriel Wendell Celestino Rocha</dc:creator>
+      <dc:date>2026-12-31</dc:date>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Fluid Dynamics &amp; MHD</category>
+      <category>Mathematical Physics</category>
+      <category>Scientific Computing</category>
+      <category>Scientific Curiosities</category>
+    </item>
+    <item>
       <title>Drawing a Mathematical Menagerie: From Von Neumann’s Elephant to Fourier Animals</title>
       <link>https://gabrielwendell.github.io/blog/von-neumann-elephant-part-2.html</link>
       <guid isPermaLink="true">https://gabrielwendell.github.io/blog/von-neumann-elephant-part-2.html</guid>

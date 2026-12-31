@@ -108,7 +108,7 @@
           <div class="blog-filter-facets">
             <div class="blog-filter-field">
               <label for="blog-topic">Topic</label>
-              <select id="blog-topic" name="topic"><option value="">All topics</option><option value="astrophysics">Astrophysics</option><option value="general">General</option><option value="machine-learning">Machine Learning</option><option value="mathematical-physics">Mathematical Physics</option><option value="pure-mathematics">Pure Mathematics</option><option value="scientific-computing">Scientific Computing</option><option value="scientific-curiosities">Scientific Curiosities</option><option value="topology-and-geometry">Topology &amp; Geometry</option></select>
+              <select id="blog-topic" name="topic"><option value="">All topics</option><option value="astrophysics">Astrophysics</option><option value="fluid-dynamics-and-mhd">Fluid Dynamics &amp; MHD</option><option value="general">General</option><option value="machine-learning">Machine Learning</option><option value="mathematical-physics">Mathematical Physics</option><option value="pure-mathematics">Pure Mathematics</option><option value="scientific-computing">Scientific Computing</option><option value="scientific-curiosities">Scientific Curiosities</option><option value="topology-and-geometry">Topology &amp; Geometry</option></select>
             </div>
             <div class="blog-filter-field">
               <label for="blog-format">Format</label>
@@ -120,7 +120,7 @@
             </div>
             <div class="blog-filter-field">
               <label for="blog-tag">Tag</label>
-              <select id="blog-tag" name="tag"><option value="">All tags</option><option value="algebra">algebra</option><option value="algebraic-topology">algebraic topology</option><option value="astrophysics">astrophysics</option><option value="cnn">CNN</option><option value="exoplanets">exoplanets</option><option value="finite-fields">finite fields</option><option value="fourier-analysis">fourier analysis</option><option value="fundamental-groups">fundamental groups</option><option value="generating-functions">generating functions</option><option value="geometry">geometry</option><option value="intro">intro</option><option value="knot-theory">knot theory</option><option value="light-curves">light curves</option><option value="machine-learning">machine learning</option><option value="mathematical-physics">mathematical physics</option><option value="number-theory">number theory</option><option value="overfitting">overfitting</option><option value="persistent-homology">persistent homology</option><option value="philosophy-of-science">philosophy of science</option><option value="scientific-computing">scientific computing</option><option value="spectroscopy">spectroscopy</option><option value="stellar-spectra">stellar spectra</option><option value="tda">TDA</option><option value="time-series">time series</option><option value="topology">topology</option></select>
+              <select id="blog-tag" name="tag"><option value="">All tags</option><option value="algebra">algebra</option><option value="algebraic-topology">algebraic topology</option><option value="astrophysics">astrophysics</option><option value="cnn">CNN</option><option value="exoplanets">exoplanets</option><option value="finite-fields">finite fields</option><option value="finite-volume">finite volume</option><option value="fluid-dynamics">fluid dynamics</option><option value="fourier-analysis">fourier analysis</option><option value="fundamental-groups">fundamental groups</option><option value="generating-functions">generating functions</option><option value="geometry">geometry</option><option value="graph-theory">graph theory</option><option value="hele-shaw">hele shaw</option><option value="intro">intro</option><option value="knot-theory">knot theory</option><option value="light-curves">light curves</option><option value="machine-learning">machine learning</option><option value="mathematical-physics">mathematical physics</option><option value="number-theory">number theory</option><option value="numerical-methods">numerical methods</option><option value="overfitting">overfitting</option><option value="persistent-homology">persistent homology</option><option value="philosophy-of-science">philosophy of science</option><option value="scientific-computing">scientific computing</option><option value="spectroscopy">spectroscopy</option><option value="stellar-spectra">stellar spectra</option><option value="tda">TDA</option><option value="time-series">time series</option><option value="topology">topology</option></select>
             </div>
           </div>
           <!-- BLOG-GENERATED: filters:end -->
@@ -137,6 +137,17 @@
         </div>
         <div class="blog-article-grid" id="blog-article-grid">
           <!-- BLOG-GENERATED: articles:start -->
+          <article class="blog-entry" data-post-id="can-a-fluid-solve-a-maze">
+              <div class="blog-entry-cover"><img src="blog_assets/maze_physics/cover.png" alt="Pressure gradient and dominant flow through the high-permeability detour of a maze" loading="lazy" decoding="async" /></div>
+              <div class="blog-entry-body">
+                <p class="blog-entry-meta"><time datetime="2026-12-31">December 31, 2026</time><span aria-hidden="true">·</span>28 min read</p>
+                <p class="blog-entry-topic">Fluid Dynamics &amp; MHD</p>
+                <h3><a href="blog/can-a-fluid-solve-a-maze.html">Can a Fluid Solve a Maze?</a></h3>
+                <p class="blog-entry-excerpt">From the Hele–Shaw approximation and graph Laplacians to an interactive maze: derive steady pressure-driven flow, verify conservation, and find out why the most conductive route need not be the shortest.</p>
+                <p class="blog-entry-form"><span>Interactive experiment</span><span>Advanced</span></p>
+                <div class="blog-tags" aria-label="Article tags"><a class="blog-tag" href="blog.html?tag=fluid-dynamics#browse" data-filter-tag="fluid-dynamics">fluid dynamics</a><a class="blog-tag" href="blog.html?tag=hele-shaw#browse" data-filter-tag="hele-shaw">hele shaw</a><a class="blog-tag" href="blog.html?tag=graph-theory#browse" data-filter-tag="graph-theory">graph theory</a><a class="blog-tag" href="blog.html?tag=finite-volume#browse" data-filter-tag="finite-volume">finite volume</a><a class="blog-tag" href="blog.html?tag=numerical-methods#browse" data-filter-tag="numerical-methods">numerical methods</a><a class="blog-tag" href="blog.html?tag=scientific-computing#browse" data-filter-tag="scientific-computing">scientific computing</a></div>
+              </div>
+            </article>
           <article class="blog-entry" data-post-id="von-neumann-elephant-part-2">
               <div class="blog-entry-cover blog-cover-illustration"><img src="blog_assets/covers/fourier-menagerie.png" alt="Fourier contours of an elephant and an owl" loading="lazy" decoding="async" /></div>
               <div class="blog-entry-body">
@@ -289,7 +300,8 @@
 <a class="blog-explore-lab" href="playground/labs.html#topology"><span class="blog-explore-symbol" aria-hidden="true">β</span><span><strong>Topology Lab</strong><small>Follow components and loops in a Vietoris–Rips complex as the distance threshold grows.</small></span><span aria-hidden="true">→</span></a>
 <a class="blog-explore-lab" href="playground/labs.html#chaos"><span class="blog-explore-symbol" aria-hidden="true">λ</span><span><strong>Chaos Lab</strong><small>Explore the logistic map and its transition from fixed points to periodic or chaotic dynamics.</small></span><span aria-hidden="true">→</span></a>
 <a class="blog-explore-lab" href="playground/labs.html#mhd"><span class="blog-explore-symbol" aria-hidden="true">B</span><span><strong>MHD Lab</strong><small>Study the phase, propagation and energy of a linear ideal-MHD Alfvén wave.</small></span><span aria-hidden="true">→</span></a>
-<a class="blog-explore-lab" href="playground/labs.html#exoplanet"><span class="blog-explore-symbol" aria-hidden="true">⊕</span><span><strong>Exoplanet Lab</strong><small>Generate a uniform-star transit light curve and inspect its delay-coordinate embedding.</small></span><span aria-hidden="true">→</span></a></div>
+<a class="blog-explore-lab" href="playground/labs.html#exoplanet"><span class="blog-explore-symbol" aria-hidden="true">⊕</span><span><strong>Exoplanet Lab</strong><small>Generate a uniform-star transit light curve and inspect its delay-coordinate embedding.</small></span><span aria-hidden="true">→</span></a>
+<a class="blog-explore-lab" href="playground/maze-physics.html"><span class="blog-explore-symbol" aria-hidden="true">∇</span><span><strong>Maze Physics Lab</strong><small>Solve a steady pressure-driven network, edit a maze and compare geometric shortest paths, hydraulic resistance and flow.</small></span><span aria-hidden="true">→</span></a></div>
       </section>
   <!-- BLOG-EXPLORE: links:end -->
       <section class="blog-section blog-about" aria-labelledby="about-blog-title">

@@ -4,6 +4,25 @@
  * These resources document existing examples, not independent replication.
  */
 window.BLOG_RESOURCES = {
+  "can-a-fluid-solve-a-maze": {
+    date: "2026-12-31",
+    note: "All examples use dimensionless steady pressure-driven flow on a four-neighbor weighted network. Presets are synthetic; the browser iterative solver and an independent SciPy sparse direct solver are checked against analytical resistance laws. No full Navier–Stokes or transient dye simulation is claimed.",
+    environment: "Python 3.11+, NumPy, SciPy, and Matplotlib (tested versions pinned in requirements.txt); current browser with vanilla JavaScript for the lab.",
+    files: [
+      {path: "python_codes/maze_physics/experiments.py", label: "Independent reference solver and figure generation", type: "Python"},
+      {path: "python_codes/maze_physics/presets.json", label: "Exact maze geometries and conductivities", type: "JSON"},
+      {path: "python_codes/maze_physics/seeded-maze.json", label: "Seed-9 uniform maze geometry", type: "JSON"},
+      {path: "python_codes/maze_physics/requirements.txt", label: "Tested dependency versions", type: "Text"},
+      {path: "blog_assets/maze_physics/results.json", label: "Full numerical results and validation sweeps", type: "JSON"},
+      {path: "playground/maze-core.js", label: "Browser network solver and path algorithms", type: "JavaScript"}
+    ],
+    sections: [
+      {fragment: "section-8-computational-experiments", label: "Numerical benchmark cases"},
+      {fragment: "section-9-maze-physics-lab", label: "Interactive Maze Physics Lab"},
+      {fragment: "section-10-reproducibility", label: "Reproduction instructions"}
+    ],
+    commands: ["python -m pip install -r python_codes/maze_physics/requirements.txt", "python python_codes/maze_physics/experiments.py"]
+  },
   "von-neumann-elephant-part-2": {
     date: "2026-12",
     note: "The Fourier contours are constructed examples rather than observations. The browser implementation and Python scripts provide complementary ways to explore the same ideas.",

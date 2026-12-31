@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Can a Fluid Solve a Maze? – Gabriel Wendell – Blog</title>
+  <meta name="description" content="From creeping flow and Hele–Shaw theory to graph Laplacians, maze connectivity, hydraulic resistance, and reproducible computational experiments." />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+  <!-- Syntax highlighting for code blocks (Prism.js) -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/themes/prism-tomorrow.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/prism.min.js" defer></script>
+  <!-- Add more language files if needed; Python as example -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.30.0/components/prism-python.min.js" defer></script>
+    <!-- MathJax 3: enable $...$ and \(...\) inline, $$...$$ and \[...\] display -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      options: {
+        // don't try to typeset inside code/pre
+        skipHtmlTags: ['script','noscript','style','textarea','pre','code']
+      }
+    };
+  </script>
+  <script id="MathJax-script" async
+          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+
+
+  <!-- Betti: interactive website companion -->
+  <link rel="stylesheet" href="../mascot/mascot.css" />
+  <script src="../mascot/mascot.js" defer></script>
+  <!-- Shared article navigation and reading experience -->
+  <!-- Publishing: add the article entry to catalog.js for topics, tags, prerequisites and related reading. -->
+  <link rel="stylesheet" href="article.css" />
+  <script src="catalog.js" defer></script>
+  <script src="article.js" defer></script>
+  <!-- BLOG-EXPLORE: head:start -->
+  <link rel="stylesheet" href="explore-links.css" />
+  <!-- BLOG-EXPLORE: head:end -->
+
+  <style>
+    .maze-article .maze-note {
+      border: 1px solid rgba(121,214,255,.25);
+      border-left: 3px solid var(--article-accent, #79d6ff);
+      border-radius: .7rem;
+      background: rgba(121,214,255,.06);
+      padding: 1rem 1.1rem;
+      margin: 1.45rem 0;
+    }
+    .maze-article .maze-note strong { color: var(--article-text, #e7edf7); display: block; }
+    .maze-article .maze-note p { margin: .4rem 0 0; }
+    .maze-article .maze-figure {
+      padding: .65rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: .8rem;
+      background: rgba(8,15,28,.9);
+      margin: 1.45rem 0;
+    }
+    .maze-article .maze-figure img {
+      display: block;
+      width: 100%;
+      margin: 0 auto .65rem;
+      border-radius: .38rem;
+      box-shadow: none;
+    }
+    .maze-article .maze-figure figcaption { color: var(--muted); font-size: .86rem; line-height: 1.55; padding: .2rem .3rem; }
+    .maze-article .maze-table-wrap { overflow-x: auto; margin-block: 1.3rem; border: 1px solid var(--border-subtle); border-radius: .7rem; }
+    .maze-article .maze-table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+    .maze-article .maze-table :is(th,td) { text-align: left; vertical-align: top; padding: .7rem .8rem; border-bottom: 1px solid var(--border-subtle); }
+    .maze-article .maze-table thead { background: rgba(121,214,255,.08); }
+    .maze-article .maze-table tbody tr:last-child :is(th,td) { border-bottom: none; }
+    .maze-article .maze-table caption { text-align: left; color: var(--muted); padding: .7rem .8rem; font-size: .83rem; }
+    .maze-article :is(.maze-steps,.maze-references) { padding-left: 1.55rem; line-height: 1.7; color: var(--muted); }
+    .maze-article :is(.maze-steps,.maze-references) li + li { margin-top: .55rem; }
+    .maze-article .equation { overflow-x: auto; max-width: 100%; }
+    .maze-article .maze-references li { scroll-margin-top: calc(var(--article-header-height, 3.5rem) + var(--article-toolbar-height, 0px) + 1.25rem); }
+  </style>
+  <!-- BLOG-DISCOVERY: head:start -->
+  <link rel="canonical" href="https://gabrielwendell.github.io/blog/can-a-fluid-solve-a-maze.html" />
+  <link rel="alternate" type="application/rss+xml" title="Gabriel Wendell – Blog RSS" href="../feed.xml" />
+  <meta name="author" content="Gabriel Wendell Celestino Rocha" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Gabriel Wendell – Blog" />
+  <meta property="og:title" content="Can a Fluid Solve a Maze?" />
+  <meta property="og:description" content="From the Hele–Shaw approximation and graph Laplacians to an interactive maze: derive steady pressure-driven flow, verify conservation, and find out why the most conductive route need not be the shortest." />
+  <meta property="og:url" content="https://gabrielwendell.github.io/blog/can-a-fluid-solve-a-maze.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Can a Fluid Solve a Maze?" />
+  <meta name="twitter:description" content="From the Hele–Shaw approximation and graph Laplacians to an interactive maze: derive steady pressure-driven flow, verify conservation, and find out why the most conductive route need not be the shortest." />
+  <meta property="og:image" content="https://gabrielwendell.github.io/blog_assets/maze_physics/cover.png" />
+  <meta property="og:image:alt" content="Pressure gradient and dominant flow through the high-permeability detour of a maze" />
+  <meta name="twitter:image" content="https://gabrielwendell.github.io/blog_assets/maze_physics/cover.png" />
+  <meta name="twitter:image:alt" content="Pressure gradient and dominant flow through the high-permeability detour of a maze" />
+  <meta property="article:author" content="https://gabrielwendell.github.io/" />
+  <meta property="article:published_time" content="2026-12-31" />
+  <meta property="article:tag" content="fluid-dynamics" />
+  <meta property="article:tag" content="hele-shaw" />
+  <meta property="article:tag" content="graph-theory" />
+  <meta property="article:tag" content="finite-volume" />
+  <meta property="article:tag" content="numerical-methods" />
+  <meta property="article:tag" content="scientific-computing" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Can a Fluid Solve a Maze?","mainEntityOfPage":{"@type":"WebPage","@id":"https://gabrielwendell.github.io/blog/can-a-fluid-solve-a-maze.html"},"description":"From the Hele–Shaw approximation and graph Laplacians to an interactive maze: derive steady pressure-driven flow, verify conservation, and find out why the most conductive route need not be the shortest.","url":"https://gabrielwendell.github.io/blog/can-a-fluid-solve-a-maze.html","inLanguage":"en","author":{"@type":"Person","name":"Gabriel Wendell Celestino Rocha","url":"https://gabrielwendell.github.io/"},"image":"https://gabrielwendell.github.io/blog_assets/maze_physics/cover.png","isPartOf":{"@type":"Blog","name":"Gabriel Wendell – Blog","url":"https://gabrielwendell.github.io/blog.html"},"keywords":"fluid-dynamics, hele-shaw, graph-theory, finite-volume, numerical-methods, scientific-computing","datePublished":"2026-12-31"}</script>
+  <script src="reproducibility.js" defer></script>
+  <!-- BLOG-DISCOVERY: head:end -->
+</head>
+<body class="blog-post maze-article">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="../index.html" class="brand">Gabriel Wendell</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../research.html" class="nav-link">Research</a>
+        <a href="../publications.html" class="nav-link">Publications</a>
+        <a href="../talks.html" class="nav-link">Talks</a>
+        <a href="../software.html" class="nav-link">Software</a>
+        <a href="../teaching.html" class="nav-link">Teaching</a>
+        <a href="../cv.html" class="nav-link">CV</a>
+        <a href="../blog.html" class="nav-link active" aria-current="page">Blog</a>
+        <a href="../playground.html" class="nav-link">Playground</a>
+        <a href="../knowledge-atlas.html" class="nav-link">Atlas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div class="container">
+      <header class="page-header">
+        <p class="page-kicker">Blog</p>
+        <h1 class="page-title">Can a Fluid Solve a Maze?</h1>
+        <p class="page-subtitle">
+          From viscous flow and mathematical proofs to computational experiments: can a pressure field reveal a route through a maze, and is it the shortest one?
+        </p>
+        <p style="margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted);">
+          <strong>Date:</strong> <time datetime="2026-12-31">December 31, 2026</time>
+          &nbsp;·&nbsp;
+          <strong>Tags:</strong> <span>fluid dynamics</span>, <span>numerical methods</span>, <span>graph theory</span>, <span>scientific computing</span>
+        </p>
+      </header>
+
+      <article class="section">
+        <h2 class="section-title" id="section-1-introduction">1. A maze, a pressure difference, and a question</h2>
+        <p class="section-intro">
+          Imagine a maze filled with water. Instead of sending a person or a computer program through its corridors,
+          we connect an inlet at one end to a reservoir at high pressure and an outlet at the other end to a reservoir
+          at low pressure. The fluid begins to move. Could its motion reveal the solution to the maze?
+        </p>
+        <p>
+          In 2003, Michael J. Fuerstman and colleagues demonstrated an analogue approach to maze solving with
+          microfluidic channel networks: the displacement of fluid by a colored tracer made different connecting
+          routes visible [<a href="#ref-fuerstman">1</a>]. But the most interesting part of the idea is not simply
+          that a fluid can traverse a maze. It is that a physical conservation law encodes information about the
+          connectivity of a domain, in a form which can be analyzed with partial differential equations, graph theory,
+          and numerical linear algebra.
+        </p>
+        <p>
+          This article constructs a deliberately simple mathematical version of that experiment. The maze is filled
+          with a single incompressible Newtonian fluid, its walls are impermeable, and we study a steady
+          pressure-driven flow in the creeping-flow regime. We then discretize the governing equation, derive a
+          precise result about which routes carry current, and compare the resulting flow with two graph algorithms.
+        </p>
+        <aside class="maze-note">
+          <strong>The question has three different answers.</strong>
+          <p>Does any route connect the entrance to the exit? Which route has the smallest geometric length?
+          Which route offers the smallest hydraulic resistance? A pressure field can reveal connectivity, and the
+          resulting flow distributes itself according to hydraulic resistance. It is not, in general, a
+          shortest-path algorithm.</p>
+        </aside>
+        <p>
+          If you prefer to experiment first, open the <a href="../playground/maze-physics.html">Maze Physics Lab</a>
+          in the Playground. You can modify a maze, move its pressure terminals, change local conductivity and compare the different route criteria.
+        </p>
+
+        <h2 class="section-title" id="section-2-the-physics">2. From fluid dynamics to a scalar pressure equation</h2>
+        <h3 id="section-2-1-stokes-flow">2.1 The creeping-flow limit</h3>
+        <p>
+          Consider a Newtonian fluid of constant mass density $\rho$ and dynamic viscosity $\mu$. Neglecting body
+          forces, the incompressible Navier&ndash;Stokes equations are
+        </p>
+        <p class="equation">$$\rho\left(\frac{\partial \mathbf{v}}{\partial t} +
+          (\mathbf{v}\cdot\nabla)\mathbf{v}\right)=-\nabla p+\mu\nabla^2\mathbf{v},
+          \qquad \nabla\cdot\mathbf{v}=0.$$</p>
+        <p>
+          Here $\mathbf{v}$ is the three-dimensional velocity field and $p$ the pressure. For a suitable local velocity
+          scale $U$ and length scale $\ell$, the Reynolds number
+          $\mathrm{Re}=\rho U\ell/\mu$ measures the relative importance of inertia and viscosity.
+          In the steady regime in which the inertial terms are negligible, we obtain the Stokes equations
+        </p>
+        <p class="equation">$$-\nabla p+\mu\nabla^2\mathbf{v}=0, \qquad \nabla\cdot\mathbf{v}=0.$$</p>
+        <p>
+          This is still a vector-valued, coupled boundary-value problem. To simplify it further, imagine that the
+          maze has been engraved between two parallel plates, separated by a small gap $b$ compared with the
+          characteristic in-plane length scales. This is the geometry of a <em>Hele&ndash;Shaw cell</em>.
+        </p>
+        <h3 id="section-2-2-hele-shaw-flow">2.2 Hele&ndash;Shaw reduction</h3>
+        <p>
+          Let $(x,y)$ be the in-plane coordinates and $z\in[0,b]$ the coordinate across the gap. In the thin-gap
+          approximation, horizontal derivatives of the velocity in the viscous term are small relative to
+          derivatives across the gap, and the pressure is independent of $z$ to leading order.
+          Thus, writing $\nabla_{\parallel}$ for the in-plane gradient,
+        </p>
+        <p class="equation">$$\mu\frac{\partial^2\mathbf{v}_{\parallel}}{\partial z^2}
+              =\nabla_{\parallel}p.$$</p>
+        <p>
+          Enforcing no slip on the stationary plates,
+          $\mathbf{v}_{\parallel}(0)=\mathbf{v}_{\parallel}(b)=0$, integration gives
+        </p>
+        <p class="equation">$$\mathbf{v}_{\parallel}(x,y,z)
+          =-\frac{z(b-z)}{2\mu}\nabla_{\parallel}p.$$</p>
+        <p>
+          The cross-gap profile is parabolic. Its gap-averaged velocity $\bar{\mathbf{u}}$ and its integrated
+          planar flux $\mathbf{q}$ are
+        </p>
+        <p class="equation">$$\bar{\mathbf{u}}
+          =\frac{1}{b}\int_0^b\mathbf{v}_{\parallel}\,dz
+          =-\frac{b^2}{12\mu}\nabla_{\parallel}p,$$</p>
+        <p class="equation">$$\mathbf{q}
+          =\int_0^b\mathbf{v}_{\parallel}\,dz
+          =-\frac{b^3}{12\mu}\nabla_{\parallel}p.$$</p>
+        <p>
+          These are Darcy-type laws, obtained directly from the Stokes equation with the stated approximations
+          [<a href="#ref-hele-shaw-notes">2</a>, <a href="#ref-hele-shaw-modern">3</a>]. Notice the distinction:
+          the averaged velocity has dimensions of length per time, whereas $\mathbf{q}$ is volumetric flow rate
+          <em>per unit in-plane width</em>, with dimensions of area per time.
+        </p>
+        <p>
+          Conservation of volume in a fixed, saturated gap with no penetration through the plates implies
+          $\nabla_{\parallel}\cdot\mathbf{q}=0$. For uniform $b$ and $\mu$ this reduces to the familiar Laplace equation.
+          If the gap varies smoothly in the plane, a leading-order lubrication approximation with
+          $K(x,y)=b(x,y)^3/(12\mu)$ yields
+        </p>
+        <p class="equation">$$\boxed{\nabla_{\parallel}\cdot(K\nabla_{\parallel}p)=0,\qquad
+          \mathbf{q}=-K\nabla_{\parallel}p.}$$</p>
+        <p>
+          More generally, positive scalar $K$ can describe a phenomenological hydraulic mobility in a depth-integrated
+          Darcy model. The conductivities painted in the numerical lab represent relative transport coefficients;
+          they are not measurements of a particular physical gap. A variable $K$ changes the differential equation:
+          setting $\nabla^2p=0$ in a heterogeneous medium would generally violate local flux conservation.
+        </p>
+        <aside class="maze-note">
+          <strong>Scope of the model.</strong>
+          <p>This reduction assumes a single-phase, incompressible, steady, inertia-free flow, small gap
+          and horizontal variation sufficiently slow compared with the gap. It does not resolve the local
+          three-dimensional no-slip boundary layers at lateral walls and corners, or unsteady tracer transport,
+          mixing, turbulence, capillarity, moving interfaces, or nonlinear resistance. The impermeable walls in our
+          planar model are no-flux boundaries, not a full Stokes treatment of their tangential velocities.</p>
+        </aside>
+
+        <h2 class="section-title" id="section-3-boundary-value-problem">3. The maze as a boundary-value problem</h2>
+        <p>
+          Let $\Omega\subset\mathbb{R}^2$ be the connected fluid portion of a bounded maze. Separate its boundary
+          into an inlet $\Gamma_s$, outlet $\Gamma_t$, and impermeable walls $\Gamma_w$. Taking
+          $p_s&gt;p_t$ as the prescribed reservoir pressures, our model is
+        </p>
+        <p class="equation">$$\begin{cases}
+          \nabla\cdot(K\nabla p)=0 &amp; \text{in }\Omega,\\
+          p=p_s &amp; \text{on }\Gamma_s,\\
+          p=p_t &amp; \text{on }\Gamma_t,\\
+          K\nabla p\cdot\mathbf{n}=0 &amp; \text{on }\Gamma_w.
+          \end{cases}$$</p>
+        <p>
+          The wall condition makes the normal flux vanish because $\mathbf{q}=-K\nabla p$. The pressure
+          difference, not a prescribed total flow, drives the transport. Only pressure differences matter,
+          and one may nondimensionalize $p$ using $P=(p-p_t)/(p_s-p_t)$, so that the prescribed values
+          become $1$ and $0$.
+        </p>
+        <h3 id="section-3-1-weak-formulation">3.1 Weak formulation and uniqueness</h3>
+        <p>
+          Suppose $\Omega$ is a bounded, connected Lipschitz domain, the Dirichlet boundary has positive measure,
+          the prescribed boundary data admit an $H^1$ extension, and
+          $0&lt;K_{\min}\leq K(x,y)\leq K_{\max}&lt;\infty$ almost everywhere. Let $V$ denote the space of
+          $H^1(\Omega)$ test functions whose trace vanishes on the inlet and outlet. Multiplying the equation
+          by $\varphi\in V$, integrating by parts, and using the wall condition yields
+        </p>
+        <p class="equation">$$\int_\Omega K\nabla p\cdot\nabla\varphi\,dA=0,
+          \qquad\forall\varphi\in V.$$</p>
+        <p>
+          The bilinear form $a(u,v)=\int_\Omega K\nabla u\cdot\nabla v\,dA$ is bounded and coercive on $V$
+          (the latter follows from $K_{\min}&gt;0$ and the Poincar&eacute; inequality). After subtracting a boundary
+          lift, the Lax&ndash;Milgram theorem gives existence and uniqueness of a weak solution.
+          Uniqueness also has a direct physical interpretation. If $p_1,p_2$ were two solutions, their difference
+          $w=p_1-p_2\in V$ would satisfy
+        </p>
+        <p class="equation">$$0=a(w,w)=\int_\Omega K|\nabla w|^2\,dA.$$</p>
+        <p>
+          Hence $\nabla w=0$ almost everywhere; connectedness and zero Dirichlet trace imply $w=0$.
+          The same variational structure implies that the solution minimizes the nonnegative Dirichlet energy
+        </p>
+        <p class="equation">$$\mathcal{E}[p]=\frac12\int_\Omega K|\nabla p|^2\,dA$$</p>
+        <p>
+          among all pressures satisfying the prescribed traces. The physical dissipation rate is
+          $2\mathcal E[p]$, not merely the geometrical length of a trajectory. If a connected component touches
+          only one reservoir, its pressure equals that reservoir pressure in steady state (and its flux vanishes).
+          A component touching neither reservoir is undriven; its pressure is arbitrary up to a constant.
+        </p>
+        <h3 id="section-3-2-pressure-is-not-distance">3.2 Pressure is not a distance function</h3>
+        <p>
+          A tempting idea is to equate the pressure field with the distance to the exit. But they solve
+          fundamentally different problems. For example, an ideal geometric distance function from a target
+          satisfies an eikonal equation, $|\nabla d|=1$, wherever the distance is differentiable away from the target.
+          In contrast, the pressure solves a second-order elliptic equation and is determined by the entire
+          connected geometry and all transport coefficients. Open a new corridor, and the pressure can change
+          even in corridors far from it.
+        </p>
+
+        <h2 class="section-title" id="section-4-discrete-maze">4. The discrete maze: finite volumes and hydraulic networks</h2>
+        <p>
+          To simulate an arbitrary maze in the browser, partition a rectangular domain into square cells.
+          An open cell becomes a vertex of a graph $G=(V_G,E_G)$; edges connect horizontally or vertically
+          adjacent open cells. A wall cell produces no vertex and no flux across the blocked face.
+          The inlet $s$ and outlet $t$ are open cells with fixed pressures. This is a cell-centered
+          resistor-network approximation, rather than a resolved model of the precise inlet geometry.
+        </p>
+        <h3 id="section-4-1-face-flux">4.1 Flux through a shared face</h3>
+        <p>
+          For two square cells with mobilities $K_i,K_j$, assume piecewise constant coefficients and
+          a linear variation of pressure across each half-cell. The half-cell resistances are in series.
+          The resulting volumetric flow across the shared face, of length $A_f$ and center-to-center distance
+          $h$, is
+        </p>
+        <p class="equation">$$J_{ij}=g_{ij}(p_i-p_j),\qquad
+          g_{ij}=\frac{A_f}{h}\frac{2K_iK_j}{K_i+K_j}.$$</p>
+        <p>
+          The harmonic mean is important: a narrow or low-mobility portion of the path limits its transport.
+          With unit square face factor $A_f/h=1$, the nondimensional lab stores positive coefficients $k_i$
+          and uses
+        </p>
+        <p class="equation">$$g_{ij}=\frac{1}{\mu_*}\frac{2k_ik_j}{k_i+k_j},$$</p>
+        <p>
+          where $\mu_*$ is a global relative viscosity and $k_i/\mu_*$ plays the role of $K_i$.
+          An edge joins only adjacent open cells, and $J_{ij}=-J_{ji}$. The square-grid step length is one in the
+          graph-distance calculation. A physical length would be $h$ times the number of steps.
+        </p>
+        <h3 id="section-4-2-laplacian">4.2 Kirchhoff's law and the graph Laplacian</h3>
+        <p>
+          Finite-volume conservation at every nonterminal open vertex gives
+        </p>
+        <p class="equation">$$\sum_{j\sim i}g_{ij}(p_i-p_j)=0,\qquad i\notin\{s,t\}.$$</p>
+        <p>
+          This is a weighted graph Laplacian. Its diagonal entry at node $i$ is
+          $L_{ii}=\sum_{j\sim i}g_{ij}$ and its off-diagonal entry is $L_{ij}=-g_{ij}$ for an edge, or zero otherwise.
+          Split the vertices into an unknown set $I$ and the fixed-pressure set $B=\{s,t\}$. Then
+        </p>
+        <p class="equation">$$L_{II}\mathbf{p}_I=-L_{IB}\mathbf{p}_B.$$</p>
+        <p>
+          On any connected component with a pressure terminal, $L_{II}$ is symmetric positive definite
+          when restricted to its unknown vertices: extend any vector $\mathbf{x}_I$ by zero on the terminals.
+          Then
+        </p>
+        <p class="equation">$$\mathbf{x}^{\mathsf T}L\mathbf{x}
+          =\sum_{\{i,j\}\in E_G}g_{ij}(x_i-x_j)^2\geq0.$$</p>
+        <p>
+          Equality forces $x_i$ to be constant on each connected component. If each solved component touches
+          a fixed vertex, that constant must be zero. A component with no terminal would instead contribute
+          a nullspace. It should be excluded from the pressure solve (or assigned an arbitrary gauge).
+          Its steady flux is identically zero.
+        </p>
+        <p>
+          At any interior node, pressure is a positively weighted average of its neighbors:
+        </p>
+        <p class="equation">$$p_i=\frac{\sum_{j\sim i}g_{ij}p_j}{\sum_{j\sim i}g_{ij}}.$$</p>
+        <p>
+          This yields a discrete maximum principle: on a component touching both terminals,
+          $p_t\leq p_i\leq p_s$. An exact pressure field cannot exhibit a strict interior maximum or
+          minimum. It can have plateaus: for example, in corridors with no through-flow.
+        </p>
+        <h3 id="section-4-3-energy-balance">4.3 Effective conductance and energy balance</h3>
+        <p>
+          Define the total influx from the inlet as $Q_s=\sum_{j\sim s}J_{sj}$ and total outflux to the outlet
+          as $Q_t=\sum_{j\sim t}J_{jt}$. Conservation implies $Q_s=Q_t=Q$; summing the local balance over all
+          vertices cancels each internal edge. The effective conductance and resistance are
+        </p>
+        <p class="equation">$$G_{\mathrm{eff}}=\frac{Q}{p_s-p_t},\qquad
+          R_{\mathrm{eff}}=\frac{1}{G_{\mathrm{eff}}},$$</p>
+        <p>
+          for $Q&gt;0$. In a disconnected maze, $G_{\mathrm{eff}}=0$ and the effective resistance is infinite.
+          Multiplying the node balance by $p_i$ and summing over all vertices establishes a useful identity:
+        </p>
+        <p class="equation">$$\sum_{\{i,j\}\in E_G}g_{ij}(p_i-p_j)^2
+          =(p_s-p_t)Q.$$</p>
+        <p>
+          The left-hand side is dissipation, equivalently $\sum_{\{i,j\}}J_{ij}^2/g_{ij}$. It is nonnegative and
+          provides an independent consistency check of the numerical solution. The exact flux balance and this
+          energy relation are more informative validation criteria than the appearance of a pressure heatmap.
+          With fixed terminal pressures and uniform rescaling of every $g_{ij}$, the pressure field is unchanged,
+          while all fluxes, effective conductance and dissipation are scaled by the same factor.
+        </p>
+
+        <h2 class="section-title" id="section-5-what-fluid-solves">5. What does the fluid actually solve?</h2>
+        <h3 id="section-5-1-connectivity">5.1 A precise result about connectivity</h3>
+        <p>
+          <strong>Proposition.</strong> Let $G$ be a finite undirected graph with positive conductances on every
+          edge, and let two distinct terminals $s,t$ have fixed pressures $p_s&gt;p_t$. The steady pressure-driven
+          network admits a nonzero source-to-sink flux if and only if $s$ and $t$ are connected in $G$.
+          Moreover, every edge with nonzero flow lies on at least one directed source-to-sink path, when edges
+          are oriented from higher to lower pressure.
+        </p>
+        <p>
+          <em>Proof.</em> If the terminals are in separate components, each component touching a terminal has a
+          constant pressure equal to that terminal, so no edge can carry flux; components with neither terminal
+          also have zero flux. Conversely, if the terminals are connected, take a graph path between them. A positive
+          pressure difference at its endpoints requires a nonzero pressure drop across at least one edge.
+          Dissipation is then strictly positive, and the energy identity implies $Q&gt;0$.
+        </p>
+        <p>
+          For the second assertion, every positive-current edge points down the pressure gradient. Such edges
+          cannot form directed cycles, since pressure would have to decrease around a closed loop and return
+          to its initial value. Starting from a positive-flow edge, follow incoming edges backward from its tail
+          and outgoing edges forward from its head. Kirchhoff's law guarantees a predecessor or successor
+          whenever a nonterminal has an outgoing or incoming positive current, respectively. Since the graph is
+          finite, the absence of directed cycles makes both walks end at terminals. The maximum principle
+          prevents a positive flow into the source or out of the sink, so the walks terminate at $s$ and $t$.
+          Joining them gives the desired directed path. $\square$
+        </p>
+        <p>
+          This is stronger than the observation that a colored fluid <em>appears</em> to navigate a maze. In this
+          discrete model, the nonzero-flux subgraph carries a valid through-route whenever one exists.
+          But the result is not a claim that every permissible route has a distinguishable nonzero flux along
+          every one of its edges: symmetric network bridges can be equipotential, for example.
+        </p>
+        <h3 id="section-5-2-dead-ends">5.2 Why dead ends become quiet</h3>
+        <p>
+          Suppose a group of open vertices is connected to the rest of the maze through a single attachment node
+          $a$ and contains neither terminal. Consider just that subgraph with the attachment pressure fixed
+          at $p_a$. The constant field $p_i=p_a$ satisfies the local balances; by uniqueness it is the
+          steady solution there. Every edge in the dead-end branch has exactly zero current.
+          This argument applies even if the dead-end branch contains cycles. If it attaches to the rest of
+          the network at two different nodes, however, it need not have zero flux.
+        </p>
+        <h3 id="section-5-3-path-objectives">5.3 Three route criteria</h3>
+        <p>
+          If the goal is to output a route rather than a field, we can compare three explicitly different criteria.
+          For a path $\gamma=(s=i_0,i_1,\dots,i_m=t)$ define its step length and series resistance:
+        </p>
+        <p class="equation">$$\ell(\gamma)=m,\qquad
+          R(\gamma)=\sum_{r=0}^{m-1}\frac{1}{g_{i_ri_{r+1}}}.$$</p>
+        <div class="maze-table-wrap">
+          <table class="maze-table">
+            <thead><tr><th scope="col">Method</th><th scope="col">Criterion</th><th scope="col">Guarantee</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Breadth-first search (BFS)</th><td>Fewest grid steps</td><td>A minimum-length path on the unweighted graph.</td></tr>
+              <tr><th scope="row">Dijkstra [<a href="#ref-dijkstra">4</a>]</th><td>Minimum sum of edge resistances</td><td>A minimum-resistance path for the positive edge weights, not the effective resistance of the whole network.</td></tr>
+              <tr><th scope="row">Pressure solution and current tracing</th><td>Conservation and dissipation; a route can be extracted by following a locally large downhill current</td><td>The pressure solves the weighted graph Laplace equation. A traced route is a heuristic, not a globally optimal path in either length or resistance.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          BFS requires $O(|V_G|+|E_G|)$ work, and Dijkstra with a binary heap can find a minimum-resistance route
+          in $O((|V_G|+|E_G|)\log|V_G|)$. The Python reference uses a heap; the bounded-size browser implementation uses a simpler $O(|V_G|^2)$ scan. The pressure computation is a different task: it finds a scalar field
+          and currents everywhere, requiring a linear solve. No universal runtime advantage of an analogue
+          fluid device over these digital algorithms follows from the model.
+        </p>
+        <h3 id="section-5-4-greedy-counterexample">5.4 Even following the largest current can fail to minimize path resistance</h3>
+        <p>
+          Consider an abstract network with two ways to leave $s$. The first is a direct edge to $t$ of resistance
+          $3$. The second is an edge of resistance $1/2$ to junction $a$; from $a$ to $t$ are four mutually disjoint
+          parallel branches, each of total resistance $8$. The latter subnetwork has equivalent resistance
+        </p>
+        <p class="equation">$$R_{s\to a\to t}=\frac12+\left(\frac48\right)^{-1}=\frac52.$$</p>
+        <p>
+          At a unit pressure difference, the current leaving $s$ towards $a$ is $2/5$, which exceeds the direct
+          current $1/3$. A largest-downhill-current tracing rule therefore chooses $a$ and subsequently takes one
+          of its four outlets. Every resulting individual path has resistance $1/2+8=8.5$, despite a direct
+          path of resistance $3$. The fluid minimizes an energy subject to conservation, not the sum of edge
+          resistances along a single route. Parallel alternatives can significantly change the current in
+          a shared corridor.
+        </p>
+        <aside class="maze-note">
+          <strong>Do not confuse steady current with travel time.</strong>
+          <p>A dye pulse, a material particle, or a moving interface introduces a transport problem, for example
+          an advection&ndash;diffusion equation with velocity derived from the fluid flow. Arrival time can depend
+          on local cross-section, diffusion, mixing and the dynamics of the interface. The steady network model
+          here does not compute first-arrival times, track particles, or simulate a dye-displacement experiment.</p>
+        </aside>
+
+        <h2 class="section-title" id="section-6-series-parallel">6. A solvable example: two parallel routes</h2>
+        <p>
+          Consider two edge-disjoint paths sharing only the inlet and outlet, with total series resistances
+          $R_1$ and $R_2$. Current is constant along each path by conservation; summing edge pressure drops gives
+        </p>
+        <p class="equation">$$Q_1=\frac{\Delta p}{R_1},\qquad
+          Q_2=\frac{\Delta p}{R_2},\qquad
+          Q=Q_1+Q_2,\qquad G_{\mathrm{eff}}=\frac1{R_1}+\frac1{R_2}.$$</p>
+        <p>
+          When each path edge has the same conductance $g$, $R_i=\ell_i/g$ and the shorter of the two
+          paths carries the larger flow. Yet both paths carry current: the fluid does not discard the longer one.
+          Once edge conductances vary, even this agreement can disappear. For instance, if route 1 has
+          four unit-conductance edges and route 2 has eight edges of conductance $4$, then
+          $R_1=4$ and $R_2=2$. At $\Delta p=1$, route 2 carries $1/2$ flow while route 1 carries $1/4$.
+          The longer route is hydraulically preferable. The effective network resistance is $4/3$, smaller
+          than the resistance of either individual path because two alternatives operate in parallel.
+        </p>
+        <p>
+          This idealized example gives us two controlled tests: with uniform coefficients the shorter branch
+          should transport more fluid, while with heterogeneous coefficients a longer branch can carry
+          more. The grid experiments below implement this distinction with harmonic face conductances rather
+          than assigning arbitrary independent weights at the branch interfaces.
+        </p>
+
+        <h2 class="section-title" id="section-7-computational-method">7. Numerical method and diagnostics</h2>
+        <p>
+          Computationally, we solve $A\mathbf{p}_I=\mathbf{b}$ with $A=L_{II}$. Sparse storage requires only a
+          list of neighbors and conductances, because a grid vertex has at most four neighbors.
+          A matrix-vector product follows directly from the flux stencil; there is no need to allocate a dense
+          $|V_G|$-by-$|V_G|$ matrix for the interactive exercise. A conjugate-gradient iteration is appropriate
+          because the reduced matrix is symmetric positive definite.
+        </p>
+        <p>
+          Before solving, the algorithm identifies which cells are connected to the pressure terminals.
+          A cell without a reservoir connection is left without a defined absolute pressure in the visual
+          display. Regions attached to only one pressure terminal are constant and carry zero current.
+          We then compute the Dirichlet solution and edge currents, determine the BFS route and the
+          positive-resistance Dijkstra route, and extract an illustrative flow route from the downhill graph.
+          Finite precision motivates an explicit flow threshold and convergence check; numerical roundoff
+          must not be mistaken for the discovery of a very weak physical route.
+        </p>
+        <p>
+          A simplified overview of the computational procedure is:
+        </p>
+        <div class="code-block" data-lang="python">
+          <div class="code-block-header">
+            <span>Python-style pseudocode</span>
+            <button class="code-copy-btn" type="button" aria-label="Copy pseudocode">Copy</button>
+          </div>
+          <pre><code class="language-python">graph = four_neighbour_graph(open_cells)
+for i, j in graph.edges:
+    g[i, j] = 2 * k[i] * k[j] / (k[i] + k[j]) / relative_viscosity
+
+# Keep only components with fixed-pressure terminals.
+A, rhs = reduced_laplacian(graph, g, terminals={source: 1, sink: 0})
+pressure = solve_spd_system(A, rhs)
+current = edge_pressure_drops_times_conductance(pressure, g)
+
+shortest = breadth_first_search(graph, source, sink)
+least_resistance = dijkstra(graph, source, sink, weights=1 / g)
+flow_route = trace_downhill_current(current, source, sink)</code></pre>
+        </div>
+        <p>
+          The pseudocode illustrates concepts; the actual implementations handle wall cells, disconnected
+          components, convergence failure and numerical tolerances explicitly.
+          For an approximate pressure $\hat p$, define the interior balance residual
+          $r_i=\sum_{j\sim i}g_{ij}(\hat p_i-\hat p_j)$.
+          We monitor $\max_i|r_i|$, the numerical mismatch $|Q_s-Q_t|$, and the discrepancy between the
+          computed dissipation and $(p_s-p_t)Q_s$. We also compare the solver to exact network solutions.
+          These checks test different aspects of consistency: solver convergence alone does not establish the
+          accuracy of the physical continuum approximation.
+        </p>
+
+        <h2 class="section-title" id="section-8-computational-experiments">8. Computational experiments</h2>
+        <p>
+          The examples in this section use the same four-neighbor Darcy/resistor network definition as the
+          interactive lab. All quantities are nondimensional, the fixed pressures are $(p_s,p_t)=(1,0)$,
+          and the relative viscosity is $1$ unless specified otherwise. The numerical tests use prescribed
+          mazes so that the expected solutions can be derived independently. The experiment source,
+          exact inputs and computed diagnostics are available in the
+          <a href="../python_codes/maze_physics/experiments.py">Python script</a> and
+          <a href="../blog_assets/maze_physics/results.json">machine-readable results</a>.
+        </p>
+        <figure class="maze-figure">
+          <img src="../blog_assets/maze_physics/presets.png" loading="lazy"
+               alt="Pressure fields and conducting edges for straight, branching, high-conductivity detour and disconnected mazes.">
+          <figcaption><strong>Figure 1.</strong> Discrete pressure-driven flow in controlled maze configurations.
+            The high-pressure and low-pressure terminals are prescribed, wall cells do not participate in the
+            solve, and the white edges widen with flow magnitude within each individual case.
+            The hatched region in the disconnected case is a floating component with undetermined absolute pressure. The white widths are normalized separately, so they should not be compared across cases.</figcaption>
+        </figure>
+        <h3 id="section-8-1-branched-maze">8.1 Experiment A: uniform conductance and a dead end</h3>
+        <p>
+          Construct a $19\times13$ grid containing a direct corridor of $16$ edges and an upper detour of
+          $24$ edges. Both join the same pressure terminals, and a sealed side branch extends from the
+          midpoint of the direct corridor. All open cells have conductivity $k=1$, which makes every edge
+          conductance equal to $1$.
+        </p>
+        <p>
+          The predicted flows are $Q_{\mathrm{direct}}=1/16$ and $Q_{\mathrm{detour}}=1/24$.
+          The ratio $Q_{\mathrm{direct}}/Q_{\mathrm{detour}}=3/2$ assigns $60\%$ of the total
+          influx to the direct corridor and $40\%$ to the detour. The total influx and effective
+          conductance are both $5/48\approx0.10417$. The midpoint pressure is exactly $1/2$,
+          so every vertex in the dead end has pressure $1/2$ and every edge there has zero current.
+          The shorter route also has the lower individual series resistance in this case.
+        </p>
+        <p>The independent Python sparse direct solve returned a source influx of $0.10416666666666674$, with direct and detour branch flows of $0.062500$ and $0.041667$, respectively. The side branch reaches pressure $0.5$ to roundoff and has zero current in the exact solution. All three route methods return 16 steps. The worst interior conservation residual was $1.11\times10^{-16}$ and the energy identity discrepancy was $8.33\times10^{-17}$.</p>
+        <h3 id="section-8-2-high-conductivity-detour">8.2 Experiment B: a longer, more conductive route</h3>
+        <p>
+          Keep the geometry unchanged, but set the conductivity of the upper corridor cells to $8$,
+          leaving the two shared terminals and direct corridor at conductivity $1$. The upper corridor has
+          $22$ edges of conductance $8$ and two edges connecting cells of conductivities $1$ and $8$.
+          The latter have harmonic conductance $16/9$. Its path resistance is now
+        </p>
+        <p class="equation">$$R_{\mathrm{detour}}=22\cdot\frac18+2\cdot\frac9{16}
+          =\frac{31}{8}=3.875.$$</p>
+        <p>
+          Thus the longer route (24 steps) should carry $8/31\approx0.25806$ flow, over four times
+          the unchanged direct flux $1/16=0.0625$. As predicted by the positive weights, Dijkstra selects
+          the detour, while BFS retains the 16-step direct path. The total conductance is
+          $1/16+8/31=159/496\approx0.32056$. This is an explicit counterexample to the claim that steady
+          flow preferentially follows the geometrically shortest path in a heterogeneous medium.
+        </p>
+        <figure class="maze-figure">
+          <img src="../blog_assets/maze_physics/branch-flux.png" loading="lazy"
+               alt="Flow against upper-corridor conductivity. Direct path flow stays constant while detour flow increases past the direct flow at k=23/15.">
+          <figcaption><strong>Figure 2.</strong> Computed branch fluxes as the detour conductivity is swept logarithmically from $1/8$ to $16$. Changing the local transport coefficient can reverse which branch
+            carries most of the total current. The dashed line marks the analytically predicted equal-flow threshold, $k=23/15$. Markers indicate the two benchmark cases.</figcaption>
+        </figure>
+        <p>The numerical solve returned total influx $0.3205645161290328$, with the detour transporting about $80.50\%$ of that flow. BFS retained the 16-edge direct corridor; the minimum-resistance and traced-flow routes both used the 24-edge detour (minimum route resistance $3.875$). The largest interior conservation residual was $8.88\times10^{-16}$ and the energy discrepancy was $5.55\times10^{-16}$.</p>
+
+          <p>
+          We can generalize the experiment by setting the $23$ intermediate detour cells to an arbitrary
+          conductivity $k&gt;0$, keeping the terminals and direct route at $1$. The two terminal-interface
+          resistances each equal $(1+k)/(2k)$, while the $22$ internal edges each contribute $1/k$:
+        </p>
+        <p class="equation">$$R_{\mathrm{detour}}(k)=1+\frac{23}{k},
+          \qquad Q_{\mathrm{detour}}(k)=\frac{k}{k+23}.$$</p>
+        <p>
+          Since the direct route has resistance $16$, equality of the two branch fluxes occurs at
+          $k=23/15\approx1.53333$. Above this threshold the longer route carries more fluid; below it
+          the direct route carries more. The independent direct-solve sweep in Figure 2 matched the
+          analytical branch-flow formulas to absolute error below $10^{-11}$.
+        </p>
+
+        <h3 id="section-8-3-disconnected-maze">8.3 Experiment C: a broken route</h3>
+        <p>
+          Close one cell in the direct corridor and one in the upper corridor, severing both paths. The inlet
+          and outlet then belong to separate open-cell components. The exact steady pressure is constant in each
+          component attached to a terminal, there is no through-flow, and BFS and Dijkstra cannot return a
+          source-to-sink route. This is a stringent test of the topology handling; assigning an artificial leakage
+          conductance across walls would change the physical and graph-theoretic problem.
+        </p>
+        <p>The numerical benchmark gives exactly zero source and sink flow, zero maximum interior conservation residual, and no path for all three route methods. The side branch has become isolated from both pressure terminals and is marked as a floating component. Its pressure is not assigned an artificial reservoir value.</p>
+
+        <h3 id="section-8-4-resolution-study">8.4 Experiment D: numerical consistency and scaling</h3>
+        <p>We use two further analytical scaling checks. First, for a straight chain of $L$ unit-resistance edges,
+          $G_{\mathrm{eff}}=1/L$. We vary $L$ over $4,8,16,32,64,128$, always keeping the edge resistance fixed.
+          Secondly, returning to the uniform branching maze, linearity and the global factor $1/\mu_*$
+          in the conductances predict $Q=(5/48)\Delta p/\mu_*$. Both the applied pressure drop $\Delta p$
+          and viscosity multiplier $\mu_*$ are set, independently, to $0.5,1,2,4$.</p>
+        <figure class="maze-figure">
+          <img src="../blog_assets/maze_physics/resolution.png" loading="lazy"
+               alt="Two exact scaling tests show numerical conductance along the inverse length law and source flow along a linear pressure-over-viscosity law.">
+          <figcaption><strong>Figure 3.</strong> Two exact finite-network benchmarks. Left: series conductance scales as the inverse of the length in unit-resistance edges. Right: branching-maze source flow scales linearly with the ratio of pressure drop to relative viscosity.</figcaption>
+        </figure>
+        <p>The largest absolute conductance error in the chain experiment was $5.55\times10^{-16}$; the largest absolute flow error in the pressure/viscosity sweep was also $5.55\times10^{-16}$. These are checks of graph-size scaling and linear response, <em>not</em> a continuum mesh-convergence study: varying the number of unit-resistance edges changes the network. A continuum refinement study would instead hold the physical geometry, coefficients and terminal boundary conditions fixed while refining a consistent spatial discretization.</p>
+
+        <h3 id="section-8-5-seeded-maze">8.5 Experiment E: greedy flow can fail even in a uniform maze</h3>
+        <p>
+          The previous detour changed local permeability. Do we need heterogeneity to make a flow-based
+          route longer than a shortest path? Generate a $19\times13$ maze using seed 9 in the lab, with
+          every open cell having $k=1$. The generator first builds a connected maze and then opens
+          additional passages, creating loops. Unlike two independent parallel paths, these loops can
+          share segments, so the current along an edge can serve several downstream routes.
+        </p>
+        <figure class="maze-figure">
+          <img src="../blog_assets/maze_physics/seeded-maze.png" loading="lazy"
+               alt="Two views of the same seeded uniform maze. The exact shortest path has 34 edges; the locally greedy flow trace has 38 edges.">
+          <figcaption><strong>Figure 4.</strong> A reproducible counterexample with uniform permeability.
+            The left dashed route is one exact shortest path (and a minimum-resistance path); the right
+            dashed route follows the largest positive outgoing current locally. They have different lengths,
+            despite identical coefficients on every edge.</figcaption>
+        </figure>
+        <p>
+          The Python sparse direct solver gives $G_{\mathrm{eff}}\approx0.05159356$ with a maximum interior
+          balance residual of $3.33\times10^{-16}$. Both BFS and Dijkstra return paths of 34 edges. The
+          local flow trace takes 38 edges, about $11.8\%$ more. The browser's independent iterative solution
+          reproduces the conductance and these path lengths. Since each edge has unit resistance, the
+          greedy trace fails to minimize both geometric length and series resistance. This is a numerical
+          example of the shared-current mechanism in Section 5.4, not evidence that any specific tracer
+          would take that route.
+        </p>
+
+        <h3 id="section-8-6-results-summary">8.6 Summary of computational results</h3>
+        <div class="maze-table-wrap">
+          <table class="maze-table">
+            <caption>Numerical sparse direct-solve results at $\Delta p=\mu_*=1$. Numbers are rounded;
+              a dash means that no source-to-sink path exists. Values before rounding and other diagnostics
+              are in the companion JSON.</caption>
+            <thead><tr>
+              <th scope="col">Case</th><th scope="col">$G_{\mathrm{eff}}$</th>
+              <th scope="col">BFS steps</th><th scope="col">Min. $R$ path steps</th>
+              <th scope="col">Flow-trace steps</th><th scope="col">$\max_i|r_i|$</th>
+            </tr></thead>
+            <tbody>
+              <tr><th scope="row">Straight</th><td>0.062500</td><td>16</td><td>16</td><td>16</td><td>$1.11\times10^{-16}$</td></tr>
+              <tr><th scope="row">Uniform branching</th><td>0.104167</td><td>16</td><td>16</td><td>16</td><td>$1.11\times10^{-16}$</td></tr>
+              <tr><th scope="row">Conductive detour</th><td>0.320565</td><td>16</td><td>24</td><td>24</td><td>$8.88\times10^{-16}$</td></tr>
+              <tr><th scope="row">Disconnected</th><td>0</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>0</td></tr>
+              <tr><th scope="row">Seed 9 (uniform)</th><td>0.051594</td><td>34</td><td>34</td><td>38</td><td>$3.33\times10^{-16}$</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          These checks support the finite-dimensional network model and show why connectivity, geometric path
+          length and hydraulic resistance must be distinguished. They do not constitute an empirical validation
+          of this model against a laboratory microfluidic device or a full three-dimensional flow solver.
+        </p>
+
+        <h2 class="section-title" id="section-9-maze-physics-lab">9. The interactive Maze Physics Lab</h2>
+        <p>
+          The Playground includes an interactive version of the experiment. Rather than animate a cartoon
+          fluid, the lab computes a pressure solution and signed edge flows from the maze that you construct.
+          Explore how the entire field changes as you edit the geometry and transport coefficients.
+        </p>
+        <p>
+          <a class="btn btn-primary" href="../playground/maze-physics.html">Open the Maze Physics Lab</a>
+        </p>
+        <h3 id="section-9-1-try-this">Four things to try</h3>
+        <ol class="maze-steps">
+          <li><strong>Cut a dead end.</strong> Use the uniform branching preset, inspect the pressure and flux
+            in its sealed side branch, and then open a connection from that branch to another portion of the
+            network. It can become a new transport route.</li>
+          <li><strong>Make the long path conductive.</strong> Compare the uniform and heterogeneous detour
+            presets. The maze topology and BFS path stay the same while Dijkstra and the relative branch fluxes
+            change. Can you find conductivity settings where the two branches carry approximately equal flow?</li>
+          <li><strong>Block all routes.</strong> Starting with a connected maze, construct an impermeable cut
+            separating its pressure terminals. Verify that the flow vanishes and no graph-search route exists.
+            Reopen a single cell that reconnects them and watch the conductance change.</li>
+          <li><strong>Try seed 9.</strong> Generate the seeded random maze, enable the greedy flow overlay, and compare the 34-edge shortest route with the 38-edge greedy trace.</li>
+        </ol>
+        <p>
+          Betti can guide you towards related topics, and the
+          <a href="../knowledge-atlas.html?node=lab%3Amaze&amp;view=focus">Knowledge Atlas</a>
+          links the lab to the mathematical concepts behind the pressure problem.
+        </p>
+
+        <h2 class="section-title" id="section-10-reproducibility">10. Reproducing the experiments</h2>
+        <p>
+          The examples are synthetic and computational: there are no external datasets or measured flow
+          fields. The complete Python experiment script, its numerical output, and the browser numerical core
+          are available for inspection:
+        </p>
+        <ul class="item-list">
+          <li><a href="../python_codes/maze_physics/experiments.py" download>Python experiment script</a>:
+            independently solves the benchmark networks, computes their diagnostics and generates the figures.</li>
+          <li><a href="../blog_assets/maze_physics/results.json" download>Numerical results (JSON)</a>:
+            computed quantities and benchmark configuration.</li>
+          <li><a href="../playground/maze-core.js" download>Browser numerical core (JavaScript)</a>:
+            grid construction, pressure solve, fluxes, graph-search routes and diagnostics.</li>
+        </ul>
+        <p>The independent Python implementation uses SciPy's sparse direct linear solver, whereas the
+          browser core uses an iterative conjugate-gradient method. To reproduce the static figures and
+          JSON, use an isolated Python environment with the versions pinned in the
+          <a href="../python_codes/maze_physics/requirements.txt" download>requirements file</a>.
+          The recorded environment uses NumPy 2.3.5, SciPy 1.17.0 and Matplotlib 3.10.8.
+          From the repository root, run:</p>
+        <pre><code>python -m pip install -r python_codes/maze_physics/requirements.txt
+python python_codes/maze_physics/experiments.py</code></pre>
+        <p>
+          The script reads the <a href="../python_codes/maze_physics/presets.json" download>maze fixtures</a> and the <a href="../python_codes/maze_physics/seeded-maze.json" download>seed-9 maze</a>;
+          all four scientific figures and results are generated in <code>blog_assets/maze_physics/</code>.
+        </p>
+        <p>
+          Suggested extensions include studying the sensitivity of effective conductance to removing edges,
+          designing a minimum-cost network subject to a flow constraint, implementing transient tracer
+          transport, and comparing the depth-averaged model against a Stokes or Navier&ndash;Stokes solver
+          for a finite channel geometry.
+        </p>
+
+        <h2 class="section-title" id="section-11-conclusion">11. So, can a fluid solve a maze?</h2>
+        <p>
+          <strong>Yes, in a well-defined sense.</strong> A finite positive-conductance pressure-driven network
+          identifies whether a connected route exists: when the terminals are connected, there is a nonzero
+          through-flux, and positive-current edges form a directed acyclic network of valid through-routes.
+          Dead-end branches with a single attachment carry no steady current.
+        </p>
+        <p>
+          But the fluid is not performing breadth-first search or Dijkstra's algorithm. It is solving an
+          elliptic conservation problem with a variational structure. The resulting distribution reflects all
+          available conducting routes simultaneously, with local resistances and network interactions determining
+          their relative contributions. Even a largest-current route tracing procedure need not minimize
+          the sum of resistances along its path.
+        </p>
+        <p>
+          The mathematical beauty here is not simply a new way to escape a maze. It is that the same mathematical
+          structure describes transport in porous media, electrical resistor networks, harmonic functions, and
+          certain random walks [<a href="#ref-doyle-snell">5</a>]. For instance, a walk choosing a neighboring
+          vertex with probability proportional to its conductance has a probability of reaching $s$ before $t$
+          which satisfies the same discrete harmonic equation, with boundary values $1$ and $0$, on the
+          component containing both terminals. By uniqueness it equals the nondimensional pressure. A local
+          stochastic rule, a deterministic elliptic equation, and a physical current therefore encode the same
+          harmonic field in this model. That connection is a particularly nice example of how geometry,
+          topology and physical law can meet inside something as familiar as a maze.
+        </p>
+
+        <h2 class="section-title" id="section-references">References and further reading</h2>
+        <ol class="maze-references">
+          <li id="ref-fuerstman">Fuerstman, M. J., Deschatelets, P., Kane, R., Schwartz, A., Kenis, P. J. A.,
+            Deutch, J. M., &amp; Whitesides, G. M. (2003). Solving Mazes Using Microfluidic Networks.
+            <em>Langmuir</em>, 19, 4714&ndash;4722.
+            <a href="https://doi.org/10.1021/la030054x">doi:10.1021/la030054x</a>.</li>
+          <li id="ref-hele-shaw-notes">University of Oxford, Mathematical Institute. <em>B5.3 Viscous Flow</em>,
+            lecture notes, section 3.4.3.
+            <a href="https://www.maths.ox.ac.uk/system/files/attachments/B5pt3LectureNotes.pdf">Lecture notes</a>.</li>
+          <li id="ref-hele-shaw-modern">Zhou, Y. H., Wang, C. M., Liu, J. R., You, L. S., Ge, J. B., Jin, P., &amp; Huang, J. P. (2025).
+            Metafluidic shaping: Simultaneous flow uniformity and drag reduction. <em>Europhysics Letters</em>,
+            151(5), adffb4. <a href="https://doi.org/10.1209/0295-5075/adffb4">doi:10.1209/0295-5075/adffb4</a>.</li>
+          <li id="ref-dijkstra">Dijkstra, E. W. (1959). A note on two problems in connexion with graphs.
+            <em>Numerische Mathematik</em>, 1, 269&ndash;271.
+            <a href="https://doi.org/10.1007/BF01386390">doi:10.1007/BF01386390</a>.</li>
+          <li id="ref-doyle-snell">Doyle, P. G., &amp; Snell, J. L. (1984). <em>Random Walks and Electric Networks</em>.
+            Carus Mathematical Monographs 22, Mathematical Association of America.
+            <a href="https://arxiv.org/abs/math/0001057">Online edition</a>.</li>
+        </ol>
+        <p style="margin-top: 1rem;">Ideas, corrections and discussions are welcome. Feel free to
+          <a href="mailto:gabrielwendell@fisica.ufrn.br">send me an email</a>.</p>
+      </article>
+  <!-- BLOG-EXPLORE: links:start -->
+      <section class="blog-explore-panel blog-explore-article" aria-labelledby="blog-explore-title">
+        <div class="blog-explore-heading"><div>
+          <h2 id="blog-explore-title">Keep exploring</h2>
+          <p>Connect the article to mathematical concepts and associated experiments.</p>
+        </div><a class="blog-explore-action" href="../knowledge-atlas.html?node=article%3Acan-a-fluid-solve-a-maze&amp;view=focus">Explore this article in the Atlas →</a></div>
+        <div class="blog-explore-labs"><a class="blog-explore-lab" href="../playground/maze-physics.html"><span class="blog-explore-symbol" aria-hidden="true">∇</span><span><strong>Maze Physics Lab</strong><small>Solve a steady pressure-driven network, edit a maze and compare geometric shortest paths, hydraulic resistance and flow.</small></span><span aria-hidden="true">→</span></a></div>
+      </section>
+  <!-- BLOG-EXPLORE: links:end -->
+  <!-- BLOG-DISCOVERY: resources:start -->
+      <section class="article-resources" id="reproducibility" aria-labelledby="article-resources-title">
+        <h2 id="article-resources-title">Resources &amp; citation</h2>
+        <p>All examples use dimensionless steady pressure-driven flow on a four-neighbor weighted network. Presets are synthetic; the browser iterative solver and an independent SciPy sparse direct solver are checked against analytical resistance laws. No full Navier–Stokes or transient dye simulation is claimed.</p>
+        <p><strong>Environment:</strong> Python 3.11+, NumPy, SciPy, and Matplotlib (tested versions pinned in requirements.txt); current browser with vanilla JavaScript for the lab.</p>
+        <h3>Code, data and reference material</h3>
+        <ul class="article-resource-links">
+          <li><a href="../python_codes/maze_physics/experiments.py" download>Independent reference solver and figure generation</a> <span class="article-resource-type">Python</span></li>
+          <li><a href="../python_codes/maze_physics/presets.json" download>Exact maze geometries and conductivities</a> <span class="article-resource-type">JSON</span></li>
+          <li><a href="../python_codes/maze_physics/seeded-maze.json" download>Seed-9 uniform maze geometry</a> <span class="article-resource-type">JSON</span></li>
+          <li><a href="../python_codes/maze_physics/requirements.txt" download>Tested dependency versions</a> <span class="article-resource-type">Text</span></li>
+          <li><a href="../blog_assets/maze_physics/results.json" download>Full numerical results and validation sweeps</a> <span class="article-resource-type">JSON</span></li>
+          <li><a href="../playground/maze-core.js" download>Browser network solver and path algorithms</a> <span class="article-resource-type">JavaScript</span></li>
+          <li><a href="#section-8-computational-experiments">Numerical benchmark cases</a></li>
+          <li><a href="#section-9-maze-physics-lab">Interactive Maze Physics Lab</a></li>
+          <li><a href="#section-10-reproducibility">Reproduction instructions</a></li>
+        </ul>
+        <details class="article-resource-commands">
+          <summary>Run the example locally</summary>
+          <p>In an isolated Python environment, run these commands from the repository root. Dependencies are not version-pinned unless specified above.</p>
+          <pre><code>python -m pip install -r python_codes/maze_physics/requirements.txt
+python python_codes/maze_physics/experiments.py</code></pre>
+        </details>
+        <h3>How to cite this article</h3>
+        <p class="article-citation">Gabriel Wendell Celestino Rocha. <time datetime="2026-12-31">December 31, 2026</time>. <cite>Can a Fluid Solve a Maze?</cite>. Gabriel Wendell’s Blog. <a href="https://gabrielwendell.github.io/blog/can-a-fluid-solve-a-maze.html">Permanent article URL</a>.</p>
+        <details class="article-bibtex">
+          <summary>BibTeX citation</summary>
+          <label for="article-bibtex-text">Copy or select the citation below.</label>
+          <textarea id="article-bibtex-text" rows="9" spellcheck="false" readonly>@misc{rocha2026canafluidsolveamaze,
+  author = {Rocha, Gabriel Wendell Celestino},
+  title = {{Can a Fluid Solve a Maze?}},
+  year = {2026},
+  month = dec,
+  date = {2026-12-31},
+  howpublished = {Gabriel Wendell&#39;s Blog},
+  url = {https://gabrielwendell.github.io/blog/can-a-fluid-solve-a-maze.html},
+  note = {Blog post}
+}</textarea>
+          <button type="button" class="article-copy-citation" hidden>Copy BibTeX</button>
+          <span class="article-copy-status" role="status" aria-live="polite"></span>
+        </details>
+      </section>
+  <!-- BLOG-DISCOVERY: resources:end -->
+
+      <section class="section">
+        <p class="section-intro">
+          ← <a href="../blog.html">Back to the blog index</a>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© <span id="year"></span> Gabriel Wendell Celestino Rocha.</div>
+      <div class="footer-links">
+        <a href="../index.html">Home</a>
+        <a href="../research.html">Research</a>
+        <a href="../publications.html">Publications</a>
+        <a href="../talks.html">Talks</a>
+        <a href="../software.html">Software</a>
+        <a href="../teaching.html">Teaching</a>
+        <a href="../cv.html">CV</a>
+        <a href="../blog.html">Blog</a>
+        <a href="../playground.html">Playground</a>
+        <a href="../knowledge-atlas.html">Atlas</a>
+      </div>
+    </div>
+  </footer>
+
+    <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Copy-to-clipboard for code blocks
+    function setupCodeCopy() {
+      document.querySelectorAll('.code-block').forEach(function (block) {
+        const button = block.querySelector('.code-copy-btn');
+        const codeElement = block.querySelector('pre code');
+        if (!button || !codeElement) return;
+
+        function doCopy(text) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text);
+          }
+          // Fallback for older browsers
+          return new Promise(function (resolve, reject) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.left = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+              document.execCommand('copy');
+              resolve();
+            } catch (e) {
+              reject(e);
+            } finally {
+              document.body.removeChild(textarea);
+            }
+          });
+        }
+
+        button.addEventListener('click', function () {
+          const text = codeElement.innerText.trimEnd();
+          doCopy(text).then(function () {
+            button.textContent = 'Copied!';
+            setTimeout(function () { button.textContent = 'Copy'; }, 2000);
+          }).catch(function () {
+            button.textContent = 'Error';
+            setTimeout(function () { button.textContent = 'Copy'; }, 2000);
+          });
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setupCodeCopy);
+    } else {
+      setupCodeCopy();
+    }
+  </script>
+</body>
+</html>

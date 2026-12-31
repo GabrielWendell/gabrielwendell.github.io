@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maze Physics Lab – Gabriel Wendell</title>
+  <meta name="description" content="Explore pressure-driven flow in an editable maze, compare hydraulic resistance and shortest routes, and inspect the discrete conservation laws.">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../mascot/mascot.css">
+  <link rel="stylesheet" href="playground.css">
+  <link rel="stylesheet" href="labs.css">
+  <link rel="stylesheet" href="maze.css">
+  <link rel="canonical" href="https://gabrielwendell.github.io/playground/maze-physics.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="../mascot/mascot.js" defer></script>
+  <script src="maze-core.js" defer></script>
+  <script src="maze-app.js" defer></script>
+</head>
+<body class="playground-page maze-page">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header class="site-header"><div class="container nav-container">
+    <a href="../index.html" class="brand">Gabriel Wendell</a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="../research.html" class="nav-link">Research</a>
+      <a href="../publications.html" class="nav-link">Publications</a>
+      <a href="../talks.html" class="nav-link">Talks</a>
+      <a href="../software.html" class="nav-link">Software</a>
+      <a href="../teaching.html" class="nav-link">Teaching</a>
+      <a href="../cv.html" class="nav-link">CV</a>
+      <a href="../blog.html" class="nav-link">Blog</a>
+      <a href="../playground.html" class="nav-link active" aria-current="page">Playground</a>
+      <a href="../knowledge-atlas.html" class="nav-link">Atlas</a>
+    </nav>
+  </div></header>
+  <main id="main-content" tabindex="-1"><div class="container pg-container">
+    <div class="pg-breadcrumb"><a href="../playground.html">Playground</a><span aria-hidden="true">/</span><span>Maze Physics Lab</span></div>
+    <header class="playground-heading maze-heading">
+      <div>
+        <h1 class="page-title">Maze Physics Lab</h1>
+        <p>Let a pressure difference drive fluid through a maze. Build your own channels, vary their permeability, and compare the resulting currents with two exact graph routes.</p>
+        <a href="../blog/can-a-fluid-solve-a-maze.html" class="maze-article-link">Read the mathematical article →</a>
+      </div>
+      <div class="maze-curator pg-curator">
+        <img src="../mascot/assets/betti.webp" alt="" width="58" height="58">
+        <div><strong>Betti’s challenge</strong><p>Try the wide detour. Which branch carries more fluid: the shorter one or the easier one?</p></div>
+      </div>
+    </header>
+    <noscript><p class="lab-note">The interactive experiment requires JavaScript. You can still read the <a href="../blog/can-a-fluid-solve-a-maze.html">article</a> and the model and experiment descriptions below.</p></noscript>
+    <section id="maze-lab" class="lab-experiment" aria-labelledby="maze-experiment-title">
+      <header class="lab-experiment-heading">
+        <div><h2 id="maze-experiment-title">Pressure-driven flow on a grid</h2>
+        <p>Each open square is a node connected to its four open neighbors. The inlet and outlet impose pressures 1 and 0; all solid walls are impermeable.</p></div>
+        <span class="lab-model-label">Steady-state model</span>
+      </header>
+      <div id="maze-interactive" hidden>
+        <div class="maze-workspace">
+          <aside class="lab-parameters maze-controls" aria-label="Maze controls">
+            <h3>Build an experiment</h3>
+            <div class="lab-control">
+              <label for="maze-preset">Maze preset</label>
+              <select id="maze-preset"></select>
+              <p class="pg-small" id="maze-preset-description"></p>
+            </div>
+            <div class="lab-control">
+              <label for="maze-seed">Random maze seed</label>
+              <input id="maze-seed" type="number" min="0" max="4294967295" step="1" value="42" inputmode="numeric">
+              <button class="pg-button maze-full-button" id="maze-random" type="button">Generate random maze</button>
+            </div>
+            <div class="lab-control">
+              <label for="maze-tool">Editing tool</label>
+              <select id="maze-tool">
+                <option value="inspect">Inspect cell (no change)</option>
+                <option value="wall">Draw wall</option>
+                <option value="open">Open cell</option>
+                <option value="source">Place inlet (S)</option>
+                <option value="sink">Place outlet (T)</option>
+                <option value="material">Paint permeability</option>
+              </select>
+              <p class="pg-small" id="maze-tool-tip">Select any grid cell to inspect it.</p>
+            </div>
+            <div class="lab-control">
+              <label for="maze-k">Paint permeability <output id="maze-k-output" for="maze-k">8</output></label>
+              <input id="maze-k" type="range" min="0.2" max="8" step="0.2" value="8">
+              <p class="pg-small">Dimensionless. Select Paint permeability, then tap an open cell.</p>
+            </div>
+            <div class="lab-actions">
+              <button class="pg-button" id="maze-undo" type="button" disabled>Undo edit</button>
+              <button class="pg-button" id="maze-reset" type="button">Reset maze</button>
+              <button class="pg-button primary" id="maze-download" type="button">Download JSON</button>
+            </div>
+          </aside>
+          <div class="maze-visuals">
+            <div class="maze-display-controls">
+              <div class="lab-control">
+                <label for="maze-display">Cell colors</label>
+                <select id="maze-display">
+                  <option value="pressure">Pressure</option>
+                  <option value="permeability">Permeability</option>
+                  <option value="geometry">Geometry only</option>
+                </select>
+              </div>
+              <fieldset class="maze-layers">
+                <legend>Overlays</legend>
+                <label><input type="checkbox" id="maze-flux" checked><span class="maze-line flow"></span> Flux arrows</label>
+                <label><input type="checkbox" id="maze-shortest" checked><span class="maze-line shortest"></span> Fewest steps</label>
+                <label><input type="checkbox" id="maze-resistance" checked><span class="maze-line resistance"></span> Least resistance</label>
+                <label><input type="checkbox" id="maze-greedy"><span class="maze-line greedy"></span> Greedy flow route</label>
+              </fieldset>
+            </div>
+            <div class="maze-stage-scroll">
+              <div id="maze-stage" class="maze-stage">
+                <div id="maze-grid" class="maze-grid" role="group" aria-label="Editable maze cells" aria-describedby="maze-key-help"></div>
+                <svg id="maze-overlay" class="maze-overlay" aria-hidden="true"></svg>
+              </div>
+            </div>
+            <div class="maze-scale" id="maze-scale">
+              <span id="maze-scale-low">0 — low pressure</span><span class="maze-gradient" id="maze-gradient"></span><span id="maze-scale-high">1 — high pressure</span>
+            </div>
+            <div class="maze-key">
+              <span><b>S</b> inlet</span><span><b>T</b> outlet</span><span><i class="maze-square wall"></i> solid wall</span><span id="maze-floating-key"><i class="maze-square floating"></i> unanchored component</span>
+            </div>
+            <p id="maze-key-help" class="pg-small">Click or tap a cell to use the selected tool. With a keyboard, Tab into the grid, move with the arrow keys and press Enter or Space to apply the tool. Flux arrows point downhill in pressure; their widths show magnitude relative to the largest current in the maze. Negligibly small currents are omitted.</p>
+            <p class="maze-inspect" id="maze-inspect" aria-live="polite">Select a cell to inspect.</p>
+            <p class="maze-status" id="maze-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <h3 class="maze-results-heading">Numerical results</h3>
+        <dl class="lab-metrics maze-metrics" aria-label="Maze numerical results">
+          <div><dt>Inlet current Q<sub>in</sub></dt><dd id="maze-inlet-value">—</dd></div>
+          <div><dt>Outlet current Q<sub>out</sub></dt><dd id="maze-outlet-value">—</dd></div>
+          <div><dt>Effective conductance G</dt><dd id="maze-conductance">—</dd></div>
+          <div><dt>Max interior imbalance</dt><dd id="maze-residual">—</dd></div>
+          <div><dt>Dissipation Σ g(Δp)²</dt><dd id="maze-dissipation">—</dd></div>
+          <div><dt>Solver iterations</dt><dd id="maze-iterations">—</dd></div>
+        </dl>
+        <div class="maze-comparison">
+          <h3>Compare routes</h3>
+          <p class="pg-small">A pressure field drives a distribution of currents, not a single route. The greedy trace is one way to extract a route from the pressure solution; it is not an optimality certificate.</p>
+          <div class="maze-table-wrap">
+            <table>
+              <thead><tr><th scope="col">Route</th><th scope="col">Steps</th><th scope="col">Series resistance Σ 1/g</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="maze-line shortest"></span> Breadth-first</th><td id="maze-bfs-length">—</td><td id="maze-bfs-resistance">—</td></tr>
+                <tr><th scope="row"><span class="maze-line resistance"></span> Dijkstra (resistance)</th><td id="maze-dijkstra-length">—</td><td id="maze-dijkstra-resistance">—</td></tr>
+                <tr><th scope="row"><span class="maze-line greedy"></span> Greedy flow trace</th><td id="maze-greedy-length">—</td><td id="maze-greedy-resistance">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="pg-small">All values use dimensionless cell size, unit viscosity, and unit pressure drop. Series resistance along a selected walk is not generally the effective resistance of the whole network.</p>
+        </div>
+      </div>
+      <details class="lab-theory" open>
+        <summary>Equations and model assumptions</summary>
+        <p class="lab-equation">Continuum Darcy law: <strong>u</strong> = −(k/μ)∇p, &nbsp; ∇·<strong>u</strong> = 0. Discrete edge: q<sub>ij</sub> = g<sub>ij</sub>(p<sub>i</sub> − p<sub>j</sub>), &nbsp; g<sub>ij</sub> = 2k<sub>i</sub>k<sub>j</sub> / [μ(k<sub>i</sub> + k<sub>j</sub>)].</p>
+        <p>At every interior open cell, Σ<sub>j</sub> q<sub>ij</sub> = 0. The terminals have fixed pressures p<sub>S</sub> = 1 and p<sub>T</sub> = 0. Faces against walls carry zero flux. The symmetric graph Laplacian is solved on the pressure-anchored network. An isolated component with neither terminal has no prescribed absolute pressure or driven current; its pressure is left undefined. A connected component with just one terminal has constant pressure and zero current.</p>
+        <p>This two-dimensional finite-volume/resistor-network analogue assumes steady, linear, incompressible Darcy flow with isotropic positive scalar permeability. We hold the cell size and viscosity fixed at unity. It is neither full Navier–Stokes CFD nor a particle simulation, and the solver iterations are a numerical procedure, not physical time.</p>
+        <p>In a tree of open cells there is a unique inlet–outlet route and terminal-driven current vanishes in dead ends. In loopy networks the flow generally divides among parallel routes. Breadth-first search minimizes steps; Dijkstra minimizes the sum of edge resistances along one path. Neither objective, by itself, characterizes the entire current distribution.</p>
+      </details>
+      <section class="maze-suggestions" aria-label="Experiments to try">
+        <h3>Suggested experiments</h3>
+        <div class="maze-suggestion-grid">
+          <article><h4>1. Equal material, different lengths</h4><p>Load the branching maze. Observe currents in both complete channels and the zero-current dead end.</p></article>
+          <article><h4>2. Take the wider detour</h4><p>Load the wide-detour preset. Compare the three routes and the arrows. Permeability represents easier hydraulic transport, not a change in cell dimensions.</p></article>
+          <article><h4>3. Build an obstruction</h4><p>Close a cell in each branch or load the disconnected maze. The pressure terminals are then disconnected and sustained inlet–outlet current is zero.</p></article>
+          <article><h4>4. Create a new loop</h4><p>Generate a seeded random maze, then open a wall between two corridors. Compare the current distribution before and after an alternative route becomes available.</p></article>
+        </div>
+      </section>
+      <div class="lab-reading"><h3>Continue exploring</h3>
+        <a class="lab-related" href="../blog/can-a-fluid-solve-a-maze.html">Can a Fluid Solve a Maze? — mathematical article <span aria-hidden="true">→</span></a>
+        <a class="lab-related" href="labs.html#mhd">MHD Lab <span aria-hidden="true">→</span></a>
+        <a class="lab-related" href="../knowledge-atlas.html?node=lab%3Amaze&amp;view=focus">Explore the Maze Physics Lab in the Atlas <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </div></main>
+  <footer class="site-footer"><div class="footer-inner">
+    <div>© <span id="year">2026</span> Gabriel Wendell Celestino Rocha.</div>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../research.html">Research</a>
+      <a href="../publications.html">Publications</a>
+      <a href="../talks.html">Talks</a>
+      <a href="../software.html">Software</a>
+      <a href="../teaching.html">Teaching</a>
+      <a href="../cv.html">CV</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../playground.html">Playground</a>
+      <a href="../knowledge-atlas.html">Atlas</a>
+    </div>
+  </div></footer>
+</body>
+</html>

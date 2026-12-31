@@ -153,6 +153,7 @@
    * current titles, paths and prerequisites take precedence.
    */
   const curatorPosts = {
+    "can-a-fluid-solve-a-maze": ["Can a Fluid Solve a Maze?", ["Vector calculus", "Linear algebra", "Basic graph theory"]],
     "welcome": ["Welcome to my research notes", ["A curious mind"]],
     "topological_light_curves": ["Topological Representation of Light Curves", ["Time series", "Basic topology"]],
     "topological_stellar_spectra": ["Topological Representation of Stellar Spectra", ["Stellar spectra", "Sublevel-set filtrations"]],
@@ -169,6 +170,7 @@
     "mathematics-of-learning": "Mathematics of Learning"
   };
   const curatorLabs = {
+    maze: ["Maze Physics Lab", "playground/maze-physics.html"],
     fourier: ["Fourier Zoo", "playground/fourier-zoo.html"],
     ising: ["Ising Lab", "playground/labs.html#ising"],
     topology: ["Topology Lab", "playground/labs.html#topology"],
@@ -182,6 +184,7 @@
     note: "Start with the research notes, then follow a collection or experiment."
   };
   const postProfiles = {
+    "can-a-fluid-solve-a-maze": { topic: "maze", lab: "maze", note: "Try a higher-permeability detour. Does the greatest branch flow follow the shortest path?" },
     "welcome": { topic: "general", article: "topological_light_curves", collection: "topological-representations", lab: "topology", note: "Try a first geometric representation of data." },
     "topological_light_curves": { topic: "topology", article: "topological-representation-of-exoplanet-transits", collection: "topological-representations", lab: "topology", note: "Continue from a delay-coordinate reconstruction to a planetary transit." },
     "topological_stellar_spectra": { topic: "topology", article: "topological_light_curves", collection: "topological-representations", lab: "topology", note: "Compare sublevel-set topology of a spectrum with the geometry of a time series." },
@@ -193,6 +196,7 @@
     "von-neumann-elephant-part-2": { topic: "fourier", article: "von-neumann-elephant-part-1", collection: "von-neumann-elephant", lab: "fourier", note: "Review the fitting story that motivated the animal reconstructions." }
   };
   const labProfiles = {
+    maze: { topic: "maze", article: "can-a-fluid-solve-a-maze", lab: "mhd", note: "Read the derivation and reproducible benchmarks; compare this steady-flow model with the distinct MHD wave experiment." },
     fourier: { topic: "fourier", article: "von-neumann-elephant-part-2", collection: "von-neumann-elephant", lab: "topology", note: "Learn how Fourier descriptors build these contours, then compare a topological description." },
     ising: { topic: "ising", lab: "chaos", note: "Try another model from mathematical physics. There is no dedicated Ising article in the blog yet." },
     topology: { topic: "topology", article: "topological_light_curves", collection: "topological-representations", lab: "exoplanet", note: "See how topological methods extend from a finite point cloud to astronomical data." },
@@ -225,6 +229,7 @@
     { term: "Magnetization", topic: "ising", keywords: "spin order parameter alignment", definition: "In an Ising lattice, the average spin per site, m = Σsᵢ/N. The signed average distinguishes orientations; its magnitude measures net alignment.", lab: "ising" },
     { term: "Deterministic chaos", topic: "chaos", keywords: "logistic map sensitivity initial conditions dynamical systems", definition: "Irregular behavior in a deterministic system, often involving sensitive dependence on initial conditions within a bounded region of the state space.", lab: "chaos" },
     { term: "Logistic map", topic: "chaos", keywords: "bifurcation discrete iteration dynamics fixed period xn", definition: "The iteration xₙ₊₁ = r xₙ(1 − xₙ), a simple map exhibiting fixed points, periodic cycles and chaotic behavior for different r.", lab: "chaos" },
+    { term: "Hydraulic resistance", topic: "maze", keywords: "maze flow permeability conductance pressure graph laplacian", definition: "For a linear pressure-driven edge, resistance is the pressure drop divided by flow. Resistances add in series, while conductances add for parallel branches.", lab: "maze" },
     { term: "Magnetohydrodynamics (MHD)", topic: "mhd", keywords: "fluid plasma magnetized magnetic conducting", definition: "A continuum description of conducting fluids coupled to electromagnetic fields, often using a single-fluid approximation appropriate to large-scale plasma dynamics.", lab: "mhd" },
     { term: "Alfvén wave", topic: "mhd", keywords: "alfven wave magnetic tension density speed", definition: "A transverse MHD wave supported by magnetic tension. In uniform ideal MHD its propagation speed along the background field is vₐ = B₀/√(μ₀ρ).", lab: "mhd" }
   ];
@@ -237,7 +242,8 @@
     { topic: "algebra", question: "Can a field have exactly six elements?", answer: "No. The size of a finite field must be a prime power pⁿ. Six is 2 × 3, not a power of any prime.", article: "finite_field" },
     { topic: "ising", question: "If 75 of 100 Ising spins point up (+1) and 25 point down (−1), what is the signed magnetization per site?", answer: "(75 − 25)/100 = 0.5. Perfect alignment in the up direction would give m = +1.", lab: "ising" },
     { topic: "chaos", question: "For the logistic map xₙ₊₁ = 2xₙ(1 − xₙ), what happens when x₀ = 0.5?", answer: "The next state is 2 × 0.5 × 0.5 = 0.5. The system remains at this fixed point in exact arithmetic.", lab: "chaos" },
-    { topic: "mhd", question: "In the uniform ideal-MHD model, if the mass density quadruples while the background field stays fixed, how does the Alfvén speed change?", answer: "It halves: vₐ is proportional to 1/√ρ. The relation assumes the other model parameters are unchanged.", lab: "mhd" }
+    { topic: "mhd", question: "In the uniform ideal-MHD model, if the mass density quadruples while the background field stays fixed, how does the Alfvén speed change?", answer: "It halves: vₐ is proportional to 1/√ρ. The relation assumes the other model parameters are unchanged.", lab: "mhd" },
+    { topic: "maze", question: "Two parallel maze paths have 16 and 24 identical unit-resistance edges. What fraction of the flow uses the longer path?", answer: "40%: the longer branch carries (1/24)/(1/16 + 1/24) = 2/5. Both carry flow, even though only one is shortest.", lab: "maze" }
   ];
 
   function routeRelative() {
@@ -280,6 +286,7 @@
     const article = /^blog\/([^/]+)\.html$/i.exec(relative);
     const collection = /^blog\/collections\/([^/]+)\.html$/i.exec(relative);
     if (collection && collectionProfiles[collection[1]]) return collectionProfiles[collection[1]];
+    if (relative === "playground/maze-physics.html") return labProfiles.maze;
     if (relative === "playground/fourier-zoo.html") return labProfiles.fourier;
     if (relative === "playground/labs.html") return labProfiles[hash] || { ...generalProfile, article: "topological_light_curves", note: "Choose a lab, then consult a related article for the mathematical context." };
     if (article && postProfiles[article[1]]) {

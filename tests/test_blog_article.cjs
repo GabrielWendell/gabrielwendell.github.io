@@ -76,9 +76,10 @@ test('reading mode can be exited and contents obey desktop/mobile defaults', () 
   assert.equal(helpers.estimatedMinutes('word '.repeat(181)), 2);
 });
 
-test('all nine posts and the starter have shared assets, accessible skip target and stable IDs', () => {
+test('all published posts and the starter have shared assets, accessible skip target and stable IDs', () => {
   const files = catalog.posts.map(p => p.path).concat('blog/post-template.html');
-  assert.equal(files.length, 10);
+  assert.ok(files.length >= 11);
+  assert.ok(files.includes("blog/can-a-fluid-solve-a-maze.html"));
   for (const file of files) {
     const source = fs.readFileSync(path.join(root, file), 'utf8');
     assert.match(source, /href="article\.css"/, file);

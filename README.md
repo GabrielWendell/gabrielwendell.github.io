@@ -121,6 +121,24 @@ instructions below and review `blog.html`, `playground.html`,
 `playground/labs.html`, and `knowledge-atlas.html` on desktop and mobile.
 No added npm or server dependencies are required.
 
+## New article and experiment: Can a Fluid Solve a Maze?
+
+- Article: `blog/can-a-fluid-solve-a-maze.html` — derivation of thin-gap Darcy/Hele–Shaw flow, continuum and discrete boundary-value problems, graph Laplacians, conservation, energy and resistance, exact path algorithms, and numerical results.
+- Standalone laboratory: `playground/maze-physics.html` — edit walls, terminals and permeability, load four analytical presets or generate a seeded maze, inspect pressure/flux, compare BFS, Dijkstra and a greedy positive-flow route, and export JSON. The numerical kernel is `playground/maze-core.js`.
+- Reference reproduction: `python_codes/maze_physics/experiments.py` uses an independent SciPy sparse direct solve; browser and Python fixtures are checked in `tests/test_maze_reproduction.cjs`.
+
+The experiments are dimensionless **steady scalar pressure-flow networks**, not full Navier–Stokes or transient dye transport. All original posts and experiments are retained. The new article/laboratory are linked on the homepage, blog, Playground, Knowledge Atlas, sitemap, RSS feed and Betti's curator.
+
+From the repository root, optionally regenerate the numerical figures and reference results:
+
+```bash
+python -m pip install -r python_codes/maze_physics/requirements.txt
+python python_codes/maze_physics/experiments.py
+node --test tests/*.cjs
+```
+
+If changing the JavaScript preset geometry, regenerate `python_codes/maze_physics/presets.json` to match before recomputing the Python results. The reproduction tests reject inconsistent geometries or numerical outputs. Static-site generators are unchanged.
+
 ## CNN time-series classification post
 
 The post **1D versus 2D CNNs for Time-Series Classification** is available at

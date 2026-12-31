@@ -1,0 +1,56 @@
+/* Maze Physics Lab: all changes scoped to its standalone page. */
+.maze-page .maze-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:1.25rem;align-items:center;margin-bottom:1.45rem}
+.maze-page .maze-heading>div:first-child>p{color:var(--pg-muted);max-width:720px;line-height:1.65}
+.maze-page .maze-article-link{display:inline-block;font-size:.83rem;margin-top:.65rem;color:#a6dbfb;text-decoration:none}
+.maze-page .maze-curator{align-items:center}
+.maze-page .maze-curator p{font-size:.84rem;margin-bottom:0}
+.maze-page .maze-workspace{display:grid;grid-template-columns:minmax(215px,245px) minmax(0,1fr);border:1px solid #30465f;border-radius:12px;overflow:hidden;background:#091524}
+.maze-page .maze-controls{display:block}
+.maze-page .maze-controls .pg-small{margin:.35rem 0 0}
+.maze-page .maze-full-button{width:100%;margin-top:.5rem}
+.maze-page .maze-visuals{padding:clamp(.7rem,2vw,1rem);min-width:0}
+.maze-page .maze-display-controls{display:flex;gap:.85rem;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin:0 0 .6rem}
+.maze-page .maze-display-controls>.lab-control{min-width:135px;flex:1 1 135px;margin:0;max-width:190px}
+.maze-page .maze-layers{border:1px solid #354b63;border-radius:8px;padding:.45rem .65rem .65rem;flex:1 1 340px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem .8rem;min-width:0}
+.maze-page .maze-layers legend{color:#c3d3e6;font-size:.76rem;font-weight:600;padding:0 .25rem}
+.maze-page .maze-layers label{display:flex;align-items:center;gap:.3rem;color:#c4d3e5;font-size:.74rem;font-weight:500;line-height:1.3}
+.maze-page .maze-layers input{margin:0}
+.maze-page .maze-line{display:inline-block;width:1.35rem;height:0;flex:none;border-top:2px solid #e9eff6;vertical-align:middle;margin-right:.15rem}
+.maze-page .maze-line.shortest{border-color:#8de8ff;border-top-style:dashed}
+.maze-page .maze-line.resistance{border-color:#ffa85d;border-top-style:dashed}
+.maze-page .maze-line.greedy{border-color:#f6a2f5;border-top-style:dotted}
+.maze-page .maze-stage-scroll{max-width:100%;overflow-x:auto;border:1px solid #3e5670;border-radius:10px;background:#06101a;padding:.65rem;overscroll-behavior-x:contain}
+.maze-page .maze-stage{width:100%;position:relative;margin:auto;max-width:820px;isolation:isolate}
+.maze-page .maze-grid{position:absolute;inset:0;display:grid;height:100%;width:100%;grid-template-columns:repeat(var(--maze-cols),minmax(0,1fr));grid-template-rows:repeat(var(--maze-rows),minmax(0,1fr))}
+.maze-page .maze-grid .maze-cell{font:inherit;position:relative;color:#101a24;display:grid;place-items:center;line-height:1;padding:0;font-weight:800;font-size:clamp(.64rem,1.5vw,1.05rem);border:1px solid rgb(7 22 36 / 33%);border-radius:0;min-width:0;min-height:0;cursor:pointer;transition:none;appearance:none;background:#172c48;touch-action:manipulation}
+.maze-page .maze-cell.wall{background:#101b2a;border-color:#27384a}
+.maze-page .maze-cell.floating{background:repeating-linear-gradient(135deg,#243a52 0 4px,#344c66 4px 7px)}
+.maze-page .maze-cell.terminal{z-index:2;border:2px solid #f4fbff;background:#d9f2ff !important;color:#091524}
+.maze-page .maze-cell:hover,.maze-page .maze-cell[data-selected="true"]{box-shadow:inset 0 0 0 2px #ffecb6;z-index:2}
+.maze-page .maze-cell:focus-visible{outline:3px solid #fff;outline-offset:-3px;z-index:3}
+.maze-page .maze-overlay{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;z-index:1;overflow:visible}
+.maze-page .maze-scale{margin:.7rem 0 .4rem;display:flex;align-items:center;justify-content:space-between;gap:.55rem;color:#d0dceb;font-size:.72rem}
+.maze-page .maze-gradient{height:.56rem;min-width:44px;flex:1;background:linear-gradient(90deg,#1d4b84,#248e9a,#f1d170);border-radius:.3rem}
+.maze-page .maze-key{display:flex;gap:.4rem 1rem;flex-wrap:wrap;align-items:center;color:#c0d4e7;font-size:.75rem;line-height:1.6;margin:.5rem 0}
+.maze-page .maze-key b{font-size:.74rem;display:inline-flex;align-items:center;justify-content:center;height:1.15rem;width:1.15rem;background:#d9f2ff;color:#091524;border-radius:3px;margin-right:.15rem}
+.maze-page .maze-square{display:inline-block;height:.85rem;width:.85rem;border:1px solid #5b728a;border-radius:2px;vertical-align:middle}
+.maze-page .maze-square.wall{background:#101b2a}
+.maze-page .maze-square.floating{background:repeating-linear-gradient(135deg,#243a52 0 3px,#344c66 3px 5px)}
+.maze-page .maze-inspect{font-size:.8rem;color:#d6e8fa;border-top:1px solid #334860;padding:.5rem 0 0;margin:.6rem 0 .25rem;line-height:1.6}
+.maze-page .maze-status{font-size:.79rem;line-height:1.6;color:#b7e6f6;margin:.35rem 0 0;min-height:1.5em}
+.maze-page .maze-status[data-warning="true"]{color:#ffda9d}
+.maze-page .maze-results-heading{font-size:1.03rem;margin:1.35rem 0 .5rem}
+.maze-page .maze-metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin:.5rem 0 1.1rem}
+.maze-page .maze-comparison{padding:.95rem;border:1px solid #344d68;background:#0c1a2a;border-radius:10px;margin-bottom:1.2rem}
+.maze-page .maze-comparison h3,.maze-page .maze-suggestions h3{font-size:1rem;margin:0 0 .45rem}
+.maze-page .maze-table-wrap{max-width:100%;overflow-x:auto;margin:.5rem 0}
+.maze-page .maze-comparison table{border-collapse:collapse;width:100%;min-width:360px;font-size:.84rem;font-variant-numeric:tabular-nums}
+.maze-page .maze-comparison th,.maze-page .maze-comparison td{text-align:left;padding:.6rem .4rem;border-bottom:1px solid #344d68;color:#d5e4f5}
+.maze-page .maze-comparison thead th{color:#b3c9de;font-size:.73rem}
+.maze-page .maze-comparison tbody th{font-weight:600}
+.maze-page .maze-suggestion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:.6rem 0 1rem}
+.maze-page .maze-suggestion-grid article{padding:.75rem .85rem;border:1px solid #344d68;background:#102035;border-radius:9px}
+.maze-page .maze-suggestion-grid h4{font-size:.86rem;color:#e2f0ff;margin:0 0 .3rem}
+.maze-page .maze-suggestion-grid p{font-size:.81rem;line-height:1.6;color:#b4c8df;margin:0}
+@media(max-width:960px){.maze-page .maze-workspace{grid-template-columns:minmax(0,1fr)}.maze-page .maze-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .85rem}.maze-page .maze-heading{grid-template-columns:minmax(0,1fr)}.maze-page .maze-heading .maze-curator{max-width:450px}}
+@media(max-width:620px){.maze-page .maze-controls{grid-template-columns:minmax(0,1fr)}.maze-page .maze-layers{grid-template-columns:1fr}.maze-page .maze-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.maze-page .maze-suggestion-grid{grid-template-columns:minmax(0,1fr)}}
